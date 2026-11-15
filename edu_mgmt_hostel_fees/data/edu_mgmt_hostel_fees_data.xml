@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="fee_head_hostel_rent" model="edu.mgmt.fee.head">
+        <field name="name">Hostel Rent</field><field name="code">HST</field>
+        <field name="head_type">hostel</field><field name="sequence">8</field>
+        <field name="allow_concession" eval="False"/>
+    </record>
+    <record id="fee_head_mess" model="edu.mgmt.fee.head">
+        <field name="name">Mess Charges</field><field name="code">MES</field>
+        <field name="head_type">hostel</field><field name="sequence">9</field>
+        <field name="allow_concession" eval="False"/>
+        <field name="is_236i_taxable" eval="False"/>
+    </record>
+</odoo>

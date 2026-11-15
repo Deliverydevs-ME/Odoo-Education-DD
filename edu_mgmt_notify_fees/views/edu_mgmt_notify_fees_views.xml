@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_server_edu_mgmt_fee_sms" model="ir.actions.server">
+        <field name="name">Send Fee Reminder (SMS / WhatsApp)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_edu_mgmt_sms_reminder()</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
+    </record>
+
+    <record id="res_config_settings_view_form_edu_mgmt_notify_fees" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.edu.mgmt.notify.fees</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="edu_mgmt_fees.res_config_settings_view_form_edu_mgmt_fees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='edu_mgmt_fees']" position="inside">
+                <setting string="Fee Reminder SMS / WhatsApp Text">
+                    <field name="edu_mgmt_fee_sms_text" placeholder="{student} {period} {amount} {due_date} {challan} {consumer} {school}"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

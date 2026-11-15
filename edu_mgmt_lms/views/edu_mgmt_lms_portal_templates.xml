@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Home entries -->
+    <template id="portal_my_home_edu_mgmt" name="Education Management: My Learning" inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/edu_mgmt_core/static/description/icon.png'"/>
+                <t t-set="title">My Learning</t>
+                <t t-set="url" t-value="'/my/learning'"/>
+                <t t-set="text">Courses, progress, homework and live classes</t>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/edu_mgmt_lms/static/src/img/assignment.svg'"/>
+                <t t-set="title">Assignments</t>
+                <t t-set="url" t-value="'/my/assignments'"/>
+                <t t-set="text">Homework to submit and graded work</t>
+                <t t-set="placeholder_count" t-value="'edu_mgmt_assignment_count'"/>
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/edu_mgmt_lms/static/src/img/live_class.svg'"/>
+                <t t-set="title">Live Classes</t>
+                <t t-set="url" t-value="'/my/live-classes'"/>
+                <t t-set="text">Join online classes and watch recordings</t>
+                <t t-set="placeholder_count" t-value="'edu_mgmt_live_class_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_breadcrumbs_edu_mgmt" inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'edu_mgmt_learning'" class="breadcrumb-item active">My Learning</li>
+            <li t-if="page_name == 'edu_mgmt_assignments'" class="breadcrumb-item active">Assignments</li>
+            <li t-if="page_name == 'edu_mgmt_assignment'" class="breadcrumb-item"><a href="/my/assignments">Assignments</a></li>
+            <li t-if="page_name == 'edu_mgmt_assignment'" class="breadcrumb-item active text-truncate" t-out="assignment.name"/>
+            <li t-if="page_name == 'edu_mgmt_live_classes'" class="breadcrumb-item active">Live Classes</li>
+        </xpath>
+    </template>
+
+    <template id="portal_submission_badge">
+        <span t-if="sub.state == 'pending' and sub.deadline and sub.deadline &lt; now" class="badge text-bg-danger">Overdue</span>
+        <span t-elif="sub.state == 'pending'" class="badge text-bg-warning">To Do</span>
+        <span t-elif="sub.state == 'returned'" class="badge text-bg-warning">Resubmit</span>
+        <span t-elif="sub.state == 'submitted'" class="badge text-bg-info">Submitted<t t-if="sub.is_late"> (late)</t></span>
+        <span t-elif="sub.state == 'graded'" class="badge text-bg-success">Graded: <t t-out="'%g' % sub.marks"/>/<t t-out="'%g' % sub.max_marks"/></span>
+        <span t-elif="sub.state == 'missing'" class="badge text-bg-secondary">Not Submitted</span>
+    </template>
+
+    <!-- Dashboard -->
+    <template id="portal_my_learning" name="My Learning">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <h3 class="mt-3">My Learning</h3>
+            <div t-if="not students" class="alert alert-info">No student is linked to your account yet. Please contact the school office.</div>
+            <div class="row" t-if="students">
+                <div class="col-12 mb-3">
+                    <t t-foreach="students" t-as="st">
+                        <span class="badge text-bg-light border me-2 p-2">
+                            <b t-out="st.name"/> · <t t-out="st.section_id.display_name"/> · Roll # <t t-out="st.roll_no"/>
+                        </span>
+                    </t>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card mb-3">
+                        <div class="card-header"><b>Online Courses</b></div>
+                        <ul class="list-group list-group-flush">
+                            <li t-if="not members" class="list-group-item text-muted">No courses yet.</li>
+                            <li t-foreach="members" t-as="m" class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <a t-att-href="m.channel_id.website_url" t-out="m.channel_id.name"/>
+                                    <small class="text-muted" t-if="len(students) &gt; 1" t-out="m.partner_id.name"/>
+                                </div>
+                                <div class="progress mt-1" style="height: 8px;">
+                                    <div class="progress-bar bg-success" role="progressbar" t-attf-style="width: #{m.completion}%;"
+                                         t-att-aria-valuenow="m.completion" aria-valuemin="0" aria-valuemax="100"/>
+                                </div>
+                                <small class="text-muted"><t t-out="m.completion"/>% completed</small>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header d-flex justify-content-between">
+                            <b>Homework &amp; Assignments To Do</b><a href="/my/assignments">View all</a>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li t-if="not pending" class="list-group-item text-muted">Nothing pending. Well done!</li>
+                            <li t-foreach="pending" t-as="sub" class="list-group-item d-flex justify-content-between">
+                                <span>
+                                    <a t-attf-href="/my/assignments/#{sub.id}" t-out="sub.assignment_id.name"/>
+                                    <small class="text-muted d-block"><t t-out="sub.subject_id.name"/> · due <t t-out="sub.deadline" t-options="{'widget': 'datetime'}"/></small>
+                                </span>
+                                <t t-call="edu_mgmt_lms.portal_submission_badge"/>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card mb-3">
+                        <div class="card-header d-flex justify-content-between">
+                            <b>Upcoming Live Classes</b><a href="/my/live-classes">View all</a>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li t-if="not live_classes" class="list-group-item text-muted">No upcoming classes.</li>
+                            <li t-foreach="live_classes" t-as="lc" class="list-group-item">
+                                <b t-out="lc.name"/>
+                                <small class="text-muted d-block"><t t-out="lc.subject_id.name"/> · <t t-out="lc.start" t-options="{'widget': 'datetime'}"/></small>
+                                <a t-att-href="lc.meeting_url" target="_blank" rel="noopener" class="btn btn-sm btn-primary mt-1">Join</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header"><b>Recently Graded</b></div>
+                        <ul class="list-group list-group-flush">
+                            <li t-if="not graded" class="list-group-item text-muted">No graded work yet.</li>
+                            <li t-foreach="graded" t-as="sub" class="list-group-item d-flex justify-content-between">
+                                <a t-attf-href="/my/assignments/#{sub.id}" t-out="sub.assignment_id.name"/>
+                                <t t-call="edu_mgmt_lms.portal_submission_badge"/>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Assignments list -->
+    <template id="portal_my_assignments" name="My Assignments">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="d-flex flex-wrap gap-2 my-3">
+                <t t-foreach="filters" t-as="key">
+                    <a t-attf-href="/my/assignments?filterby=#{key}"
+                       t-attf-class="btn btn-sm #{'btn-primary' if key == filterby else 'btn-outline-secondary'}" t-out="filters[key]"/>
+                </t>
+            </div>
+            <t t-if="not submissions">
+                <div class="alert alert-info">There are no assignments here.</div>
+            </t>
+            <t t-else="" t-call="portal.portal_table">
+                <thead>
+                    <tr>
+                        <th>Assignment</th>
+                        <th>Student</th>
+                        <th>Subject</th>
+                        <th>Due</th>
+                        <th class="text-end">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="submissions" t-as="sub">
+                        <td><a t-attf-href="/my/assignments/#{sub.id}" t-out="sub.assignment_id.name"/></td>
+                        <td t-out="sub.student_id.name"/>
+                        <td t-out="sub.subject_id.name"/>
+                        <td><t t-out="sub.deadline" t-options="{'widget': 'datetime'}"/></td>
+                        <td class="text-end"><t t-call="edu_mgmt_lms.portal_submission_badge"/></td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!-- Assignment detail & submit -->
+    <template id="portal_assignment_detail" name="Assignment">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-set="sub" t-value="submission"/>
+            <div class="card mt-3">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0" t-out="assignment.name"/>
+                    <t t-call="edu_mgmt_lms.portal_submission_badge"/>
+                </div>
+                <div class="card-body">
+                    <div t-if="message == 'submitted'" class="alert alert-success">Your work has been submitted.</div>
+                    <div t-if="error == 'empty'" class="alert alert-danger">Please write an answer or attach a file.</div>
+                    <div t-if="error == 'size'" class="alert alert-danger">Files must be smaller than 20 MB.</div>
+                    <div t-if="error == 'closed'" class="alert alert-danger">This assignment can no longer be submitted.</div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div><b>Student:</b> <t t-out="sub.student_id.name"/></div>
+                            <div><b>Subject:</b> <t t-out="assignment.subject_id.name"/></div>
+                            <div><b>Teacher:</b> <t t-out="assignment.teacher_id.name"/></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div><b>Due:</b> <t t-out="assignment.deadline" t-options="{'widget': 'datetime'}"/></div>
+                            <div><b>Marks:</b> <t t-out="'%g' % assignment.max_marks"/></div>
+                            <div t-if="sub.submitted_on"><b>Submitted:</b> <t t-out="sub.submitted_on" t-options="{'widget': 'datetime'}"/></div>
+                        </div>
+                    </div>
+                    <h5>Instructions</h5>
+                    <div t-out="assignment.description" class="mb-3"/>
+                    <div t-if="assignment.attachment_ids" class="mb-3">
+                        <t t-foreach="assignment.attachment_ids" t-as="att">
+                            <a class="btn btn-sm btn-outline-secondary me-2" t-attf-href="/my/assignments/#{sub.id}/file/#{att.id}">
+                                <i class="fa fa-download"/> <t t-out="att.name"/>
+                            </a>
+                        </t>
+                    </div>
+                    <div t-if="sub.state == 'graded' or sub.feedback" class="alert alert-light border">
+                        <div t-if="sub.state == 'graded'"><b>Marks:</b> <t t-out="'%g' % sub.marks"/> / <t t-out="'%g' % sub.max_marks"/></div>
+                        <div t-if="sub.feedback"><b>Teacher feedback:</b> <t t-out="sub.feedback"/></div>
+                    </div>
+                    <div t-if="sub.answer or sub.attachment_ids" class="mb-3">
+                        <h5>Your Submission</h5>
+                        <div t-out="sub.answer"/>
+                        <t t-foreach="sub.attachment_ids" t-as="att">
+                            <a class="btn btn-sm btn-outline-primary me-2" t-attf-href="/my/assignments/#{sub.id}/file/#{att.id}">
+                                <i class="fa fa-paperclip"/> <t t-out="att.name"/>
+                            </a>
+                        </t>
+                    </div>
+                    <form t-if="can_submit" t-attf-action="/my/assignments/#{sub.id}/submit" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <h5><t t-if="sub.state == 'pending'">Submit Your Work</t><t t-else="">Update Your Submission</t></h5>
+                        <div class="mb-3" t-if="assignment.submission_type in ('text', 'both')">
+                            <textarea name="answer" class="form-control" rows="6" placeholder="Write your answer here..."/>
+                        </div>
+                        <div class="mb-3" t-if="assignment.submission_type in ('file', 'both')">
+                            <input type="file" name="attachments" class="form-control" multiple="multiple"/>
+                            <small class="text-muted">PDF, Word, images. Maximum 20 MB per file.</small>
+                        </div>
+                        <div t-if="assignment.deadline &lt; now" class="alert alert-warning">The deadline has passed: your submission will be marked late.</div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                    <div t-elif="assignment.submission_type == 'offline' and sub.state == 'pending'" class="alert alert-info">
+                        Submit a hard copy to your teacher.
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Live classes -->
+    <template id="portal_my_live_classes" name="My Live Classes">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <h4 class="mt-3">Upcoming</h4>
+            <div t-if="not upcoming" class="alert alert-info">No upcoming live classes.</div>
+            <t t-else="" t-call="portal.portal_table">
+                <thead><tr><th>When</th><th>Topic</th><th>Subject</th><th>Teacher</th><th/></tr></thead>
+                <tbody>
+                    <tr t-foreach="upcoming" t-as="lc">
+                        <td><t t-out="lc.start" t-options="{'widget': 'datetime'}"/></td>
+                        <td t-out="lc.name"/>
+                        <td t-out="lc.subject_id.name"/>
+                        <td t-out="lc.teacher_id.name"/>
+                        <td class="text-end">
+                            <a t-att-href="lc.meeting_url" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                                Join <t t-out="dict(lc._fields['platform'].selection).get(lc.platform)"/>
+                            </a>
+                            <small t-if="lc.meeting_password" class="d-block text-muted">Passcode: <t t-out="lc.meeting_password"/></small>
+                        </td>
+                    </tr>
+                </tbody>
+            </t>
+            <h4 class="mt-4">Past Classes</h4>
+            <div t-if="not past" class="alert alert-light">No past classes.</div>
+            <t t-else="" t-call="portal.portal_table">
+                <thead><tr><th>When</th><th>Topic</th><th>Subject</th><th/></tr></thead>
+                <tbody>
+                    <tr t-foreach="past" t-as="lc">
+                        <td><t t-out="lc.start" t-options="{'widget': 'datetime'}"/></td>
+                        <td t-out="lc.name"/>
+                        <td t-out="lc.subject_id.name"/>
+                        <td class="text-end">
+                            <a t-if="lc.recording_url" t-att-href="lc.recording_url" target="_blank" rel="noopener"
+                               class="btn btn-sm btn-outline-secondary">Watch Recording</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+</odoo>

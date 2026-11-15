@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edu_mgmt_exam_root" name="Examinations" parent="edu_mgmt_core.menu_edu_mgmt_root" sequence="25"/>
+    <menuitem id="menu_edu_mgmt_exam" name="Examinations" parent="menu_edu_mgmt_exam_root"
+              action="edu_mgmt_exam_action" sequence="10"/>
+    <menuitem id="menu_edu_mgmt_exam_paper" name="Papers / Award Lists" parent="menu_edu_mgmt_exam_root"
+              action="edu_mgmt_exam_paper_action" sequence="20"/>
+    <menuitem id="menu_edu_mgmt_exam_mark" name="Marks Entry" parent="menu_edu_mgmt_exam_root"
+              action="edu_mgmt_exam_mark_action" sequence="30"/>
+    <menuitem id="menu_edu_mgmt_exam_result" name="Results" parent="menu_edu_mgmt_exam_root"
+              action="edu_mgmt_exam_result_action" sequence="40"/>
+
+    <menuitem id="menu_edu_mgmt_config_exam" name="Examinations" parent="edu_mgmt_core.menu_edu_mgmt_config" sequence="40"/>
+    <menuitem id="menu_edu_mgmt_grading_scale" name="Grading Scales" parent="menu_edu_mgmt_config_exam"
+              action="edu_mgmt_grading_scale_action" sequence="10"/>
+    <menuitem id="menu_edu_mgmt_exam_type" name="Exam Types" parent="menu_edu_mgmt_config_exam"
+              action="edu_mgmt_exam_type_action" sequence="20"/>
+</odoo>

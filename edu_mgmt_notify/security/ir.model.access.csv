@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sms_gateway_officer,sms gateway officer,model_edu_mgmt_sms_gateway,edu_mgmt_core.group_edu_officer,1,0,0,0
+access_sms_gateway_manager,sms gateway manager,model_edu_mgmt_sms_gateway,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_sms_message_teacher,sms message teacher,model_edu_mgmt_sms_message,edu_mgmt_core.group_edu_teacher,1,0,1,0
+access_sms_message_officer,sms message officer,model_edu_mgmt_sms_message,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_sms_composer_officer,sms composer officer,model_edu_mgmt_sms_composer,edu_mgmt_core.group_edu_officer,1,1,1,1

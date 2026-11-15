@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fee_head_teacher,fee head teacher,model_edu_mgmt_fee_head,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_fee_head_invoice,fee head invoicing,model_edu_mgmt_fee_head,account.group_account_invoice,1,0,0,0
+access_fee_head_manager,fee head manager,model_edu_mgmt_fee_head,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_fee_structure_teacher,fee structure teacher,model_edu_mgmt_fee_structure,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_fee_structure_invoice,fee structure invoicing,model_edu_mgmt_fee_structure,account.group_account_invoice,1,0,0,0
+access_fee_structure_manager,fee structure manager,model_edu_mgmt_fee_structure,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_fee_structure_line_teacher,fee structure line teacher,model_edu_mgmt_fee_structure_line,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_fee_structure_line_invoice,fee structure line invoicing,model_edu_mgmt_fee_structure_line,account.group_account_invoice,1,0,0,0
+access_fee_structure_line_manager,fee structure line manager,model_edu_mgmt_fee_structure_line,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_concession_type_teacher,concession type teacher,model_edu_mgmt_fee_concession_type,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_concession_type_invoice,concession type invoicing,model_edu_mgmt_fee_concession_type,account.group_account_invoice,1,0,0,0
+access_concession_type_manager,concession type manager,model_edu_mgmt_fee_concession_type,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_student_concession_teacher,student concession teacher,model_edu_mgmt_student_concession,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_student_concession_invoice,student concession invoicing,model_edu_mgmt_student_concession,account.group_account_invoice,1,0,0,0
+access_student_concession_officer,student concession officer,model_edu_mgmt_student_concession,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_fee_batch_invoice,fee batch invoicing,model_edu_mgmt_fee_batch,account.group_account_invoice,1,1,1,0
+access_fee_batch_officer,fee batch officer,model_edu_mgmt_fee_batch,edu_mgmt_core.group_edu_officer,1,0,0,0
+access_fee_batch_manager,fee batch manager,model_edu_mgmt_fee_batch,edu_mgmt_core.group_edu_manager,1,1,1,1

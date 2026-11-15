@@ -1,0 +1,43 @@
+# Education Management – Education ERP + LMS for Odoo 19
+
+School, college and university management for **Odoo 19 Community and Enterprise**, built around
+Pakistani institutions. Every module is standalone and only extends Odoo through inheritance.
+
+| Module | Status | Depends on |
+|---|---|---|
+| `edu_mgmt_core` – campuses, years/terms, programs, classes/semesters, subjects, sections, students, guardians, teachers, enrollments, promotion, SLC, ID cards | done | `hr` |
+| `edu_mgmt_admission` – campaigns, quotas, merit formula, entry test, merit lists, one-click admission | done | `edu_mgmt_core` |
+| `edu_mgmt_fees` – fee heads/structures, concessions, challan batches, 3-part bank challan, late fine, 236I tax, defaulters | done | `edu_mgmt_core`, `account` |
+| `edu_mgmt_timetable` – bell schedule, section timetables, teacher/room clash detection, arrangements, teaching load | done | `edu_mgmt_core` |
+| `edu_mgmt_attendance` – daily/subject attendance, leave applications, short attendance, absent e-mails, monthly register | done | `edu_mgmt_core` |
+| `edu_mgmt_exam` – grading (BISE/HEC/Cambridge), date sheet, marks entry, results, positions, GPA/CGPA, DMC, tabulation, transcript | done | `edu_mgmt_core` |
+| `edu_mgmt_lms` – eLearning courses linked to sections (auto enroll), assignments & portal submissions, live classes, student/parent portal, completion certificates | done | `edu_mgmt_core`, `website_slides` |
+| `edu_mgmt_library` – catalogue, accession register, issue/return/renew, late fines | done | `edu_mgmt_core` |
+| `edu_mgmt_transport` – vehicles, routes & stops, student allocation, route sheet | done | `edu_mgmt_core` |
+| `edu_mgmt_hostel` – hostels, rooms, beds, allocation with gender/capacity checks, mess | done | `edu_mgmt_core` |
+| `edu_mgmt_admission_website` – online admission form, application status, admit card download | done | `edu_mgmt_admission`, `website` |
+| `edu_mgmt_notify` – SMS/WhatsApp gateways (generic HTTP, Twilio, WhatsApp Cloud), queue, bulk messages | done | `edu_mgmt_core` |
+| `edu_mgmt_transport_fees`, `edu_mgmt_hostel_fees`, `edu_mgmt_notify_attendance`, `edu_mgmt_notify_fees` – auto-install bridges | done | |
+| `edu_mgmt_dashboard` – home-page dashboards (KPIs, charts, tables per area, campus / year filters) | done | `edu_mgmt_core` |
+| `edu_mgmt_suite` – installs everything in one click | done | all of the above |
+
+## Run the development instance
+
+```bash
+python odoo-bin -c server/odoo.conf -d edu_mgmt --db-filter ^edu_mgmt$ \
+  --addons-path "<odoo>/addons,D:\Odoo_Education" --http-port 8071 --gevent-port 8073
+```
+
+## Tests
+
+```bash
+python odoo-bin ... -i edu_mgmt_suite -u <all edu_mgmt_* modules> \
+  --test-tags edu_mgmt --stop-after-init
+```
+
+## Marketplace
+
+Every module has `static/description/icon.png`, `banner.png` and `index.html` (store page) and an `images` key in
+its manifest. Before publishing: set `price`/`currency` (or keep free), real author / website / support e-mail,
+add real screenshots, and run the test suite on clean Odoo 19 Community and Enterprise databases.
+Licence: OPL-1 (Odoo Proprietary License). Only Community modules are required (hr, account, website, website_slides, portal), so it runs on both editions.

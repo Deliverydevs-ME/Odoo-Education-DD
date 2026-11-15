@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_substitution_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.substitution.list</field>
+        <field name="model">edu.mgmt.substitution</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'">
+                <field name="date"/>
+                <field name="absent_teacher_id"/>
+                <field name="line_id"/>
+                <field name="section_id"/>
+                <field name="subject_id"/>
+                <field name="substitute_teacher_id"/>
+                <field name="reason" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_substitution_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.substitution.form</field>
+        <field name="model">edu.mgmt.substitution</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="weekday" invisible="1"/>
+                            <field name="absent_teacher_id"/>
+                            <field name="line_id"/>
+                            <field name="reason"/>
+                        </group>
+                        <group>
+                            <field name="section_id"/>
+                            <field name="subject_id"/>
+                            <field name="substitute_teacher_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_substitution_action" model="ir.actions.act_window">
+        <field name="name">Teacher Arrangements</field>
+        <field name="res_model">edu.mgmt.substitution</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No arrangements yet</p>
+            <p>When a teacher is absent, assign a free teacher to each of their lectures for the day.</p>
+        </field>
+    </record>
+</odoo>

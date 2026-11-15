@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_timing_teacher,timing teacher,model_edu_mgmt_timing,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_timing_manager,timing manager,model_edu_mgmt_timing,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_timetable_teacher,timetable teacher,model_edu_mgmt_timetable,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_timetable_officer,timetable officer,model_edu_mgmt_timetable,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_timetable_line_teacher,timetable line teacher,model_edu_mgmt_timetable_line,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_timetable_line_officer,timetable line officer,model_edu_mgmt_timetable_line,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_substitution_teacher,substitution teacher,model_edu_mgmt_substitution,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_substitution_officer,substitution officer,model_edu_mgmt_substitution,edu_mgmt_core.group_edu_officer,1,1,1,1

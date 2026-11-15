@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="slide_channel_view_form_inherit_edu_mgmt" model="ir.ui.view">
+        <field name="name">slide.channel.form.inherit.edu.mgmt</field>
+        <field name="model">slide.channel</field>
+        <field name="inherit_id" ref="website_slides.view_slide_channel_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Education Management" name="edu_mgmt">
+                    <group>
+                        <group>
+                            <field name="edu_mgmt_section_ids" widget="many2many_tags"/>
+                            <field name="edu_mgmt_subject_id"/>
+                            <field name="edu_mgmt_teacher_id"/>
+                        </group>
+                        <group>
+                            <field name="edu_mgmt_auto_sync"/>
+                            <field name="edu_mgmt_student_count"/>
+                            <button name="action_edu_mgmt_sync" type="object" string="Sync Students Now"
+                                    class="btn-secondary" icon="fa-refresh" colspan="2"
+                                    invisible="not edu_mgmt_section_ids"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Students actively enrolled in the selected sections (and registered for the subject) are
+                        enrolled automatically; students who leave or get promoted are removed.
+                        Use visibility "Course Attendees" to keep the course private to them.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_slide_channel_action" model="ir.actions.act_window">
+        <field name="name">Online Courses</field>
+        <field name="res_model">slide.channel</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an online course</p>
+            <p>Add videos, documents, articles and quizzes, then link it to sections in the Education Management tab.</p>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_slide_channel_partner_view_list" model="ir.ui.view">
+        <field name="name">slide.channel.partner.list.edu.mgmt</field>
+        <field name="model">slide.channel.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="channel_id"/>
+                <field name="partner_id"/>
+                <field name="member_status"/>
+                <field name="completed_slides_count" string="Completed"/>
+                <field name="completion" widget="progressbar"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_slide_channel_partner_action" model="ir.actions.act_window">
+        <field name="name">Course Progress</field>
+        <field name="res_model">slide.channel.partner</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="view_id" ref="edu_mgmt_slide_channel_partner_view_list"/>
+        <field name="domain">[('member_status', '!=', 'invited')]</field>
+        <field name="context">{'create': False, 'search_default_groupby_channel_id': 1}</field>
+    </record>
+</odoo>

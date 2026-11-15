@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="exam_type_monthly" model="edu.mgmt.exam.type">
+        <field name="name">Monthly Test</field><field name="code">MT</field>
+        <field name="sequence">1</field><field name="is_final" eval="False"/>
+    </record>
+    <record id="exam_type_mid" model="edu.mgmt.exam.type">
+        <field name="name">Mid Term</field><field name="code">MID</field>
+        <field name="sequence">2</field><field name="is_final" eval="False"/>
+    </record>
+    <record id="exam_type_final" model="edu.mgmt.exam.type">
+        <field name="name">Final Term / Annual</field><field name="code">FIN</field>
+        <field name="sequence">3</field><field name="is_final" eval="True"/>
+    </record>
+    <record id="exam_type_sendup" model="edu.mgmt.exam.type">
+        <field name="name">Send-up / Pre-Board</field><field name="code">SUP</field>
+        <field name="sequence">4</field><field name="is_final" eval="False"/>
+    </record>
+    <record id="exam_type_sem_mid" model="edu.mgmt.exam.type">
+        <field name="name">Semester Mid</field><field name="code">SMID</field>
+        <field name="sequence">5</field><field name="is_final" eval="False"/>
+    </record>
+    <record id="exam_type_sem_final" model="edu.mgmt.exam.type">
+        <field name="name">Semester Final</field><field name="code">SFIN</field>
+        <field name="sequence">6</field><field name="is_final" eval="True"/>
+    </record>
+    <record id="exam_type_sessional" model="edu.mgmt.exam.type">
+        <field name="name">Sessional (Quiz / Assignment)</field><field name="code">SES</field>
+        <field name="sequence">7</field><field name="is_final" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="admission_field">
+        <div t-attf-class="mb-3 #{col or 'col-md-6'}">
+            <label class="form-label" t-att-for="name"><t t-out="label"/><span t-if="required" class="text-danger"> *</span></label>
+            <input t-att-type="input_type or 'text'" t-att-name="name" t-att-id="name" t-att-value="post.get(name, '')"
+                   t-att-placeholder="placeholder" t-att-required="'required' if required else None"
+                   t-attf-class="form-control #{'is-invalid' if errors.get(name) else ''}"/>
+            <div t-if="errors.get(name)" class="invalid-feedback" t-out="errors.get(name)"/>
+        </div>
+    </template>
+
+    <!-- List of open campaigns -->
+    <template id="admission_index" name="Admissions">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <h1 class="mb-1">Admissions Open</h1>
+                <p class="lead text-muted">Apply online. Keep your application number to check your status and download the admit card.</p>
+                <div class="mb-4"><a href="/admission/status" class="btn btn-outline-primary">Check Application Status</a></div>
+                <div t-if="not registers" class="alert alert-info">There are no open admissions at the moment. Please check again later.</div>
+                <div class="row">
+                    <div t-foreach="registers" t-as="reg" class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h4 class="card-title" t-out="reg.program_id.name"/>
+                                <h6 class="text-muted" t-out="reg.name"/>
+                                <ul class="list-unstyled small mt-3">
+                                    <li><b>Class:</b> <t t-out="reg.class_id.name"/></li>
+                                    <li t-if="reg.campus_id"><b>Campus:</b> <t t-out="reg.campus_id.name"/></li>
+                                    <li><b>Session:</b> <t t-out="reg.academic_year_id.name"/></li>
+                                    <li><b>Seats:</b> <t t-out="reg.total_seats"/></li>
+                                    <li><b>Last date:</b> <t t-out="reg.date_end" t-options="{'widget': 'date'}"/></li>
+                                    <li t-if="reg.application_fee"><b>Application fee:</b>
+                                        <t t-out="reg.application_fee" t-options="{'widget': 'monetary', 'display_currency': reg.currency_id}"/></li>
+                                    <li t-if="reg.min_percentage"><b>Eligibility:</b> at least <t t-out="'%g' % reg.min_percentage"/>% marks</li>
+                                    <li t-if="reg.test_required and reg.test_date"><b>Entry test:</b>
+                                        <t t-out="reg.test_date" t-options="{'widget': 'datetime'}"/></li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pb-3">
+                                <a t-attf-href="/admission/apply/#{reg.id}" class="btn btn-primary w-100">Apply Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Application form -->
+    <template id="admission_form" name="Admission Form">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5">
+                <h2 t-out="register.name"/>
+                <p class="text-muted"><t t-out="register.program_id.name"/> - <t t-out="register.class_id.name"/>
+                    | Last date: <t t-out="register.date_end" t-options="{'widget': 'date'}"/></p>
+                <div t-if="register.note" class="alert alert-light border" t-out="register.note"/>
+                <div t-if="errors" class="alert alert-danger">
+                    Please correct the highlighted fields.
+                    <div t-if="errors.get('form')" t-out="errors.get('form')"/>
+                </div>
+                <form t-attf-action="/admission/apply/#{register.id}/submit" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <h5 class="mt-4 border-bottom pb-1">Applicant</h5>
+                    <div class="row">
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'applicant_name'"/><t t-set="label">Full Name (as per B-Form / CNIC)</t><t t-set="required" t-value="True"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'cnic'"/><t t-set="label">B-Form / CNIC No.</t><t t-set="placeholder">12345-1234567-1</t><t t-set="required" t-value="True"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'date_of_birth'"/><t t-set="label">Date of Birth</t><t t-set="input_type" t-value="'date'"/><t t-set="required" t-value="True"/><t t-set="col" t-value="'col-md-4'"/></t>
+                        <div class="mb-3 col-md-4">
+                            <label class="form-label" for="gender">Gender <span class="text-danger">*</span></label>
+                            <select name="gender" id="gender" t-attf-class="form-select #{'is-invalid' if errors.get('gender') else ''}" required="required">
+                                <option value="">Select...</option>
+                                <option value="male" t-att-selected="post.get('gender') == 'male'">Male</option>
+                                <option value="female" t-att-selected="post.get('gender') == 'female'">Female</option>
+                                <option value="other" t-att-selected="post.get('gender') == 'other'">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 col-md-4">
+                            <label class="form-label" for="religion">Religion</label>
+                            <select name="religion" id="religion" class="form-select">
+                                <option value="islam">Islam</option>
+                                <option value="christianity" t-att-selected="post.get('religion') == 'christianity'">Christianity</option>
+                                <option value="hinduism" t-att-selected="post.get('religion') == 'hinduism'">Hinduism</option>
+                                <option value="sikhism" t-att-selected="post.get('religion') == 'sikhism'">Sikhism</option>
+                                <option value="other" t-att-selected="post.get('religion') == 'other'">Other</option>
+                            </select>
+                        </div>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'phone'"/><t t-set="label">Applicant Mobile</t><t t-set="placeholder">03XX-XXXXXXX</t><t t-set="col" t-value="'col-md-4'"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'email'"/><t t-set="label">E-mail</t><t t-set="input_type" t-value="'email'"/><t t-set="col" t-value="'col-md-4'"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'previous_institution'"/><t t-set="label">Last Institution Attended</t><t t-set="col" t-value="'col-md-4'"/></t>
+                    </div>
+                    <h5 class="mt-4 border-bottom pb-1">Father / Guardian</h5>
+                    <div class="row">
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'father_name'"/><t t-set="label">Father / Guardian Name</t><t t-set="required" t-value="True"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'father_cnic'"/><t t-set="label">Father / Guardian CNIC</t><t t-set="placeholder">12345-1234567-1</t><t t-set="required" t-value="True"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'father_phone'"/><t t-set="label">Mobile No.</t><t t-set="placeholder">03XX-XXXXXXX</t><t t-set="required" t-value="True"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'father_occupation'"/><t t-set="label">Occupation</t></t>
+                    </div>
+                    <h5 class="mt-4 border-bottom pb-1">Address &amp; Domicile</h5>
+                    <div class="row">
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'street'"/><t t-set="label">Address</t><t t-set="col" t-value="'col-md-12'"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'city'"/><t t-set="label">City</t><t t-set="col" t-value="'col-md-4'"/></t>
+                        <div class="mb-3 col-md-4">
+                            <label class="form-label" for="state_id">Province</label>
+                            <select name="state_id" id="state_id" class="form-select">
+                                <option value="">Select...</option>
+                                <option t-foreach="provinces" t-as="p" t-att-value="p.id" t-att-selected="post.get('state_id') == str(p.id)" t-out="p.name"/>
+                            </select>
+                        </div>
+                        <div class="mb-3 col-md-4">
+                            <label class="form-label" for="domicile_state_id">Domicile Province</label>
+                            <select name="domicile_state_id" id="domicile_state_id" class="form-select">
+                                <option value="">Select...</option>
+                                <option t-foreach="provinces" t-as="p" t-att-value="p.id" t-att-selected="post.get('domicile_state_id') == str(p.id)" t-out="p.name"/>
+                            </select>
+                        </div>
+                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'domicile_district'"/><t t-set="label">Domicile District</t><t t-set="col" t-value="'col-md-4'"/></t>
+                    </div>
+                    <h5 class="mt-4 border-bottom pb-1">Quota &amp; Special Status</h5>
+                    <div class="row">
+                        <div class="mb-3 col-md-4" t-if="quotas">
+                            <label class="form-label" for="category_id">Apply on Quota</label>
+                            <select name="category_id" id="category_id" class="form-select">
+                                <option t-foreach="quotas" t-as="q" t-att-value="q.id" t-att-selected="post.get('category_id') == str(q.id)" t-out="q.name"/>
+                            </select>
+                        </div>
+                        <div class="mb-3 col-md-8 pt-4">
+                            <label class="me-3"><input type="checkbox" name="is_hafiz" value="1" t-att-checked="'checked' if post.get('is_hafiz') else None"/> Hafiz-e-Quran</label>
+                            <label class="me-3"><input type="checkbox" name="is_disabled" value="1" t-att-checked="'checked' if post.get('is_disabled') else None"/> Special Person</label>
+                            <label><input type="checkbox" name="is_orphan" value="1" t-att-checked="'checked' if post.get('is_orphan') else None"/> Orphan</label>
+                        </div>
+                    </div>
+                    <h5 class="mt-4 border-bottom pb-1">Academic Record</h5>
+                    <t t-foreach="[('ssc', 'SSC / Matric / O-Level'), ('hssc', 'HSSC / Intermediate / A-Level')]" t-as="exam">
+                        <p class="fw-bold mb-1" t-out="exam[1]"/>
+                        <div class="row">
+                            <div class="mb-3 col-md-3">
+                                <select t-att-name="exam[0] + '_board_id'" class="form-select">
+                                    <option value="">Board...</option>
+                                    <option t-foreach="boards" t-as="b" t-att-value="b.id" t-att-selected="post.get(exam[0] + '_board_id') == str(b.id)" t-out="b.name"/>
+                                </select>
+                            </div>
+                            <div class="mb-3 col-md-2"><input t-att-name="exam[0] + '_group'" class="form-control" placeholder="Group" t-att-value="post.get(exam[0] + '_group', '')"/></div>
+                            <div class="mb-3 col-md-2"><input t-att-name="exam[0] + '_roll_no'" class="form-control" placeholder="Roll No." t-att-value="post.get(exam[0] + '_roll_no', '')"/></div>
+                            <div class="mb-3 col-md-1"><input t-att-name="exam[0] + '_year'" class="form-control" placeholder="Year" t-att-value="post.get(exam[0] + '_year', '')"/></div>
+                            <div class="mb-3 col-md-2"><input type="number" t-att-name="exam[0] + '_total'" class="form-control" placeholder="Total Marks" t-att-value="post.get(exam[0] + '_total', '')"/></div>
+                            <div class="mb-3 col-md-2">
+                                <input type="number" step="0.01" t-att-name="exam[0] + '_obtained'" placeholder="Obtained"
+                                       t-attf-class="form-control #{'is-invalid' if errors.get(exam[0] + '_obtained') else ''}" t-att-value="post.get(exam[0] + '_obtained', '')"/>
+                                <div t-if="errors.get(exam[0] + '_obtained')" class="invalid-feedback" t-out="errors.get(exam[0] + '_obtained')"/>
+                            </div>
+                        </div>
+                    </t>
+                    <h5 class="mt-4 border-bottom pb-1">Photo &amp; Documents</h5>
+                    <div class="row">
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label" for="photo">Passport size photo</label>
+                            <input type="file" name="photo" id="photo" accept="image/*" t-attf-class="form-control #{'is-invalid' if errors.get('photo') else ''}"/>
+                            <div t-if="errors.get('photo')" class="invalid-feedback" t-out="errors.get('photo')"/>
+                        </div>
+                        <div class="mb-3 col-md-6">
+                            <label class="form-label" for="documents">B-Form, result cards, domicile (PDF / images, max 5 MB each)</label>
+                            <input type="file" name="documents" id="documents" multiple="multiple" class="form-control"/>
+                        </div>
+                    </div>
+                    <div class="form-check my-3">
+                        <input class="form-check-input" type="checkbox" id="declaration" required="required"/>
+                        <label class="form-check-label" for="declaration">I declare that the information given is correct. False information may lead to cancellation of admission.</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Submit Application</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <!-- Confirmation -->
+    <template id="admission_thanks" name="Application Received">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5 text-center">
+                <h1 class="text-success"><i class="fa fa-check-circle"/> Application Received</h1>
+                <p class="lead">Thank you, <b t-out="application.applicant_name"/>.</p>
+                <div class="card d-inline-block p-4 my-3">
+                    <div class="text-muted">Your application number</div>
+                    <div class="display-6 fw-bold" t-out="application.name"/>
+                </div>
+                <p>Please note this number. Use it with your B-Form / CNIC on the <a href="/admission/status">status page</a>
+                    to track your application and download the entry test admit card.</p>
+                <p t-if="application.register_id.application_fee">
+                    Application fee: <b t-out="application.register_id.application_fee" t-options="{'widget': 'monetary', 'display_currency': application.register_id.currency_id}"/>.
+                    Your application will be processed after the fee is received.
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <!-- Status -->
+    <template id="admission_status" name="Application Status">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5" style="max-width: 760px;">
+                <h1>Application Status</h1>
+                <form action="/admission/status" method="get" class="row g-2 my-3">
+                    <div class="col-md-5"><input name="application_no" class="form-control" placeholder="Application No. (APP-...)" t-att-value="application_no" required="required"/></div>
+                    <div class="col-md-5"><input name="cnic" class="form-control" placeholder="B-Form / CNIC" t-att-value="cnic" required="required"/></div>
+                    <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Check</button></div>
+                </form>
+                <div t-if="searched and not application" class="alert alert-warning">No application found. Please check the application number and B-Form / CNIC.</div>
+                <div t-if="application" class="card">
+                    <div class="card-body">
+                        <h4 t-out="application.applicant_name"/>
+                        <p class="text-muted"><t t-out="application.name"/> - <t t-out="application.register_id.name"/></p>
+                        <table class="table table-sm">
+                            <tr><td>Status</td><td><b t-out="dict(application._fields['state'].selection).get(application.state)"/></td></tr>
+                            <tr t-if="application.test_roll_no"><td>Entry Test Roll No.</td><td><b t-out="application.test_roll_no"/></td></tr>
+                            <tr t-if="application.register_id.test_date and application.test_roll_no"><td>Test Date</td><td><t t-out="application.register_id.test_date" t-options="{'widget': 'datetime'}"/> - <t t-out="application.register_id.test_venue"/></td></tr>
+                            <tr t-if="application.merit_position"><td>Merit Position</td><td t-out="application.merit_position"/></tr>
+                            <tr t-if="application.aggregate and application.merit_position"><td>Aggregate</td><td><t t-out="'%.3f' % application.aggregate"/>%</td></tr>
+                            <tr t-if="application.allotted_quota_id"><td>Selected on</td><td t-out="application.allotted_quota_id.category_id.name"/></tr>
+                        </table>
+                        <div t-if="application.state == 'selected'" class="alert alert-success">Congratulations! You have been selected. Please visit the admission office to complete your admission.</div>
+                        <div t-if="application.state == 'admitted'" class="alert alert-success">You have been admitted. Welcome!</div>
+                        <a t-if="application.test_roll_no and application.state in ('verified', 'selected', 'waitlisted')"
+                           t-attf-href="/admission/status/admit-card?application_no=#{application.name}&amp;cnic=#{application.cnic}"
+                           class="btn btn-outline-primary"><i class="fa fa-download"/> Download Admit Card</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

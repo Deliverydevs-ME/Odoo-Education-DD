@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_edu_mgmt_tabulation" model="report.paperformat">
+        <field name="name">Education Management Tabulation (A4 Landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_date_sheet" model="ir.actions.report">
+        <field name="name">Date Sheet</field>
+        <field name="model">edu.mgmt.exam</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_exam.report_date_sheet</field>
+        <field name="report_file">edu_mgmt_exam.report_date_sheet</field>
+        <field name="print_report_name">'Date Sheet - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_exam"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_tabulation" model="ir.actions.report">
+        <field name="name">Tabulation Sheet</field>
+        <field name="model">edu.mgmt.exam</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_exam.report_tabulation</field>
+        <field name="report_file">edu_mgmt_exam.report_tabulation</field>
+        <field name="print_report_name">'Tabulation - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_edu_mgmt_tabulation"/>
+        <field name="binding_model_id" ref="model_edu_mgmt_exam"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_award_list" model="ir.actions.report">
+        <field name="name">Award List</field>
+        <field name="model">edu.mgmt.exam.paper</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_exam.report_award_list</field>
+        <field name="report_file">edu_mgmt_exam.report_award_list</field>
+        <field name="print_report_name">'Award List - %s' % (object.subject_id.name)</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_exam_paper"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_result_card" model="ir.actions.report">
+        <field name="name">Result Card / DMC</field>
+        <field name="model">edu.mgmt.exam.result</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_exam.report_result_card</field>
+        <field name="report_file">edu_mgmt_exam.report_result_card</field>
+        <field name="print_report_name">'Result - %s' % (object.student_id.name)</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_exam_result"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_roll_slip" model="ir.actions.report">
+        <field name="name">Roll Number Slip</field>
+        <field name="model">edu.mgmt.exam.result</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_exam.report_roll_slip</field>
+        <field name="report_file">edu_mgmt_exam.report_roll_slip</field>
+        <field name="print_report_name">'Roll Slip - %s' % (object.student_id.name)</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_exam_result"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_transcript" model="ir.actions.report">
+        <field name="name">Transcript</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_exam.report_transcript</field>
+        <field name="report_file">edu_mgmt_exam.report_transcript</field>
+        <field name="print_report_name">'Transcript - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="edu_mgmt_core.model_edu_mgmt_student"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

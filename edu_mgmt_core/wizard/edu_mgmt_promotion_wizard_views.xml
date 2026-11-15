@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_promotion_wizard_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.promotion.wizard.form</field>
+        <field name="model">edu.mgmt.promotion.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Promote / Detain Students">
+                <group>
+                    <group string="From">
+                        <field name="section_id" readonly="1"/>
+                        <field name="from_class_id"/>
+                    </group>
+                    <group string="To">
+                        <field name="to_academic_year_id"/>
+                        <field name="to_class_id" placeholder="Leave empty if this is the final class (graduate)"/>
+                        <field name="to_section_id" invisible="not to_class_id"
+                               placeholder="Auto: same section name in new year"/>
+                        <field name="repeat_section_id" placeholder="Auto: same section name in new year"/>
+                    </group>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="to_class_id">
+                    No next class: promoted students will be marked as <b>Graduated / Alumni</b>.
+                </div>
+                <field name="line_ids">
+                    <list editable="bottom" create="0">
+                        <field name="roll_no"/>
+                        <field name="student_id"/>
+                        <field name="enrollment_id" column_invisible="1"/>
+                        <field name="decision" widget="radio" options="{'horizontal': true}"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

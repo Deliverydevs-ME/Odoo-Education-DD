@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="exam_time">
+        <t t-if="t_from">
+            <t t-out="'%d:%02d' % (int(t_from), round((t_from % 1) * 60))"/>
+            <t t-if="t_to"> - <t t-out="'%d:%02d' % (int(t_to), round((t_to % 1) * 60))"/></t>
+        </t>
+    </template>
+
+    <!-- Date sheet -->
+    <template id="report_date_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="exam">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">Date Sheet</h3>
+                        <h5 class="text-center" t-out="exam.name"/>
+                        <p class="text-center">Session <t t-out="exam.academic_year_id.name"/></p>
+                        <t t-foreach="exam.class_ids" t-as="klass">
+                            <h5 class="mt-3" t-out="klass.display_name"/>
+                            <table class="table table-sm table-bordered">
+                                <thead><tr><th>Date</th><th>Day</th><th>Time</th><th>Subject</th><th class="text-end">Marks</th><th>Venue</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="exam.paper_ids.filtered(lambda p: p.class_id == klass)" t-as="paper">
+                                        <td><t t-out="paper.date" t-options="{'widget': 'date'}"/></td>
+                                        <td t-out="paper.date and paper.date.strftime('%A')"/>
+                                        <td><t t-set="t_from" t-value="paper.start_time"/><t t-set="t_to" t-value="paper.end_time"/><t t-call="edu_mgmt_exam.exam_time"/></td>
+                                        <td t-out="paper.subject_id.name"/>
+                                        <td class="text-end" t-out="'%g' % paper.max_marks"/>
+                                        <td t-out="paper.room_id.name"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <div t-if="exam.instructions" t-out="exam.instructions"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Award list (per paper) -->
+    <template id="report_award_list">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="paper">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">Award List</h3>
+                        <table class="table table-sm" style="border: 0;">
+                            <tr>
+                                <td>Exam: <b t-out="paper.exam_id.name"/></td>
+                                <td>Class: <b t-out="paper.class_id.display_name"/></td>
+                                <td>Subject: <b t-out="paper.subject_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <td>Total Marks: <b t-out="'%g' % paper.max_marks"/></td>
+                                <td>Pass Marks: <b t-out="'%g' % paper.pass_marks"/></td>
+                                <td>Examiner: <b t-out="paper.examiner_id.name or '-'"/></td>
+                            </tr>
+                        </table>
+                        <table class="table table-sm table-bordered">
+                            <thead><tr><th>#</th><th>Roll No</th><th>Student</th><th>Section</th>
+                                <th class="text-end">Theory</th><th class="text-end" t-if="paper.max_marks_practical">Practical</th>
+                                <th class="text-end">Total</th><th>In Words / Remarks</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="paper.mark_ids.sorted(lambda m: (m.section_id.name, m.roll_no_sort))" t-as="mark">
+                                    <td t-out="mark_index + 1"/>
+                                    <td t-out="mark.roll_no"/>
+                                    <td t-out="mark.student_id.name"/>
+                                    <td t-out="mark.section_id.name"/>
+                                    <td class="text-end"><t t-if="mark.is_entered" t-out="'Abs' if mark.is_absent else '%g' % mark.theory_marks"/></td>
+                                    <td class="text-end" t-if="paper.max_marks_practical"><t t-if="mark.is_entered and not mark.is_absent" t-out="'%g' % mark.practical_marks"/></td>
+                                    <td class="text-end"><t t-if="mark.is_entered" t-out="'%g' % mark.obtained"/></td>
+                                    <td t-out="mark.remarks"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row" style="margin-top: 60px;">
+                            <div class="col-6 text-center"><hr/>Examiner Signature</div>
+                            <div class="col-6 text-center"><hr/>Controller of Examinations</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Result card / DMC -->
+    <template id="report_result_card_document">
+        <t t-call="web.external_layout">
+            <t t-set="student" t-value="result.student_id"/>
+            <div class="page">
+                <h3 class="text-center">
+                    <t t-if="result.is_final">DETAILED MARKS CERTIFICATE</t><t t-else="">RESULT CARD</t>
+                </h3>
+                <h5 class="text-center" t-out="result.exam_id.name"/>
+                <div class="row mt-3">
+                    <div class="col-9">
+                        <table class="table table-sm table-bordered">
+                            <tr><td style="width: 30%">Name</td><td><b t-out="student.name"/></td>
+                                <td style="width: 20%">Roll No.</td><td t-out="result.roll_no"/></tr>
+                            <tr><td>Father Name</td><td t-out="student.father_name"/>
+                                <td>Exam Roll No.</td><td t-out="result.exam_roll_no"/></tr>
+                            <tr><td>Class / Section</td><td><t t-out="result.class_id.display_name"/> - <t t-out="result.section_id.name"/></td>
+                                <td>Reg. No.</td><td t-out="student.registration_no"/></tr>
+                        </table>
+                    </div>
+                    <div class="col-3 text-center">
+                        <img t-if="student.image_1920" t-att-src="image_data_uri(student.image_1920)"
+                             style="width: 28mm; height: 34mm; object-fit: cover; border: 1px solid #999;" alt="Photo"/>
+                    </div>
+                </div>
+                <t t-set="gpa_scale" t-value="result.exam_id.grading_scale_id.scale_type == 'gpa'"/>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th t-if="gpa_scale" class="text-end">Cr. Hrs</th>
+                            <th class="text-end">Max Marks</th>
+                            <th class="text-end">Theory</th>
+                            <th class="text-end">Practical</th>
+                            <th class="text-end">Obtained</th>
+                            <th class="text-end">%</th>
+                            <th>Grade</th>
+                            <th t-if="gpa_scale" class="text-end">GP</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="result.mark_ids.sorted(lambda m: m.subject_id.name or '')" t-as="mark">
+                            <td t-out="mark.subject_id.name"/>
+                            <td t-if="gpa_scale" class="text-end" t-out="'%g' % mark.credit_hours"/>
+                            <td class="text-end" t-out="'%g' % mark.max_marks"/>
+                            <td class="text-end" t-out="'Abs' if mark.is_absent else '%g' % mark.theory_marks"/>
+                            <td class="text-end"><t t-if="mark.max_marks_practical and not mark.is_absent" t-out="'%g' % mark.practical_marks"/></td>
+                            <td class="text-end"><b t-out="'%g' % mark.obtained"/></td>
+                            <td class="text-end" t-out="'%.1f' % mark.percentage"/>
+                            <td t-out="mark.grade"/>
+                            <td t-if="gpa_scale" class="text-end" t-out="'%.2f' % mark.grade_point"/>
+                            <td t-out="'Pass' if mark.is_pass else 'Fail'"
+                                t-att-style="'' if mark.is_pass else 'color: #c00; font-weight: bold;'"/>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr style="font-weight: bold;">
+                            <td>Total</td>
+                            <td t-if="gpa_scale" class="text-end" t-out="'%g' % result.credit_hours"/>
+                            <td class="text-end" t-out="'%g' % result.total_max"/>
+                            <td/><td/>
+                            <td class="text-end" t-out="'%g' % result.total_obtained"/>
+                            <td class="text-end" t-out="'%.2f' % result.percentage"/>
+                            <td t-out="result.grade"/>
+                            <td t-if="gpa_scale" class="text-end" t-out="'%.2f' % result.gpa"/>
+                            <td/>
+                        </tr>
+                    </tfoot>
+                </table>
+                <table class="table table-sm table-bordered" style="width: 60%;">
+                    <tr><td>Result</td><td><b t-out="dict(result._fields['result_status'].selection).get(result.result_status)"/></td></tr>
+                    <tr><td>Percentage / Grade</td><td><t t-out="'%.2f' % result.percentage"/>% (<t t-out="result.grade"/><t t-if="result.grade_remarks"> - <t t-out="result.grade_remarks"/></t>)</td></tr>
+                    <tr t-if="gpa_scale"><td>GPA</td><td t-out="'%.2f' % result.gpa"/></tr>
+                    <tr t-if="result.cgpa"><td>CGPA</td><td t-out="'%.2f' % result.cgpa"/></tr>
+                    <tr t-if="result.position_section"><td>Position in Section</td><td t-out="result.position_section"/></tr>
+                    <tr t-if="result.position_class"><td>Position in Class</td><td t-out="result.position_class"/></tr>
+                </table>
+                <p t-if="result.teacher_remarks"><b>Remarks:</b> <t t-out="result.teacher_remarks"/></p>
+                <div class="row" style="margin-top: 60px;">
+                    <div class="col-4 text-center"><hr/>Class Teacher</div>
+                    <div class="col-4 text-center"><hr/>Parent / Guardian</div>
+                    <div class="col-4 text-center"><hr/>Principal / Controller</div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_result_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="result">
+                <t t-call="edu_mgmt_exam.report_result_card_document"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Roll number slip -->
+    <template id="report_roll_slip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="result">
+                <t t-call="web.external_layout">
+                    <t t-set="student" t-value="result.student_id"/>
+                    <div class="page">
+                        <h3 class="text-center">ROLL NUMBER SLIP</h3>
+                        <h5 class="text-center" t-out="result.exam_id.name"/>
+                        <div class="row mt-3">
+                            <div class="col-9">
+                                <table class="table table-sm table-bordered">
+                                    <tr><td style="width: 35%">Exam Roll No.</td><td><b style="font-size: 15pt" t-out="result.exam_roll_no"/></td></tr>
+                                    <tr><td>Name</td><td><b t-out="student.name"/></td></tr>
+                                    <tr><td>Father Name</td><td t-out="student.father_name"/></tr>
+                                    <tr><td>Class / Section</td><td><t t-out="result.class_id.display_name"/> - <t t-out="result.section_id.name"/></td></tr>
+                                    <tr><td>Reg. No.</td><td t-out="student.registration_no"/></tr>
+                                </table>
+                            </div>
+                            <div class="col-3 text-center">
+                                <img t-if="student.image_1920" t-att-src="image_data_uri(student.image_1920)"
+                                     style="width: 30mm; height: 38mm; object-fit: cover; border: 1px solid #999;" alt="Photo"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered">
+                            <thead><tr><th>Date</th><th>Day</th><th>Time</th><th>Subject</th><th>Venue</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="result.mark_ids.paper_id.sorted(lambda p: (p.date or result.exam_id.date_start, p.start_time))" t-as="paper">
+                                    <td><t t-out="paper.date" t-options="{'widget': 'date'}"/></td>
+                                    <td t-out="paper.date and paper.date.strftime('%A')"/>
+                                    <td><t t-set="t_from" t-value="paper.start_time"/><t t-set="t_to" t-value="paper.end_time"/><t t-call="edu_mgmt_exam.exam_time"/></td>
+                                    <td t-out="paper.subject_id.name"/>
+                                    <td t-out="paper.room_id.name"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <ol class="small">
+                            <li>Bring this slip and your student ID card to every paper.</li>
+                            <li>Mobile phones and any written material are strictly prohibited in the examination hall.</li>
+                            <li>Reach the hall 15 minutes before the paper starts.</li>
+                        </ol>
+                        <div class="row" style="margin-top: 50px;">
+                            <div class="col-6"/>
+                            <div class="col-6 text-center"><hr/>Controller of Examinations</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Tabulation sheet (section-wise) -->
+    <template id="report_tabulation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="exam">
+                <t t-foreach="exam.section_ids" t-as="section">
+                    <t t-call="web.basic_layout">
+                        <div class="page" style="font-family: Arial, sans-serif; font-size: 8pt;">
+                            <style>
+                                .es-tab { width: 100%; border-collapse: collapse; }
+                                .es-tab th, .es-tab td { border: 1px solid #666 !important; padding: 0.6mm 1mm; text-align: center; }
+                                .es-tab td.es-l { text-align: left; white-space: nowrap; }
+                                .es-tab .es-fail { color: #c00; font-weight: bold; }
+                            </style>
+                            <t t-set="tab" t-value="exam._tabulation_data(section)"/>
+                            <h4 class="text-center" style="margin: 0;" t-out="exam.company_id.name"/>
+                            <h5 class="text-center" style="margin: 1mm 0;">Tabulation Sheet - <t t-out="exam.name"/></h5>
+                            <p class="text-center" style="margin: 0 0 2mm 0;"><b t-out="section.display_name"/></p>
+                            <table class="es-tab">
+                                <thead>
+                                    <tr>
+                                        <th>Pos.</th><th>Roll</th><th>Student</th>
+                                        <th t-foreach="tab[0]" t-as="subject" t-out="subject.code or subject.name"/>
+                                        <th>Total</th><th>%</th><th>Grade</th><th>Result</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="tab[1]" t-as="row">
+                                        <t t-set="r" t-value="row['result']"/>
+                                        <td t-out="r.position_section or '-'"/>
+                                        <td t-out="r.roll_no"/>
+                                        <td class="es-l" t-out="r.student_id.name"/>
+                                        <t t-foreach="tab[0]" t-as="subject">
+                                            <t t-set="m" t-value="row['marks'].get(subject.id)"/>
+                                            <td t-att-class="'es-fail' if m and m.is_entered and not m.is_pass else ''">
+                                                <t t-if="m" t-out="'Abs' if m.is_absent else '%g' % m.obtained"/>
+                                            </td>
+                                        </t>
+                                        <td><b t-out="'%g' % r.total_obtained"/>/<t t-out="'%g' % r.total_max"/></td>
+                                        <td t-out="'%.2f' % r.percentage"/>
+                                        <td t-out="r.grade"/>
+                                        <td t-att-class="'es-fail' if r.result_status == 'fail' else ''"
+                                            t-out="dict(r._fields['result_status'].selection).get(r.result_status)"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div style="margin-top: 14mm; width: 100%; overflow: hidden;">
+                                <div style="float: left; width: 28%; border-top: 1px solid #333; text-align: center; padding-top: 1mm;">Class Teacher</div>
+                                <div style="float: left; width: 28%; margin-left: 8%; border-top: 1px solid #333; text-align: center; padding-top: 1mm;">Controller of Examinations</div>
+                                <div style="float: left; width: 28%; margin-left: 8%; border-top: 1px solid #333; text-align: center; padding-top: 1mm;">Principal</div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Transcript -->
+    <template id="report_transcript">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">ACADEMIC TRANSCRIPT</h3>
+                        <table class="table table-sm table-bordered">
+                            <tr><td style="width: 25%">Name</td><td><b t-out="student.name"/></td>
+                                <td style="width: 20%">Reg. No.</td><td t-out="student.registration_no"/></tr>
+                            <tr><td>Father Name</td><td t-out="student.father_name"/>
+                                <td>Program</td><td t-out="student.program_id.name"/></tr>
+                        </table>
+                        <t t-set="results" t-value="student._edu_mgmt_transcript_results()"/>
+                        <p t-if="not results" class="text-muted">No published final results yet.</p>
+                        <t t-foreach="results" t-as="result">
+                            <h6 class="mt-3"><t t-out="result.exam_id.name"/> - <t t-out="result.class_id.display_name"/></h6>
+                            <table class="table table-sm table-bordered">
+                                <thead><tr><th>Code</th><th>Subject</th><th class="text-end">Cr. Hrs</th>
+                                    <th class="text-end">Marks</th><th>Grade</th><th class="text-end">GP</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="result.mark_ids" t-as="mark">
+                                        <td t-out="mark.subject_id.code"/>
+                                        <td t-out="mark.subject_id.name"/>
+                                        <td class="text-end" t-out="'%g' % mark.credit_hours"/>
+                                        <td class="text-end"><t t-out="'%g' % mark.obtained"/>/<t t-out="'%g' % mark.max_marks"/></td>
+                                        <td t-out="mark.grade"/>
+                                        <td class="text-end" t-out="'%.2f' % mark.grade_point"/>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="font-weight: bold;">
+                                        <td colspan="2">GPA: <t t-out="'%.2f' % result.gpa"/> | CGPA: <t t-out="'%.2f' % result.cgpa"/></td>
+                                        <td class="text-end" t-out="'%g' % result.credit_hours"/>
+                                        <td class="text-end" t-out="'%.2f' % result.percentage"/>
+                                        <td t-out="result.grade"/>
+                                        <td/>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </t>
+                        <p t-if="results"><b>Cumulative GPA: <t t-out="'%.2f' % results[-1].cgpa"/></b></p>
+                        <div class="row" style="margin-top: 60px;">
+                            <div class="col-6"/>
+                            <div class="col-6 text-center"><hr/>Controller of Examinations / Registrar</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

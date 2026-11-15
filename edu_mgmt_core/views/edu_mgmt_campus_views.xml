@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_campus_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.campus.list</field>
+        <field name="model">edu.mgmt.campus</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="institution_type"/>
+                <field name="head_id"/>
+                <field name="board_id" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_campus_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.campus.form</field>
+        <field name="model">edu.mgmt.campus</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="logo" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Gulberg Campus"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="institution_type"/>
+                            <field name="head_id"/>
+                            <field name="board_id"/>
+                            <field name="registration_no"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_campus_action" model="ir.actions.act_window">
+        <field name="name">Campuses</field>
+        <field name="res_model">edu.mgmt.campus</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first campus / branch</p>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_board_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.board.list</field>
+        <field name="model">edu.mgmt.board</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="board_type"/>
+                <field name="state_id"/>
+                <field name="city"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_board_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.board.search</field>
+        <field name="model">edu.mgmt.board</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'board_type'}"/>
+                    <filter name="group_state" string="Province" context="{'group_by': 'state_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_board_action" model="ir.actions.act_window">
+        <field name="name">Boards &amp; Awarding Bodies</field>
+        <field name="res_model">edu.mgmt.board</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="edu_mgmt_room_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.room.list</field>
+        <field name="model">edu.mgmt.room</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="room_type"/>
+                <field name="capacity"/>
+                <field name="campus_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_room_action" model="ir.actions.act_window">
+        <field name="name">Rooms &amp; Labs</field>
+        <field name="res_model">edu.mgmt.room</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="edu_mgmt_student_category_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.category.list</field>
+        <field name="model">edu.mgmt.student.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_category_action" model="ir.actions.act_window">
+        <field name="name">Student Categories / Quotas</field>
+        <field name="res_model">edu.mgmt.student.category</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

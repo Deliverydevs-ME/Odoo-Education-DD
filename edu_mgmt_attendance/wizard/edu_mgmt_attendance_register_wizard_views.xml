@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_attendance_register_wizard_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.attendance.register.wizard.form</field>
+        <field name="model">edu.mgmt.attendance.register.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Monthly Attendance Register">
+                <group>
+                    <field name="section_id"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                </group>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_attendance_register_wizard_action" model="ir.actions.act_window">
+        <field name="name">Monthly Attendance Register</field>
+        <field name="res_model">edu.mgmt.attendance.register.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

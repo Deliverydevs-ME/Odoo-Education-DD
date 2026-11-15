@@ -1,0 +1,152 @@
+// Theme-aware: Odoo compiles this file once for the light and once for the dark bundle,
+// so the SCSS variables below resolve to the right colours for each theme.
+.o_edu_dashboard {
+    --edu-accent: #{mix(#2f6fb3, $o-main-text-color, 85%)};
+    --edu-gold: #ffb000;
+    --edu-card-bg: #{$o-view-background-color};
+    --edu-page-bg: #{$o-gray-100};
+    --edu-border: #{$o-gray-300};
+    --edu-muted: #{$o-gray-600};
+    background: var(--edu-page-bg);
+    color: #{$o-main-text-color};
+
+    .o_edu_muted { color: var(--edu-muted) !important; }
+    .o_edu_title { font-weight: 700; letter-spacing: -0.01em; }
+
+    .o_edu_header {
+        position: sticky;
+        top: 0;
+        z-index: 6;
+        background: var(--edu-page-bg);
+        border-bottom: 1px solid var(--edu-border);
+    }
+
+    .o_edu_chip {
+        background: var(--edu-card-bg);
+        border: 1px solid var(--edu-border);
+        color: inherit;
+        border-radius: 999px;
+        &:hover { border-color: var(--edu-accent); color: var(--edu-accent); }
+    }
+
+    .o_edu_section_title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--edu-accent);
+        border-left: 4px solid var(--edu-gold);
+        padding-left: 0.6rem;
+        margin-bottom: 0.9rem;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .o_edu_clickable { cursor: pointer; }
+
+    // Smart alerts
+    .o_edu_insight {
+        display: flex;
+        align-items: center;
+        padding: 0.65rem 0.9rem;
+        border-radius: 0.6rem;
+        font-weight: 500;
+        border: 1px solid transparent;
+        transition: transform 0.12s ease;
+        &.o_edu_clickable:hover { transform: translateX(3px); }
+    }
+    .o_edu_insight_danger { background: rgba(228, 87, 46, 0.14); border-color: rgba(228, 87, 46, 0.45); color: #e4572e; }
+    .o_edu_insight_warning { background: rgba(255, 176, 0, 0.14); border-color: rgba(255, 176, 0, 0.5); color: #c98a00; }
+    .o_edu_insight_info { background: rgba(47, 111, 179, 0.12); border-color: rgba(47, 111, 179, 0.4); color: var(--edu-accent); }
+    .o_edu_insight_success { background: rgba(40, 167, 69, 0.12); border-color: rgba(40, 167, 69, 0.4); color: #28a745; }
+
+    // Cards
+    .o_edu_card, .o_edu_kpi {
+        background: var(--edu-card-bg);
+        border: 1px solid var(--edu-border);
+        border-radius: 0.75rem;
+        padding: 1rem;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .o_edu_card_title { font-weight: 700; color: inherit; }
+
+    .o_edu_kpi {
+        position: relative;
+        overflow: hidden;
+        border-top: 3px solid var(--edu-accent);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+        &.o_edu_clickable:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.15);
+        }
+        .o_edu_kpi_label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--edu-muted);
+            font-weight: 700;
+        }
+        .o_edu_kpi_value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-top: 0.3rem;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+        .o_edu_kpi_icon { font-size: 1.15rem; opacity: 0.4; }
+        .o_edu_spark { width: 80px; height: 34px; flex: 0 0 80px; }
+        .o_edu_progress {
+            height: 4px;
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            background: var(--edu-border);
+            div { height: 100%; border-radius: 2px; background: currentColor; opacity: 0.7; }
+        }
+    }
+    @each $name, $color in (primary: #2f6fb3, success: #28a745, info: #17a2b8, warning: #ffb000, danger: #e4572e, secondary: #8a94a6) {
+        .o_edu_kpi_#{$name} {
+            border-top-color: $color;
+            .o_edu_kpi_value, .o_edu_kpi_icon, .o_edu_progress { color: $color; }
+        }
+    }
+
+    // Charts
+    .o_edu_chart_wrap { position: relative; height: 270px; }
+    .o_edu_chart_wrap.o_edu_gauge { height: 190px; }
+    .o_edu_chart_wrap.o_edu_chart_big { height: 460px; }
+    .o_edu_tools .btn {
+        color: var(--edu-muted);
+        &.active, &:hover { color: var(--edu-accent); }
+    }
+
+    // Tables
+    .o_edu_table_wrap { max-height: 380px; overflow-y: auto; }
+    .o_edu_table, .o_edu_heat {
+        font-size: 0.84rem;
+        color: inherit;
+        --bs-table-bg: transparent;
+        --bs-table-color: inherit;
+        th { color: var(--edu-muted); font-weight: 700; white-space: nowrap; }
+    }
+    .o_edu_sortable { cursor: pointer; }
+    .o_edu_table thead th { position: sticky; top: 0; background: var(--edu-card-bg); }
+    .o_edu_barcell { min-width: 120px; white-space: nowrap; }
+    .o_edu_minibar {
+        display: inline-block;
+        width: 70px;
+        height: 7px;
+        border-radius: 4px;
+        background: var(--edu-border);
+        margin-right: 0.4rem;
+        vertical-align: middle;
+        div { height: 100%; border-radius: 4px; background: var(--edu-accent); }
+    }
+    .o_edu_heat td { font-weight: 600; border-color: var(--edu-card-bg); border-width: 2px; border-radius: 4px; }
+}
+
+@media print {
+    .o_edu_dashboard {
+        height: auto !important;
+        overflow: visible !important;
+        .o_edu_header { position: static; }
+        .o_edu_kpi, .o_edu_card { break-inside: avoid; box-shadow: none; }
+    }
+}

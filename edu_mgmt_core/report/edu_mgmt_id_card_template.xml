@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_student_id_card">
+        <t t-call="web.html_container">
+            <t t-set="company" t-value="docs[:1].company_id or env.company"/>
+            <t t-call="web.basic_layout">
+            <div class="page">
+                <style>
+                    .es-card { display: inline-block; width: 85.6mm; height: 54mm; margin: 2mm;
+                               border: 1px solid #1f4e79; border-radius: 3mm; overflow: hidden;
+                               vertical-align: top; font-family: Arial, sans-serif; font-size: 8pt; position: relative;
+                               page-break-inside: avoid; }
+                    .es-card-head { background: #1f4e79; color: #fff; padding: 1mm 2mm; height: 13mm; line-height: 1.15; overflow: hidden; }
+                    .es-card-head div { font-size: 7.5pt; }
+                    .es-card-head img { height: 8mm; float: left; margin-right: 2mm; background: #fff; border-radius: 1mm; }
+                    .es-card-head .es-inst { font-weight: bold; font-size: 9pt; line-height: 1.1; }
+                    .es-card-body { padding: 2mm; }
+                    .es-photo { float: left; width: 20mm; height: 25mm; border: 1px solid #ccc;
+                                margin-right: 2.5mm; object-fit: cover; }
+                    .es-name { font-weight: bold; font-size: 10pt; color: #1f4e79; }
+                    .es-row td { padding: 0 1mm 0 0; font-size: 7.5pt; border: 0 !important; }
+                    .es-row, .es-row tbody, .es-row tr { border: 0 !important; border-collapse: collapse; }
+                    .es-foot { background: #e8eef5; padding: 0.8mm 2mm; font-size: 7pt; position: absolute; bottom: 0; left: 0; right: 0; }
+                </style>
+                <t t-foreach="docs" t-as="student">
+                    <div class="es-card">
+                        <div class="es-card-head">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                            <div class="es-inst" t-out="(student.campus_id.name and company.name + ' - ' + student.campus_id.name) or company.name"/>
+                            <div>STUDENT IDENTITY CARD</div>
+                        </div>
+                        <div class="es-card-body">
+                            <img t-if="student.image_1920" class="es-photo" t-att-src="image_data_uri(student.image_1920)" alt="Photo"/>
+                            <div t-else="" class="es-photo"/>
+                            <div class="es-name" t-out="student.name"/>
+                            <table class="es-row">
+                                <tr><td>S/O, D/O:</td><td t-out="student.father_name"/></tr>
+                                <tr><td>Reg #:</td><td t-out="student.registration_no"/></tr>
+                                <tr><td>Class:</td><td><t t-out="student.class_id.display_name"/> <t t-out="student.section_id.name"/></td></tr>
+                                <tr><td>Roll #:</td><td t-out="student.roll_no"/></tr>
+                                <tr t-if="student.blood_group"><td>Blood:</td><td t-out="dict(student._fields['blood_group'].selection).get(student.blood_group)"/></tr>
+                                <tr><td>Contact:</td><td t-out="student.emergency_phone or student.primary_guardian_id.phone or student.phone"/></tr>
+                            </table>
+                        </div>
+                        <div class="es-foot">
+                            Valid till: <t t-out="student.academic_year_id.date_end" t-options="{'widget': 'date'}"/>
+                            <span style="float:right">If found, please return to the institution.</span>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            </t>
+        </t>
+    </template>
+</odoo>

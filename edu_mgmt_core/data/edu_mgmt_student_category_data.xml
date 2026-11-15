@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="category_open_merit" model="edu.mgmt.student.category">
+        <field name="name">Open Merit</field><field name="code">OM</field><field name="sequence">1</field>
+    </record>
+    <record id="category_self_finance" model="edu.mgmt.student.category">
+        <field name="name">Self Finance</field><field name="code">SF</field><field name="sequence">2</field>
+    </record>
+    <record id="category_hafiz" model="edu.mgmt.student.category">
+        <field name="name">Hafiz-e-Quran</field><field name="code">HQ</field><field name="sequence">3</field>
+    </record>
+    <record id="category_sports" model="edu.mgmt.student.category">
+        <field name="name">Sports Quota</field><field name="code">SP</field><field name="sequence">4</field>
+    </record>
+    <record id="category_disabled" model="edu.mgmt.student.category">
+        <field name="name">Special Persons Quota</field><field name="code">DQ</field><field name="sequence">5</field>
+    </record>
+    <record id="category_minority" model="edu.mgmt.student.category">
+        <field name="name">Minority Quota</field><field name="code">MQ</field><field name="sequence">6</field>
+    </record>
+    <record id="category_staff_child" model="edu.mgmt.student.category">
+        <field name="name">Employee / Staff Child</field><field name="code">EC</field><field name="sequence">7</field>
+    </record>
+    <record id="category_shaheed" model="edu.mgmt.student.category">
+        <field name="name">Shuhada / Armed Forces Quota</field><field name="code">AF</field><field name="sequence">8</field>
+    </record>
+    <record id="category_rural" model="edu.mgmt.student.category">
+        <field name="name">Rural / Backward Area Quota</field><field name="code">RA</field><field name="sequence">9</field>
+    </record>
+    <record id="category_overseas" model="edu.mgmt.student.category">
+        <field name="name">Overseas Pakistani / Foreign</field><field name="code">OP</field><field name="sequence">10</field>
+    </record>
+</odoo>

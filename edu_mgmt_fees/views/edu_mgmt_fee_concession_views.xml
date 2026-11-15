@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_fee_concession_type_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.fee.concession.type.list</field>
+        <field name="model">edu.mgmt.fee.concession.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="discount_type"/>
+                <field name="value"/>
+                <field name="head_ids" widget="many2many_tags"/>
+                <field name="auto_rule"/>
+                <field name="sibling_rank" invisible="auto_rule != 'sibling'"/>
+                <field name="is_scholarship"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_fee_concession_type_action" model="ir.actions.act_window">
+        <field name="name">Concessions &amp; Scholarships</field>
+        <field name="res_model">edu.mgmt.fee.concession.type</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define concessions and scholarships</p>
+            <p>Automatic rules (siblings, Hafiz-e-Quran, orphan, staff child) apply on every challan;
+               manual ones are assigned on the student form.</p>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_concession_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.concession.list</field>
+        <field name="model">edu.mgmt.student.concession</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="student_id"/>
+                <field name="type_id"/>
+                <field name="value"/>
+                <field name="discount_type"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="reason"/>
+                <field name="approved_by_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_concession_action" model="ir.actions.act_window">
+        <field name="name">Student Concessions</field>
+        <field name="res_model">edu.mgmt.student.concession</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

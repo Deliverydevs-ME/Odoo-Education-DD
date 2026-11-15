@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_edu_mgmt_student" model="ir.sequence">
+        <field name="name">Student Registration No.</field>
+        <field name="code">edu.mgmt.student</field>
+        <field name="prefix">STU-%(year)s-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_edu_mgmt_leaving_certificate" model="ir.sequence">
+        <field name="name">School Leaving Certificate No.</field>
+        <field name="code">edu.mgmt.leaving.certificate</field>
+        <field name="prefix">SLC-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

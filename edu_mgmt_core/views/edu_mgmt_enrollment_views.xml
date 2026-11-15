@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_enrollment_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.enrollment.list</field>
+        <field name="model">edu.mgmt.enrollment</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1">
+                <field name="academic_year_id"/>
+                <field name="student_id"/>
+                <field name="program_id" optional="show"/>
+                <field name="class_id"/>
+                <field name="section_id"/>
+                <field name="roll_no"/>
+                <field name="enrollment_date" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'enrolled'"
+                       decoration-info="state in ('promoted', 'completed')"
+                       decoration-warning="state in ('repeated', 'draft')"
+                       decoration-danger="state in ('left', 'cancelled')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_enrollment_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.enrollment.form</field>
+        <field name="model">edu.mgmt.enrollment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_enroll" type="object" string="Confirm Enrollment" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'enrolled')"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,enrolled,promoted"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id" readonly="state != 'draft'"/>
+                            <field name="section_id" readonly="state != 'draft'"/>
+                            <field name="roll_no"/>
+                            <field name="enrollment_date"/>
+                        </group>
+                        <group>
+                            <field name="program_id"/>
+                            <field name="class_id"/>
+                            <field name="academic_year_id"/>
+                            <field name="campus_id"/>
+                            <field name="shift"/>
+                            <field name="previous_enrollment_id" invisible="not previous_enrollment_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Subjects" name="subjects">
+                            <group>
+                                <field name="available_elective_ids" invisible="1"/>
+                                <field name="elective_subject_ids" widget="many2many_tags"
+                                       invisible="not available_elective_ids"/>
+                                <field name="subject_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_enrollment_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.enrollment.search</field>
+        <field name="model">edu.mgmt.enrollment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="section_id"/>
+                <field name="class_id"/>
+                <field name="program_id"/>
+                <field name="roll_no"/>
+                <filter name="current_year" string="Current Year" domain="[('academic_year_id.is_current', '=', True)]"/>
+                <filter name="enrolled" string="Enrolled" domain="[('state', '=', 'enrolled')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <group>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_enrollment_action" model="ir.actions.act_window">
+        <field name="name">Enrollments</field>
+        <field name="res_model">edu.mgmt.enrollment</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_current_year': 1}</field>
+    </record>
+</odoo>

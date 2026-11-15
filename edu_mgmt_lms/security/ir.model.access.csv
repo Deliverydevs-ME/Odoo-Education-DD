@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_assignment_teacher,assignment teacher,model_edu_mgmt_assignment,edu_mgmt_core.group_edu_teacher,1,1,1,0
+access_assignment_manager,assignment manager,model_edu_mgmt_assignment,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_submission_teacher,submission teacher,model_edu_mgmt_assignment_submission,edu_mgmt_core.group_edu_teacher,1,1,1,0
+access_submission_manager,submission manager,model_edu_mgmt_assignment_submission,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_live_class_teacher,live class teacher,model_edu_mgmt_live_class,edu_mgmt_core.group_edu_teacher,1,1,1,1
+access_portal_wizard,portal access wizard,model_edu_mgmt_portal_access_wizard,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_portal_wizard_line,portal access wizard line,model_edu_mgmt_portal_access_wizard_line,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_channel_partner_edu_teacher,slide channel partner edu teacher,website_slides.model_slide_channel_partner,edu_mgmt_core.group_edu_teacher,1,0,0,0

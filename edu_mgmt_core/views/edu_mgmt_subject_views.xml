@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_subject_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.subject.list</field>
+        <field name="model">edu.mgmt.subject</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="subject_type"/>
+                <field name="category"/>
+                <field name="credit_hours" optional="show"/>
+                <field name="max_marks"/>
+                <field name="pass_marks"/>
+                <field name="department_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_subject_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.subject.form</field>
+        <field name="model">edu.mgmt.subject</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Mathematics"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="subject_type"/>
+                            <field name="category"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="credit_hours_theory"/>
+                            <field name="credit_hours_lab"/>
+                            <field name="credit_hours"/>
+                            <field name="max_marks"/>
+                            <field name="pass_marks"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Course outline / description..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_subject_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.subject.search</field>
+        <field name="model">edu.mgmt.subject</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="department_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'subject_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_subject_action" model="ir.actions.act_window">
+        <field name="name">Subjects / Courses</field>
+        <field name="res_model">edu.mgmt.subject</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

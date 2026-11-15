@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_merit_list" model="ir.actions.report">
+        <field name="name">Merit List</field>
+        <field name="model">edu.mgmt.admission.register</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_admission.report_merit_list</field>
+        <field name="report_file">edu_mgmt_admission.report_merit_list</field>
+        <field name="print_report_name">'Merit List %s - %s' % (object.merit_list_no, object.name)</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_admission_register"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_admit_card" model="ir.actions.report">
+        <field name="name">Entry Test Admit Card</field>
+        <field name="model">edu.mgmt.admission.application</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_admission.report_admit_card</field>
+        <field name="report_file">edu_mgmt_admission.report_admit_card</field>
+        <field name="print_report_name">'Admit Card - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_admission_application"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_application_form" model="ir.actions.report">
+        <field name="name">Application Form</field>
+        <field name="model">edu.mgmt.admission.application</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_admission.report_application_form</field>
+        <field name="report_file">edu_mgmt_admission.report_application_form</field>
+        <field name="print_report_name">'Application - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_admission_application"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_merit_list">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="reg">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">
+                            <t t-if="reg.merit_list_no"><t t-out="reg.merit_list_no"/><t t-out="{1: 'st', 2: 'nd', 3: 'rd'}.get(reg.merit_list_no, 'th')"/></t>
+                            Merit List
+                        </h3>
+                        <h5 class="text-center" t-out="reg.name"/>
+                        <p class="text-center">
+                            <t t-out="reg.program_id.name"/> - <t t-out="reg.class_id.name"/> |
+                            Session <t t-out="reg.academic_year_id.name"/>
+                            <t t-if="reg.campus_id"> | <t t-out="reg.campus_id.name"/></t>
+                        </p>
+                        <t t-foreach="reg.quota_ids" t-as="quota">
+                            <t t-set="apps" t-value="reg.application_ids.filtered(lambda a: a.allotted_quota_id == quota and a.state in ('selected', 'admitted')).sorted('merit_position')"/>
+                            <h5 class="mt-3"><t t-out="quota.category_id.name"/> (<t t-out="quota.seats"/> seats)</h5>
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr><th>Merit #</th><th>App. No</th><th>Name</th><th>Father Name</th>
+                                        <th class="text-end">SSC %</th><th t-if="reg.weight_hssc" class="text-end">HSSC %</th>
+                                        <th class="text-end">Test</th><th class="text-end">Aggregate %</th><th>Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="apps" t-as="app">
+                                        <td t-out="app.merit_position"/>
+                                        <td t-out="app.name"/>
+                                        <td t-out="app.applicant_name"/>
+                                        <td t-out="app.father_name"/>
+                                        <td class="text-end" t-out="'%.2f' % app.ssc_percentage"/>
+                                        <td t-if="reg.weight_hssc" class="text-end" t-out="'%.2f' % app.hssc_percentage"/>
+                                        <td class="text-end" t-out="app.test_marks"/>
+                                        <td class="text-end"><b t-out="'%.3f' % app.aggregate"/></td>
+                                        <td t-out="dict(app._fields['state'].selection).get(app.state)"/>
+                                    </tr>
+                                    <tr t-if="not apps"><td colspan="8" class="text-center text-muted">No candidate selected</td></tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-set="waiting" t-value="reg.application_ids.filtered(lambda a: a.state == 'waitlisted').sorted('merit_position')"/>
+                        <t t-if="waiting">
+                            <h5 class="mt-3">Waiting List</h5>
+                            <table class="table table-sm table-bordered">
+                                <thead><tr><th>Merit #</th><th>App. No</th><th>Name</th><th>Father Name</th><th>Quota</th><th class="text-end">Aggregate %</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="waiting" t-as="app">
+                                        <td t-out="app.merit_position"/>
+                                        <td t-out="app.name"/>
+                                        <td t-out="app.applicant_name"/>
+                                        <td t-out="app.father_name"/>
+                                        <td t-out="app.category_id.name"/>
+                                        <td class="text-end" t-out="'%.3f' % app.aggregate"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <p class="small text-muted mt-3">
+                            Selected candidates must deposit the fee and complete documents before the due date,
+                            otherwise their seat will be offered to the next candidate on merit.
+                            Errors and omissions are excepted.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_admit_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="app">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">ENTRY TEST ADMIT CARD</h3>
+                        <h5 class="text-center" t-out="app.register_id.name"/>
+                        <div class="row mt-4">
+                            <div class="col-9">
+                                <table class="table table-sm table-bordered">
+                                    <tr><td style="width: 35%">Test Roll No.</td><td><b style="font-size: 16pt" t-out="app.test_roll_no"/></td></tr>
+                                    <tr><td>Application No.</td><td t-out="app.name"/></tr>
+                                    <tr><td>Name</td><td><b t-out="app.applicant_name"/></td></tr>
+                                    <tr><td>Father Name</td><td t-out="app.father_name"/></tr>
+                                    <tr><td>B-Form / CNIC</td><td t-out="app.cnic"/></tr>
+                                    <tr><td>Program</td><td t-out="app.program_id.name"/></tr>
+                                    <tr><td>Test Date &amp; Time</td><td><t t-out="app.register_id.test_date" t-options="{'widget': 'datetime'}"/></td></tr>
+                                    <tr><td>Venue</td><td t-out="app.register_id.test_venue"/></tr>
+                                </table>
+                            </div>
+                            <div class="col-3 text-center">
+                                <img t-if="app.image_1920" t-att-src="image_data_uri(app.image_1920)"
+                                     style="width: 35mm; height: 45mm; object-fit: cover; border: 1px solid #999;" alt="Photo"/>
+                                <div t-else="" style="width: 35mm; height: 45mm; border: 1px dashed #999; margin: auto; padding-top: 18mm;">Paste Photo</div>
+                            </div>
+                        </div>
+                        <h6 class="mt-3">Instructions</h6>
+                        <ol class="small">
+                            <li>Bring this admit card and original B-Form / CNIC to the test centre.</li>
+                            <li>Reach the venue 30 minutes before the test. Late comers will not be allowed.</li>
+                            <li>Mobile phones, calculators and smart watches are strictly prohibited.</li>
+                            <li>Use a blue / black ball point pen only.</li>
+                        </ol>
+                        <div class="row" style="margin-top: 60px;">
+                            <div class="col-6 text-center"><hr/>Candidate Signature</div>
+                            <div class="col-6 text-center"><hr/>Controller of Admissions</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_application_form">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="app">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3 class="text-center">ADMISSION APPLICATION FORM</h3>
+                        <h5 class="text-center" t-out="app.register_id.name"/>
+                        <div class="row mt-3">
+                            <div class="col-9">
+                                <table class="table table-sm table-bordered">
+                                    <tr><td style="width: 35%">Application No.</td><td><b t-out="app.name"/></td></tr>
+                                    <tr><td>Applicant Name</td><td><b t-out="app.applicant_name"/></td></tr>
+                                    <tr><td>Father / Guardian</td><td><t t-out="app.father_name"/> (<t t-out="app.father_cnic"/>)</td></tr>
+                                    <tr><td>B-Form / CNIC</td><td t-out="app.cnic"/></tr>
+                                    <tr><td>Date of Birth</td><td><t t-out="app.date_of_birth" t-options="{'widget': 'date'}"/></td></tr>
+                                    <tr><td>Domicile</td><td><t t-out="app.domicile_district"/> <t t-out="app.domicile_state_id.name"/></td></tr>
+                                    <tr><td>Contact</td><td><t t-out="app.phone"/> / <t t-out="app.father_phone"/></td></tr>
+                                    <tr><td>Address</td><td><t t-out="app.street"/> <t t-out="app.city"/></td></tr>
+                                    <tr><td>Quota Applied</td><td t-out="app.category_id.name"/></tr>
+                                </table>
+                            </div>
+                            <div class="col-3 text-center">
+                                <img t-if="app.image_1920" t-att-src="image_data_uri(app.image_1920)"
+                                     style="width: 35mm; height: 45mm; object-fit: cover; border: 1px solid #999;" alt="Photo"/>
+                            </div>
+                        </div>
+                        <h6>Academic Record</h6>
+                        <table class="table table-sm table-bordered">
+                            <thead><tr><th>Exam</th><th>Board</th><th>Roll No</th><th>Year</th><th class="text-end">Marks</th><th class="text-end">%</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="app.qualification_ids" t-as="q">
+                                    <td t-out="dict(q._fields['level'].selection).get(q.level)"/>
+                                    <td t-out="q.board_id.name"/>
+                                    <td t-out="q.roll_no"/>
+                                    <td t-out="q.passing_year"/>
+                                    <td class="text-end"><t t-out="q.obtained_marks"/> / <t t-out="q.total_marks"/></td>
+                                    <td class="text-end" t-out="'%.2f' % q.percentage"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-3 small">
+                            I hereby declare that the information given above is correct. If any information is found
+                            false, my admission may be cancelled at any stage.
+                        </p>
+                        <div class="row" style="margin-top: 50px;">
+                            <div class="col-6 text-center"><hr/>Applicant Signature</div>
+                            <div class="col-6 text-center"><hr/>Father / Guardian Signature</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

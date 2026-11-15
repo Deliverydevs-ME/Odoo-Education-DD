@@ -1,0 +1,892 @@
+<title>Education Management User Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky contents rail on the left, one reading column on the right; rail folds into a menu on phones. */
+:root {
+  --bg: #f6f7fa;
+  --surface: #ffffff;
+  --fg: #1c2230;
+  --muted: #5d6578;
+  --line: #dde1ea;
+  --navy: #1f4e79;
+  --amber: #b77900;
+  --amber-soft: #fff4dc;
+  --note-soft: #e9f1fa;
+  --warn-soft: #fdeceb;
+  --warn: #b3392d;
+  --ok-soft: #e7f5ec;
+  --ok: #1d7a41;
+  --code-bg: #eef1f6;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171f; --surface: #1c2029; --fg: #e6e8ee; --muted: #9aa2b4; --line: #303644;
+    --navy: #7fb2e5; --amber: #f2b33d; --amber-soft: #3a2f15; --note-soft: #1b2a3c;
+    --warn-soft: #3d1f1c; --warn: #f08a7e; --ok-soft: #173023; --ok: #6fd39a; --code-bg: #262b36;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171f; --surface: #1c2029; --fg: #e6e8ee; --muted: #9aa2b4; --line: #303644;
+  --navy: #7fb2e5; --amber: #f2b33d; --amber-soft: #3a2f15; --note-soft: #1b2a3c;
+  --warn-soft: #3d1f1c; --warn: #f08a7e; --ok-soft: #173023; --ok: #6fd39a; --code-bg: #262b36;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15.5px; line-height: 1.65; }
+.shell { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 40px; max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 80px; }
+aside.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 14px; }
+.toc .brand { font-family: var(--f-display); font-weight: 700; color: var(--navy); font-size: 17px; line-height: 1.25; margin-bottom: 4px; }
+.toc .ver { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+.toc label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.toc input { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; }
+.toc input:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+.toc .hits { font-size: 12.5px; color: var(--muted); min-height: 18px; margin: 6px 0 10px; }
+.toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc a { display: grid; grid-template-columns: 26px 1fr; padding: 5px 8px; border-radius: 6px; color: var(--fg); text-decoration: none; }
+.toc a span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc a:hover, .toc a:focus-visible { background: var(--note-soft); color: var(--navy); outline: none; }
+main { min-width: 0; }
+header.hero { padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.eyebrow { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); font-weight: 700; }
+h1 { font-family: var(--f-display); font-size: clamp(30px, 4vw, 42px); line-height: 1.12; margin: 6px 0 12px; text-wrap: balance; color: var(--fg); }
+.lede { font-size: 17px; color: var(--muted); max-width: 68ch; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+section.chapter { padding-top: 34px; scroll-margin-top: 16px; }
+section.chapter[hidden] { display: none; }
+h2 { font-family: var(--f-display); font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+h2 .num { color: var(--amber); font-size: 18px; font-variant-numeric: tabular-nums; min-width: 28px; }
+.intro { color: var(--muted); max-width: 72ch; margin: 0 0 14px; }
+h3 { font-family: var(--f-display); font-size: 18.5px; margin: 26px 0 8px; text-wrap: balance; }
+h4 { font-size: 15.5px; margin: 18px 0 6px; }
+p, li { max-width: 72ch; }
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 10px 0 16px; display: grid; gap: 8px; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; }
+ol.steps > li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--surface);
+  font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+ul { padding-left: 20px; }
+ul li { margin: 3px 0; }
+.path { font-family: var(--f-mono); font-size: 13px; background: var(--code-bg); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+.btn { font-weight: 600; font-size: 13.5px; border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; background: var(--surface); white-space: nowrap; }
+.callout { border-left: 4px solid var(--navy); background: var(--note-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; max-width: 76ch; }
+.callout.tip { border-color: var(--ok); background: var(--ok-soft); }
+.callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+.callout.pk { border-color: var(--amber); background: var(--amber-soft); }
+.callout b.k { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.tbl { overflow-x: auto; margin: 12px 0 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 700; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+td.c, th.c { text-align: center; }
+.yes { color: var(--ok); font-weight: 700; }
+.no { color: var(--muted); }
+.scenarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; margin: 12px 0; }
+.sc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.sc h4 { margin: 0 0 6px; font-size: 15px; color: var(--navy); }
+.sc p, .sc ol, .sc ul { margin: 0; font-size: 14.5px; }
+.sc ol { padding-left: 18px; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 16px; font-size: 13.5px; }
+.flow span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; }
+.flow i { color: var(--muted); font-style: normal; }
+.menu-tree { font-family: var(--f-mono); font-size: 13px; line-height: 1.75; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
+kbd { font-family: var(--f-mono); font-size: 12.5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface); }
+.toc-toggle { display: none; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  aside.toc { position: static; max-height: none; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 12px; }
+  .toc-toggle { display: inline-block; margin-top: 8px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--navy); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  aside.toc.collapsed ol { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="shell">
+<aside class="toc collapsed" id="toc">
+  <div class="brand">Education Management</div>
+  <div class="ver">User Guide · Odoo 19 · version 19.0.1</div>
+  <label for="q">Search the guide</label>
+  <input id="q" type="search" placeholder="e.g. challan, merit list, roll no" autocomplete="off">
+  <div class="hits" id="hits" aria-live="polite"></div>
+  <ol id="tocList"></ol>
+  <button class="toc-toggle" id="tocToggle" type="button">Show all chapters</button>
+</aside>
+
+<main id="content">
+<header class="hero">
+  <div class="eyebrow">For schools, colleges, universities and madaris in Pakistan</div>
+  <h1>Education Management User Guide</h1>
+  <p class="lede">How to run your institution in Odoo, from the first admission enquiry to the final transcript: setup, admissions, fee challans, attendance, timetables, examinations, e-learning, library, transport, hostel and messaging. Every chapter lists the exact menus, the buttons to press and what happens behind the scenes.</p>
+  <div class="meta">
+    <span class="chip">Administrators</span><span class="chip">Registrar / Admission office</span><span class="chip">Accounts &amp; fee office</span>
+    <span class="chip">Teachers &amp; examiners</span><span class="chip">Students &amp; parents</span>
+  </div>
+</header>
+
+<!-- 1 -->
+<section class="chapter" id="getting-started" data-title="Getting started">
+<h2><span class="num">1</span>Getting started</h2>
+<p class="intro">Log in, find your way around and understand what each role can do.</p>
+
+<h3>Logging in</h3>
+<ol class="steps">
+  <li><div>Open your Odoo address in a browser (for the local installation: <span class="path">http://localhost:8071</span>).</div></li>
+  <li><div>Enter your login and password. Staff users are created by the administrator in <span class="path">Settings › Users &amp; Companies › Users</span>; students and parents receive their login on a printed slip (chapter 10).</div></li>
+  <li><div>Open the <b>Education Management</b> app from the home screen. It always opens on the <b>Dashboard</b>.</div></li>
+</ol>
+
+<h3>Roles and what they can do</h3>
+<p>Access is set on each user in <span class="path">Settings › Users</span>, section <b>Education</b>. Each level includes the one before it.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Role</th><th>Typical person</th><th>Can do</th><th>Cannot do</th></tr></thead>
+  <tbody>
+    <tr><td><b>Teacher</b></td><td>Subject and class teachers, lecturers</td><td>See students, classes and sections; take attendance; enter marks for their own papers; create assignments and live classes; grade submissions; issue nothing financial</td><td>Edit student records, change submitted attendance, see fees, change configuration</td></tr>
+    <tr><td><b>Officer / Registrar</b></td><td>Admission office, front desk, exam cell, librarian, transport &amp; hostel in-charge</td><td>Everything a teacher can, plus manage students, guardians, enrollments, admissions, promotions, certificates, leave approvals, library, transport, hostel, bulk messages, portal logins</td><td>Change configuration (grading scales, fee structures, campuses)</td></tr>
+    <tr><td><b>Administrator</b></td><td>Principal, IT/ERP administrator</td><td>Everything, including configuration and un-publishing results</td><td>–</td></tr>
+    <tr><td><b>Accounting: Invoicing / Accountant</b> (Odoo role)</td><td>Fee office, accountant</td><td>Generate and post challans, receive payments, see defaulters, send fee reminders</td><td>Needs an Education role as well to open student records</td></tr>
+    <tr><td><b>Portal</b></td><td>Students and parents</td><td>Website pages <span class="path">/my/learning</span>, assignments, live classes, courses</td><td>Open the back office</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Where everything is</h3>
+<div class="menu-tree">Education Management
+├─ Dashboard
+├─ Admissions ............ Applications · Admission Campaigns
+├─ Students .............. Students · Guardians / Parents · Enrollments
+├─ Attendance ............ Attendance Sheets · Leave Applications · Monthly Register
+├─ Academics ............. Sections · Classes / Semesters · Programs · Subjects / Courses · Teachers / Faculty
+├─ Timetable ............. Timetables · Lectures &amp; Teaching Load · Teacher Arrangements
+├─ Examinations .......... Examinations · Papers / Award Lists · Marks Entry · Results
+├─ E-Learning ............ Online Courses · Assignments · Submissions to Grade · Live Classes · Course Progress
+├─ Library ............... Issue / Return · Books · Book Categories
+├─ Transport ............. Student Transport · Routes · Vehicles
+├─ Hostel ................ Residents · Hostels &amp; Rooms
+├─ Messages .............. Send SMS / WhatsApp · Message Log
+├─ Reporting ............. Attendance Analysis
+└─ Configuration ......... Settings
+                           Institution: Campuses · Faculties &amp; Departments · Rooms &amp; Labs · Boards &amp; Awarding Bodies
+                           Academic: Academic Years · Terms / Semesters · Student Categories / Quotas · Periods &amp; Bell Schedule
+                           Examinations: Grading Scales · Exam Types
+                           SMS / WhatsApp Gateways
+
+Accounting (Odoo Enterprise)
+├─ Education Fees ........ Generate Challans · Fee Challans · Fee Defaulters · Student Concessions
+└─ Configuration › Education Fees ... Fee Structures · Fee Heads · Concessions &amp; Scholarships
+
+Website ................... Admissions (public online form) · /admission/status · /my/learning (portal)</div>
+<div class="callout"><b class="k">Good to know</b>Menus you have no rights for are hidden. If a colleague sees a menu you do not, compare your roles in <span class="path">Settings › Users</span>.</div>
+</section>
+
+<!-- 2 -->
+<section class="chapter" id="setup" data-title="First-time setup">
+<h2><span class="num">2</span>First-time setup (administrator)</h2>
+<p class="intro">Do these steps once, in this order, before admitting students. Later records depend on earlier ones (a section needs a class, a class needs a program).</p>
+
+<h3>2.1 Company and institution settings</h3>
+<ol class="steps">
+  <li><div><span class="path">Settings › Companies</span>: set the institution name, logo, address, phone, country <b>Pakistan</b> and currency <b>PKR</b>. The logo and address appear on every challan, certificate and report card.</div></li>
+  <li><div><span class="path">Education Management › Configuration › Settings</span>, tab <b>Education Management</b>:
+    <ul>
+      <li><b>Institution Type</b>: School, College, University, Academy, Madrasa or Technical Institute.</li>
+      <li><b>Registration / Affiliation No.</b>: your PEIRA / PSRA / BISE / HEC number, printed on certificates.</li>
+      <li><b>Validate CNIC / B-Form</b>: keep on to force the 13-digit NADRA format <span class="path">12345-1234567-1</span>.</li>
+    </ul></div></li>
+</ol>
+
+<h3>2.2 Campuses, departments, rooms and boards</h3>
+<ul>
+  <li><b>Campuses</b> (<span class="path">Configuration › Institution › Campuses</span>): one per branch, with a short code (e.g. GLB for Gulberg). Set the campus head and affiliated board.</li>
+  <li><b>Faculties &amp; Departments</b>: for colleges and universities. Tick <i>Is a Faculty</i> for a top level such as "Faculty of Engineering", then create departments under it.</li>
+  <li><b>Rooms &amp; Labs</b>: classrooms, labs, halls with capacity. Used in timetables and date sheets.</li>
+  <li><b>Boards &amp; Awarding Bodies</b>: 43 Pakistani boards are pre-loaded (all BISE boards, FBISE, AKU-EB, Cambridge, technical boards, HEC, Wifaq/Tanzeem madaris boards). Archive the ones you never use.</li>
+</ul>
+
+<h3>2.3 Academic years and terms</h3>
+<ol class="steps">
+  <li><div><span class="path">Configuration › Academic › Academic Years</span> › <span class="btn">New</span>: name (e.g. <b>2026-27</b>), start and end dates (Pakistani schools usually run April to March; universities follow Fall/Spring).</div></li>
+  <li><div>In the <b>Terms / Semesters</b> tab add 1st Term / Final Term, or Fall / Spring / Summer. Terms must lie inside the year.</div></li>
+  <li><div>Press <span class="btn">Set as Current</span>. The current year becomes the default everywhere (sections, admissions, fees, dashboard).</div></li>
+</ol>
+
+<h3>2.4 Programs, classes and the scheme of studies</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Record</th><th>Example (school)</th><th>Example (university)</th></tr></thead>
+  <tbody>
+    <tr><td>Program</td><td>Matric Science (level: Secondary, system: Annual, board: BISE Lahore)</td><td>BS Computer Science (Undergraduate, Semester, HEC, 4 years)</td></tr>
+    <tr><td>Class / Semester</td><td>Class 9 → Class 10</td><td>Semester 1 → … → Semester 8</td></tr>
+    <tr><td>Scheme of Studies</td><td>English, Urdu, Islamiyat, Maths, Physics, Chemistry + elective group "Biology / Computer Science"</td><td>CS-101 Programming Fundamentals (3+1 credit hours), MT-101 Calculus …</td></tr>
+  </tbody>
+</table></div>
+<ol class="steps">
+  <li><div><span class="path">Academics › Subjects / Courses</span>: create each subject with code, type (Theory / Practical / both), credit hours (theory + lab), maximum and pass marks (33 % is the board default).</div></li>
+  <li><div><span class="path">Academics › Programs</span>: create the program and add its classes in the <b>Classes / Semesters</b> tab, in order.</div></li>
+  <li><div>Open each class: set <b>Promote To</b> (the next class) so year-end promotion knows where students go. Leave it empty on the final class: students promoted from there become alumni.</div></li>
+  <li><div>In the class <b>Scheme of Studies</b> tab add subjects. Mark optional subjects as <b>Elective</b> and give alternatives the same <b>Elective Group</b> (e.g. "BIO/CS"). Students pick electives on their enrollment.</div></li>
+</ol>
+
+<h3>2.5 Sections</h3>
+<p><span class="path">Academics › Sections</span> › <span class="btn">New</span>: section name (A, Blue, Morning-1, F26-A), class, academic year, campus, shift (Morning / Evening / Weekend), gender (Boys / Girls / Co-Education), medium, class teacher, room and <b>capacity</b>. Enrollment stops when a section is full.</p>
+
+<h3>2.6 Teachers</h3>
+<ol class="steps">
+  <li><div><span class="path">Academics › Teachers / Faculty</span> › <span class="btn">New</span> (this creates an HR employee, so payroll, leaves and HR attendance keep working).</div></li>
+  <li><div>Tab <b>Academics</b>: tick <b>Is Teacher / Faculty</b>, faculty code, designation (Lecturer, Assistant Professor, Qari …), qualification, subjects taught.</div></li>
+  <li><div>Link the employee to a <b>user</b> (Related User) so the teacher can log in, and give that user the <b>Teacher</b> role.</div></li>
+</ol>
+
+<h3>2.7 Categories / quotas</h3>
+<p><span class="path">Configuration › Academic › Student Categories / Quotas</span> comes with Open Merit, Self Finance, Hafiz-e-Quran, Sports, Special Persons, Minority, Staff Child, Shuhada / Armed Forces, Rural, Overseas. They drive admission quotas and fee structures.</p>
+
+<div class="callout tip"><b class="k">Setup checklist</b>Company &amp; logo → Settings → Campuses → Academic year (current) → Subjects → Programs &amp; classes (Promote To) → Scheme of studies → Sections → Teachers &amp; users → Bell schedule (chapter 7) → Grading scale (chapter 8) → Fee heads &amp; structures (chapter 5) → SMS gateway (chapter 14).</div>
+</section>
+
+<!-- 3 -->
+<section class="chapter" id="admissions" data-title="Admissions and merit lists">
+<h2><span class="num">3</span>Admissions and merit lists</h2>
+<p class="intro">Run an admission campaign with seats per quota, collect applications at the office or online, hold the entry test, publish merit lists and admit selected candidates in one click.</p>
+<div class="flow"><span>Campaign (Draft)</span><i>→</i><span>Open</span><i>→</i><span>Applications</span><i>→</i><span>Verify &amp; test roll no.</span><i>→</i><span>Close</span><i>→</i><span>Merit list</span><i>→</i><span>Admit</span><i>→</i><span>Done</span></div>
+
+<h3>3.1 Create an admission campaign</h3>
+<ol class="steps">
+  <li><div><span class="path">Admissions › Admission Campaigns</span> › <span class="btn">New</span>: name, academic year, program, the class students join, campus, shift, dates, application fee.</div></li>
+  <li><div>Tab <b>Seats &amp; Quotas</b>: one line per quota with number of seats. Tick <b>Open Merit</b> on the general merit line. Reserved quotas (Hafiz, Sports, Special Persons…) are filled first; everybody left competes for open merit.</div></li>
+  <li><div>Tab <b>Merit Formula</b>: weights for SSC %, HSSC %, entry test % and interview % (they must total 100), minimum eligibility % (e.g. 45 % HEC rule, 60 % medical), Hafiz-e-Quran bonus (percentage points added), entry test date, venue and total marks, interview marks.</div></li>
+  <li><div>Tab <b>Instructions</b>: prospectus notes shown on the website form.</div></li>
+  <li><div>Press <span class="btn">Open Admissions</span>. (At least one quota is required.)</div></li>
+</ol>
+<div class="callout pk"><b class="k">Formula examples</b>UET-style: SSC 25 %, HSSC 45 %, Test 30 %. Matric admission by test only: Test 100 %. Aggregate = Σ(percentage × weight) ÷ 100, plus the Hafiz bonus for Hafiz-e-Quran applicants.</div>
+
+<h3>3.2 Receive applications</h3>
+<h4>At the admission office</h4>
+<ol class="steps">
+  <li><div><span class="path">Admissions › Applications</span> › <span class="btn">New</span>. Choose the campaign, type the applicant name as on the B-Form, father name, gender.</div></li>
+  <li><div>Tab <b>Applicant</b>: B-Form/CNIC, date of birth, religion, domicile province and district, contact, address, father CNIC, mobile, occupation, monthly income, special status (Hafiz, special person, orphan).</div></li>
+  <li><div>Tab <b>Academic Record &amp; Merit</b>: one line per exam passed (SSC/Matric, O-Level, HSSC, A-Level, DAE, Bachelor…) with board, roll no, year, total and obtained marks. Percentage is calculated; type it yourself for O/A-Level equivalence.</div></li>
+  <li><div>Tab <b>Documents</b>: tick documents received; attach scans with the paperclip in the chatter.</div></li>
+  <li><div>Press <span class="btn">Submit</span>. A second application with the same B-Form/CNIC in the same campaign is refused.</div></li>
+</ol>
+<h4>Online (website)</h4>
+<p>Parents use <b>Admissions</b> on the website (chapter 15). Online applications arrive here already <b>Submitted</b>, with photo and uploaded documents attached.</p>
+
+<h3>3.3 Verify, test and interview</h3>
+<ol class="steps">
+  <li><div>Filter <b>To Verify</b>. Check documents, then press <span class="btn">Verify Documents</span>. If the campaign has an entry test, a test roll number (e.g. T2600012) is assigned.</div></li>
+  <li><div>Print <span class="btn">Print Admit Card</span> (or applicants download it from the status page).</div></li>
+  <li><div>After the test, enter <b>Entry Test Marks</b> (or tick <i>Absent in Test</i>) and interview marks. The <b>Aggregate %</b> updates instantly. A red "Not Eligible" ribbon shows when the last qualification is below the minimum or the applicant missed the test.</div></li>
+  <li><div>Reject unsuitable applicants with <span class="btn">Reject</span> and a reason.</div></li>
+</ol>
+
+<h3>3.4 Merit lists</h3>
+<ol class="steps">
+  <li><div>On the campaign press <span class="btn">Close Applications</span>, then <span class="btn">Generate Merit List</span>.</div></li>
+  <li><div>All verified, eligible applicants are ranked by aggregate (ties: HSSC %, then SSC %, then older date of birth). Reserved quotas take their best applicants first, then open-merit seats go to the best remaining applicants of every category. Selected applicants become <b>Selected</b>; the rest become <b>Waiting List</b>.</div></li>
+  <li><div>Print with <span class="btn">Print Merit List</span> (quota-wise lists plus waiting list).</div></li>
+  <li><div>Second / third merit list: after some selected candidates did not join (cancel them), press <span class="btn">Generate Merit List</span> again. Admitted students keep their seats; free seats go to the next candidates. The list number increases.</div></li>
+</ol>
+
+<h3>3.5 Admit</h3>
+<ol class="steps">
+  <li><div>Open a selected application and press <span class="btn">Admit</span>, or select many in the list and use <span class="path">Actions › Admit</span>.</div></li>
+  <li><div>Choose a section or leave it empty: students are spread over sections with free seats, matching boys/girls sections to gender.</div></li>
+  <li><div>Odoo creates the <b>student</b> (registration no. STU-2026-00071), the <b>guardian</b> (re-used if the father CNIC already exists, which links siblings automatically) and a confirmed <b>enrollment</b> with roll number.</div></li>
+  <li><div>Finish the campaign with <span class="btn">Finish</span> when admissions are over.</div></li>
+</ol>
+</section>
+
+<!-- 4 -->
+<section class="chapter" id="students" data-title="Students, guardians and enrollment">
+<h2><span class="num">4</span>Students, guardians and enrollment</h2>
+<p class="intro">The student record holds identity, family, academic history and links to fees, attendance, results, library, transport and hostel.</p>
+
+<h3>4.1 Register a student directly (without an admission campaign)</h3>
+<ol class="steps">
+  <li><div><span class="path">Students › Students</span> › <span class="btn">New</span>. Name as on B-Form, father name, B-Form/CNIC, gender, date of birth, category.</div></li>
+  <li><div>Tab <b>Personal</b>: mother name, religion (decides Islamiyat or Ethics), domicile, blood group, contact, special status.</div></li>
+  <li><div>Tab <b>Guardians</b>: add the father/mother/guardian, relation and tick <b>Primary / Fee Payer</b>. Emergency contact.</div></li>
+  <li><div>Save. The registration number is assigned automatically.</div></li>
+  <li><div>Enroll: <span class="path">Students › Enrollments</span> › <span class="btn">New</span> (or the <b>Enrollments</b> button on the student), choose the section, pick electives, press <span class="btn">Confirm Enrollment</span>. The student becomes <b>Active</b> and gets the next roll number of the section.</div></li>
+</ol>
+
+<h3>4.2 Guardians and siblings</h3>
+<ul>
+  <li>One guardian can be linked to many students. Children sharing a guardian appear under <b>Siblings</b>, which drives the automatic sibling discount on fees.</li>
+  <li>Guardian fields used elsewhere: phone (SMS alerts, portal), e-mail (absent e-mails), CNIC (parent portal login), <b>Active Tax Payer (ATL)</b> (236I tax rate), monthly income (need-based scholarships).</li>
+</ul>
+
+<h3>4.3 Student status</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Status</th><th>Meaning</th><th>How it is set</th></tr></thead>
+  <tbody>
+    <tr><td>Draft</td><td>Registered, not yet enrolled</td><td>New record</td></tr>
+    <tr><td>Active</td><td>Studying</td><td>First confirmed enrollment, or <span class="btn">Activate</span></td></tr>
+    <tr><td>Suspended</td><td>Temporarily barred</td><td><span class="btn">Suspend</span></td></tr>
+    <tr><td>Left / Transferred</td><td>Left with a leaving certificate</td><td>Leaving wizard</td></tr>
+    <tr><td>Struck Off</td><td>Removed for fee default, long absence or discipline</td><td>Leaving wizard with those reasons</td></tr>
+    <tr><td>Graduated / Alumni</td><td>Completed the program</td><td>Promotion from the final class, or leaving reason "Course Completed"</td></tr>
+  </tbody>
+</table></div>
+
+<h3>4.4 Certificates and ID cards</h3>
+<p>Select one or many students and use <span class="path">Print</span>:</p>
+<ul>
+  <li><b>Student ID Card</b>: 8 cards per A4 with photo, father name, class, roll no, blood group, emergency contact and validity (end of session).</li>
+  <li><b>Character Certificate</b>: wording adapts to current or former students and to he/she.</li>
+  <li><b>School Leaving Certificate</b> (SLC): see 4.5.</li>
+  <li><b>Transcript</b>: all published final results with GPA / CGPA (chapter 8).</li>
+</ul>
+
+<h3>4.5 Leaving, transfer and struck off</h3>
+<ol class="steps">
+  <li><div>On the student press <span class="btn">Issue Leaving Certificate</span> (or select several and use <span class="path">Actions › Issue Leaving Certificate</span>).</div></li>
+  <li><div>Choose leaving date, reason (Course Completed, Transfer / Migration, Family Relocation, Struck Off – Fee Default / Long Absence / Disciplinary, Personal, Other), conduct and remarks.</div></li>
+  <li><div>Confirm. The SLC number (SLC-2026-0001) is assigned, enrollments close, the student leaves online courses, and the certificate prints.</div></li>
+</ol>
+
+<h3>4.6 Year-end promotion</h3>
+<ol class="steps">
+  <li><div>Create the next academic year first (it does not need to be current yet).</div></li>
+  <li><div>Open a section and press <span class="btn">Promote / Detain Students</span>.</div></li>
+  <li><div>Target year and class are filled in from the class "Promote To". Optionally choose the target section; if empty, a section with the same name is created in the new year.</div></li>
+  <li><div>For each student choose <b>Promote</b>, <b>Detain / Repeat</b> or <b>Leave</b>. Detained students get a new enrollment in the same class for the new year.</div></li>
+  <li><div>Confirm. Old enrollments become Promoted / Repeated, new enrollments are confirmed with fresh roll numbers and the same electives. From the final class, promoted students become alumni.</div></li>
+  <li><div>When everything is moved, open the new academic year and press <span class="btn">Set as Current</span>.</div></li>
+</ol>
+</section>
+
+<!-- 5 -->
+<section class="chapter" id="fees" data-title="Fees and challans">
+<h2><span class="num">5</span>Fees, challans and concessions</h2>
+<p class="intro">Fees run inside <b>Accounting</b> (Odoo Enterprise). Every challan is a posted customer invoice, every payment a real accounting entry, so the ledger, bank reconciliation and financial reports stay correct.</p>
+<div class="flow"><span>Fee heads</span><i>→</i><span>Fee structure</span><i>→</i><span>Concessions</span><i>→</i><span>Generate challans</span><i>→</i><span>Print 3-part challan</span><i>→</i><span>Payment</span><i>→</i><span>Late fine / reminders</span></div>
+
+<h3>5.1 Fee settings</h3>
+<p><span class="path">Accounting › Configuration › Settings</span>, block <b>Education Fees &amp; Challans</b>:</p>
+<ul>
+  <li><b>Fee Journal</b>: the sales journal for challans (defaults to the first one).</li>
+  <li><b>Consumer No. Prefix</b>: start of the bank / 1-Bill consumer number printed on challans.</li>
+  <li><b>Collection Banks</b>: bank accounts printed on challans for deposit.</li>
+  <li><b>Late Fine Product</b> and <b>Challan Instructions</b> (footer text).</li>
+  <li><b>Advance Tax u/s 236I</b>: annual fee threshold (default Rs. 200,000), tax for filers (ATL) and for non-filers. Create the two taxes first in <span class="path">Accounting › Configuration › Taxes</span>.</li>
+</ul>
+
+<h3>5.2 Fee heads</h3>
+<p><span class="path">Accounting › Configuration › Education Fees › Fee Heads</span>: Admission Fee, Tuition Fee, Annual Charges, Examination Fee, Lab / Computer Charges, Transport Fee, Security Deposit (refundable) are pre-loaded. Each head creates its own service product; set its income account on that product if accounts want separate revenue lines. Flags: <b>Concession Applicable</b>, <b>Refundable</b>, <b>Subject to 236I</b>.</p>
+
+<h3>5.3 Fee structures</h3>
+<ol class="steps">
+  <li><div><span class="path">Accounting › Configuration › Education Fees › Fee Structures</span> › <span class="btn">New</span>: name, academic year, classes it applies to, optional campus and quota (e.g. a separate Self Finance structure).</div></li>
+  <li><div><b>Billing Cycle</b>: Monthly, Quarterly, Per Semester or Annual.</div></li>
+  <li><div>Lines: fee head, amount and <b>Charge On</b>:
+    <ul>
+      <li><b>Every Challan</b>: tuition, lab.</li>
+      <li><b>Once per Session</b>: annual charges, exam fee (first challan of each session only).</li>
+      <li><b>Once (New Students)</b>: admission fee, security deposit (only the very first challan ever).</li>
+    </ul></div></li>
+</ol>
+<div class="callout"><b class="k">Which structure applies?</b>For each student Odoo picks the most specific structure of the student's class and year: one matching the student's quota and campus beats a general one.</div>
+
+<h3>5.4 Concessions and scholarships</h3>
+<p><span class="path">Accounting › Configuration › Education Fees › Concessions &amp; Scholarships</span>. Automatic ones apply on every challan without any work:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Concession</th><th>Default</th><th>Applies when</th></tr></thead>
+  <tbody>
+    <tr><td>Sibling Discount</td><td>10 % of tuition</td><td>Second and younger active child of the same guardian (ordered by admission date)</td></tr>
+    <tr><td>Hafiz-e-Quran</td><td>25 % of tuition</td><td>Student marked Hafiz-e-Quran</td></tr>
+    <tr><td>Orphan</td><td>50 % of tuition</td><td>Student marked orphan</td></tr>
+    <tr><td>Staff Child</td><td>50 % of tuition</td><td>Student marked staff child</td></tr>
+    <tr><td>Special Person</td><td>50 % of tuition</td><td>Student marked special person</td></tr>
+    <tr><td>Merit / Need Based Scholarship</td><td>100 % / 50 %</td><td>Only when assigned manually</td></tr>
+  </tbody>
+</table></div>
+<p>Change percentages, the heads they apply to, or archive a rule you do not use. To give one student a concession, open the student, tab <b>Fee Concessions</b>, add the concession, value and optional validity dates (e.g. only Spring semester). A <b>Fixed Amount</b> concession is taken off once per challan.</p>
+
+<h3>5.5 Generate challans (monthly / per semester)</h3>
+<ol class="steps">
+  <li><div><span class="path">Accounting › Education Fees › Generate Challans</span> › <span class="btn">New</span>: name ("Fee November 2026"), period label printed on the challan ("Nov-2026"), issue date, due date, late payment fine.</div></li>
+  <li><div>Choose <b>Sections</b> and/or <b>Classes</b>. Leave <b>Force Fee Structure</b> empty to use the matching structure per student. Keep <b>Post Challans</b> ticked.</div></li>
+  <li><div>Press <span class="btn">Generate Challans</span>. One posted challan per enrolled student. Students without a matching structure are listed under <b>Skipped students</b>.</div></li>
+  <li><div>Press <span class="btn">Print Challans</span>: one A4 landscape page per student with Bank, Institution and Student copies, consumer number, fee lines, concessions, arrears, payable within and after due date, amount in words.</div></li>
+  <li><div>Students admitted later in the month: press <span class="btn">Generate for New Students</span> on the same batch. Existing challans are not duplicated.</div></li>
+</ol>
+<div class="callout pk"><b class="k">Transport and hostel</b>With Transport or Hostel installed, the transport fee and hostel rent + mess of each student are added to the challan automatically (monthly amount × months in the billing cycle, so a semester challan carries 6 months).</div>
+
+<h3>5.6 Receiving fee</h3>
+<ol class="steps">
+  <li><div>Open the challan (<span class="path">Accounting › Education Fees › Fee Challans</span>, search by student, challan or consumer number) and press <span class="btn">Pay</span> / <span class="btn">Register Payment</span>. Choose Cash or Bank journal, amount and date.</div></li>
+  <li><div>Bank deposits: record the payment, then reconcile the bank statement in Accounting. Until reconciled, Odoo shows the challan as <b>In Payment</b>; Education Management already treats it as paid.</div></li>
+  <li><div>Partial payment leaves the rest outstanding; it appears as <b>Arrears</b> on the next challan.</div></li>
+</ol>
+
+<h3>5.7 Late fines, defaulters and reminders</h3>
+<ul>
+  <li>Every day, unpaid challans past their due date get a separate <b>Late payment fine</b> invoice (the fine set on the batch), once per challan.</li>
+  <li><span class="path">Accounting › Education Fees › Fee Defaulters</span> lists overdue challans grouped by section. Group by student for a per-family view.</li>
+  <li>Select challans and use <span class="path">Actions › Send Fee Reminder (SMS / WhatsApp)</span> (chapter 14).</li>
+  <li>On the student form, <b>Fee Due</b> shows what is outstanding; <b>Fee Ledger</b> opens all receivable entries.</li>
+</ul>
+
+<h3>5.8 Advance tax u/s 236I</h3>
+<p>When a structure's yearly taxable fee (recurring heads × number of challans in a year, plus session and once heads marked "Subject to 236I") exceeds the threshold, the filer or non-filer tax is applied on the taxable lines. The rate depends on the primary guardian's <b>Active Tax Payer (ATL)</b> flag. Refundable security deposits are excluded.</p>
+
+<h3>5.9 Corrections</h3>
+<ul>
+  <li>Whole batch wrong and nobody paid: <span class="btn">Cancel</span> on the batch, fix the structure, create a new batch.</li>
+  <li>One challan wrong: open it, <span class="btn">Reset to Draft</span>, edit lines, <span class="btn">Confirm</span>; or issue a credit note if already paid.</li>
+  <li>Security deposit refund on leaving: create a credit note / vendor payment in Accounting for the deposit amount (refunds are handled by your accountant).</li>
+</ul>
+</section>
+
+<!-- 6 -->
+<section class="chapter" id="attendance" data-title="Attendance and leave">
+<h2><span class="num">6</span>Attendance and leave</h2>
+<p class="intro">Daily (class teacher) or lecture-wise attendance, with leave applications, short-attendance warnings and parent alerts.</p>
+
+<h3>6.1 Settings</h3>
+<p><span class="path">Configuration › Settings › Attendance</span>: <b>Minimum Attendance %</b> (default 75 %, the board rule), <b>Notify Parents of Absence</b> (e-mail), and with messaging installed, <b>SMS / WhatsApp Absent Alerts</b> with the message text.</p>
+
+<h3>6.2 Take attendance</h3>
+<ol class="steps">
+  <li><div><span class="path">Attendance › Attendance Sheets</span> › <span class="btn">New</span>. Choose the section and date. Mode <b>Daily</b> for the class teacher, or <b>Subject / Lecture</b> with a subject (only students registered for that subject are loaded).</div></li>
+  <li><div>Save. All enrolled students appear as <b>Present</b>; students with an approved leave appear as <b>Leave</b>.</div></li>
+  <li><div>Change the status of absentees: Present, Absent, Late, Leave, Half Day. Add a remark if needed.</div></li>
+  <li><div>Press <span class="btn">Submit Attendance</span>. Parents of absent students receive an e-mail and/or SMS / WhatsApp message.</div></li>
+</ol>
+<div class="callout"><b class="k">Rules</b>Only one sheet per section, date and subject. Teachers cannot change a submitted sheet; an officer can press <span class="btn">Reset to Draft</span>. Use <span class="btn">Reload Students</span> if a student joined after the sheet was created.</div>
+
+<h3>6.3 Leave applications</h3>
+<ol class="steps">
+  <li><div><span class="path">Attendance › Leave Applications</span> › <span class="btn">New</span>: student, type (Sickness, Family event / Shadi, Emergency, Travel, Hajj / Umrah, Other), dates, reason. Attach the application or medical certificate.</div></li>
+  <li><div><span class="btn">Submit</span>; an officer presses <span class="btn">Approve</span> or <span class="btn">Reject</span>.</div></li>
+  <li><div>On approval, absences already marked in that period change to <b>Leave</b>, and future sheets in the period load the student as on leave.</div></li>
+</ol>
+
+<h3>6.4 Percentages and reports</h3>
+<ul>
+  <li>The student form shows <b>Attendance %</b> for the current year; leave days are not counted against the student. Below the minimum, a <b>Short Attendance</b> ribbon appears and the student is listed by the filter <i>Short Attendance</i>.</li>
+  <li><span class="path">Attendance › Monthly Register</span>: choose section, month, year and print the classic register (students × days, P / A / L / Lv / H, totals and %).</li>
+  <li><span class="path">Reporting › Attendance Analysis</span>: pivot and graph by section, status, student or date.</li>
+</ul>
+</section>
+
+<!-- 7 -->
+<section class="chapter" id="timetable" data-title="Timetable and teacher arrangements">
+<h2><span class="num">7</span>Timetable and teacher arrangements</h2>
+
+<h3>7.1 Bell schedule</h3>
+<p><span class="path">Configuration › Academic › Periods &amp; Bell Schedule</span>: create Assembly, Period 1…, Break with start and end times, shift, and tick <b>Break / Assembly</b> for non-teaching slots. Create a separate shorter set with <b>Friday Only</b> if Fridays end early.</p>
+
+<h3>7.2 Section timetable</h3>
+<ol class="steps">
+  <li><div><span class="path">Timetable › Timetables</span> › <span class="btn">New</span>: section, term, effective from.</div></li>
+  <li><div>Add lectures: day, period, subject, teacher, room (or a note such as "Library", "Games").</div></li>
+  <li><div>Press <span class="btn">Activate</span>. The previous active timetable of that section is closed automatically.</div></li>
+  <li><div><span class="btn">Print</span> gives the weekly grid (days × periods).</div></li>
+</ol>
+<div class="callout warn"><b class="k">Clash protection</b>In active timetables a teacher or a room can never be in two places at the same time. Odoo refuses the lecture and names the section that already has the teacher or room. Draft timetables are not checked, so you can prepare next term's timetable freely.</div>
+
+<h3>7.3 Teacher timetable and workload</h3>
+<ul>
+  <li>On a teacher (employee) use <span class="path">Print › Teacher Timetable</span>.</li>
+  <li><span class="path">Timetable › Lectures &amp; Teaching Load</span>: lectures grouped by teacher, or the pivot view for weekly load per day. The teacher form shows <b>Weekly Lectures</b>.</li>
+</ul>
+
+<h3>7.4 Arrangements (substitution)</h3>
+<ol class="steps">
+  <li><div><span class="path">Timetable › Teacher Arrangements</span> › <span class="btn">New</span>: date, absent teacher, the lecture (only that teacher's lectures on that weekday are offered), substitute, reason.</div></li>
+  <li><div><span class="btn">Confirm</span>. Odoo refuses a substitute who already teaches at that time or already covers another class in that period.</div></li>
+</ol>
+</section>
+
+<!-- 8 -->
+<section class="chapter" id="exams" data-title="Examinations and results">
+<h2><span class="num">8</span>Examinations and results</h2>
+<div class="flow"><span>Create exam</span><i>→</i><span>Generate papers</span><i>→</i><span>Date sheet</span><i>→</i><span>Publish date sheet</span><i>→</i><span>Roll no. slips</span><i>→</i><span>Marks entry</span><i>→</i><span>Publish result</span><i>→</i><span>DMC / tabulation / transcript</span></div>
+
+<h3>8.1 Grading scales and exam types</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Scale</th><th>Pass</th><th>Grades</th></tr></thead>
+  <tbody>
+    <tr><td>BISE / School (A1 – F)</td><td>33 %</td><td>A1 80+, A 70+, B 60+, C 50+, D 40+, E 33+, F</td></tr>
+    <tr><td>HEC (4.0 GPA)</td><td>50 %</td><td>A 85+ (4.00), A- 80+ (3.67), B+ 75+ (3.33), B 71+ (3.00), B- 68+, C+ 64+, C 61+, C- 58+, D+ 54+, D 50+ (1.00), F</td></tr>
+    <tr><td>Cambridge O / A Level</td><td>40 %</td><td>A* 90+, A 80+, B 70+, C 60+, D 50+, E 40+, U</td></tr>
+  </tbody>
+</table></div>
+<p>Edit them or add your own in <span class="path">Configuration › Examinations › Grading Scales</span>. Exam types (Monthly Test, Mid Term, Final Term, Send-up, Semester Mid, Semester Final, Sessional) are in <b>Exam Types</b>; types marked <b>Counts in CGPA / Final Result</b> feed the transcript and CGPA.</p>
+
+<h3>8.2 Create the exam and date sheet</h3>
+<ol class="steps">
+  <li><div><span class="path">Examinations › Examinations</span> › <span class="btn">New</span>: name, type, year, term, sections, grading scale, start date, roll number prefix (e.g. MT26), <b>Supplementary up to</b> (students failing in this many subjects or fewer get "Supplementary" instead of "Fail"; 2 by default).</div></li>
+  <li><div>Press <span class="btn">Generate Papers</span>: one paper per class and subject from the scheme of studies.</div></li>
+  <li><div>In the <b>Date Sheet</b> tab set date, time, room, invigilator, examiner (the teacher who enters marks), theory and practical marks. Pass marks follow the grading scale.</div></li>
+  <li><div><span class="btn">Publish Date Sheet</span> and <span class="btn">Print Date Sheet</span>.</div></li>
+</ol>
+
+<h3>8.3 Roll number slips and award lists</h3>
+<ol class="steps">
+  <li><div>Press <span class="btn">Start Marks Entry</span>: a result sheet is created for every enrolled student, with only the subjects the student is registered for (electives respected), and exam roll numbers (MT26-0001…).</div></li>
+  <li><div><span class="path">Examinations › Results</span> › select › <span class="path">Print › Roll Number Slip</span>.</div></li>
+  <li><div><span class="path">Examinations › Papers / Award Lists</span> › open a paper › <span class="btn">Print Award List</span> for the examiner.</div></li>
+</ol>
+
+<h3>8.4 Marks entry</h3>
+<ol class="steps">
+  <li><div>Teachers open <span class="path">Examinations › Marks Entry</span> (filter <i>My Papers</i>) or press <span class="btn">Enter Marks</span> on a paper.</div></li>
+  <li><div>Type theory and practical marks in the grid; tick <b>Absent</b> for absentees. Percentage, grade and pass / fail update per line. Marks above the maximum are refused.</div></li>
+  <li><div>Teachers can only change papers where they are the examiner (or papers without an examiner).</div></li>
+</ol>
+
+<h3>8.5 Publish and print results</h3>
+<ol class="steps">
+  <li><div>When every mark is entered, press <span class="btn">Publish Result</span> on the exam. Missing marks are reported by name.</div></li>
+  <li><div>Odoo calculates totals, percentage, grade, GPA (credit-hour weighted), section and class positions (equal percentages share a position: 1, 1, 3), and CGPA for final exams.</div></li>
+  <li><div>Print: <span class="path">Results › Print › Result Card / DMC</span>, <span class="path">Examinations › Print › Tabulation Sheet</span> (one page per section), and <span class="path">Students › Print › Transcript</span>.</div></li>
+  <li><div>To correct a mistake after publishing, an administrator presses <span class="btn">Un-publish</span>, fixes the marks and publishes again.</div></li>
+</ol>
+</section>
+
+<!-- 9 -->
+<section class="chapter" id="elearning" data-title="E-learning, assignments and live classes">
+<h2><span class="num">9</span>E-learning, assignments and live classes</h2>
+
+<h3>9.1 Online courses</h3>
+<ol class="steps">
+  <li><div><span class="path">E-Learning › Online Courses</span> › <span class="btn">New</span>. Add content (video links, documents, articles, quizzes, certifications) with the standard Odoo eLearning editor.</div></li>
+  <li><div>Tab <b>Education Management</b>: choose the sections, optional subject (only students registered for that subject join) and teacher; keep <b>Auto Enroll Section Students</b> ticked.</div></li>
+  <li><div>Set <b>Show Course To</b> = <i>Course Attendees</i> to keep the course private, and publish it.</div></li>
+  <li><div>Students are enrolled immediately. New admissions join automatically; students who leave, are promoted out of the section or drop the elective are removed. Manually added guests are never removed. Press <span class="btn">Sync Students Now</span> any time.</div></li>
+</ol>
+<p><span class="path">E-Learning › Course Progress</span> shows each student's completion %. For a completed student select the line and use <span class="path">Print › Course Completion Certificate</span>.</p>
+
+<h3>9.2 Assignments and homework</h3>
+<ol class="steps">
+  <li><div><span class="path">E-Learning › Assignments</span> › <span class="btn">New</span>: title, type (Homework, Assignment, Project, Lab Report, Presentation, Written Quiz), sections, subject, deadline, marks, how students submit (file, online text, both, or offline hard copy), whether late work is accepted. Add instructions and reference files.</div></li>
+  <li><div><span class="btn">Publish to Students</span>: every enrolled student registered for the subject gets a submission record and sees the task on the portal.</div></li>
+  <li><div>Students submit from the portal. Work after the deadline is marked <b>Late</b>; if late work is not accepted, the portal stops accepting it.</div></li>
+  <li><div>Grade in <span class="path">E-Learning › Submissions to Grade</span> or the assignment's Submissions tab: marks, feedback, <span class="btn">Grade</span>. <span class="btn">Return</span> asks for resubmission. <span class="btn">Received</span> records an offline hard copy.</div></li>
+  <li><div><span class="btn">Close</span> the assignment after the deadline: students who never submitted become <b>Not Submitted</b>.</div></li>
+</ol>
+
+<h3>9.3 Live classes</h3>
+<p><span class="path">E-Learning › Live Classes</span> › <span class="btn">New</span>: topic, sections, subject, teacher, start and duration, platform (Google Meet, Zoom, Microsoft Teams, Jitsi), meeting link and passcode. After the class, add the recording link and press <span class="btn">Mark as Held</span>. Students see upcoming classes with a <b>Join</b> button and past classes with recordings.</p>
+
+<h3>9.4 Give students and parents portal access</h3>
+<ol class="steps">
+  <li><div>Select students in the list and use <span class="path">Actions › Grant Portal Access</span> (or the button on a student).</div></li>
+  <li><div>Keep <b>Also create parent logins</b> ticked. Login mode: registration number for students and CNIC (digits only) for parents, or e-mail where available.</div></li>
+  <li><div>Press <span class="btn">Create Logins</span>, then <span class="btn">Print Login Slips</span> immediately.</div></li>
+</ol>
+<div class="callout warn"><b class="k">Passwords are shown once</b>Print the slips before closing the window. For a forgotten password, reset it on the user in <span class="path">Settings › Users</span>; running the wizard again only reports "(existing user)".</div>
+</section>
+
+<!-- 10 -->
+<section class="chapter" id="portal" data-title="Student and parent portal">
+<h2><span class="num">10</span>Student and parent portal</h2>
+<p class="intro">What students and parents see after logging in on the website. Give this chapter to them.</p>
+<div class="tbl"><table>
+  <thead><tr><th>Page</th><th>Student</th><th>Parent</th></tr></thead>
+  <tbody>
+    <tr><td><b>My Learning</b> (<span class="path">/my/learning</span>)</td><td>Own courses with progress bars, homework to do, upcoming live classes, recently graded work</td><td>The same for every child, with each child's name, section and roll number on top</td></tr>
+    <tr><td><b>Assignments</b> (<span class="path">/my/assignments</span>)</td><td>Filter All / To Do / Submitted / Graded; open a task to read instructions, download files and submit</td><td>Can read tasks, marks and teacher feedback; cannot submit for the child</td></tr>
+    <tr><td><b>Live Classes</b> (<span class="path">/my/live-classes</span>)</td><td colspan="2">Upcoming classes with Join button and passcode; past classes with recordings</td></tr>
+    <tr><td><b>Courses</b> (<span class="path">/slides</span>)</td><td colspan="2">Watch lessons and take quizzes in enrolled courses</td></tr>
+  </tbody>
+</table></div>
+<h3>Submitting homework (students)</h3>
+<ol class="steps">
+  <li><div>Open <b>Assignments</b> › the task.</div></li>
+  <li><div>Type the answer and/or attach files (PDF, Word, photos; up to 20 MB each).</div></li>
+  <li><div>Press <span class="btn">Submit</span>. You can update your submission until the teacher grades it or the deadline passes (if late work is not allowed).</div></li>
+</ol>
+</section>
+
+<!-- 11 -->
+<section class="chapter" id="library" data-title="Library">
+<h2><span class="num">11</span>Library</h2>
+<ul>
+  <li><b>Settings</b> (<span class="path">Configuration › Settings › Library</span>): loan period for students and staff (14 / 30 days), books allowed at a time (2 / 5), fine per late day.</li>
+  <li><b>Books</b>: title, author, ISBN, publisher, edition, language (English, Urdu, Arabic, Sindhi, Pashto, Punjabi…), category, cover. Add physical copies in the Copies list; each gets an accession number (ACC-000001), rack and condition. Tick <b>Reference Only</b> for dictionaries and encyclopaedias that cannot be issued.</li>
+</ul>
+<h3>Issue and return</h3>
+<ol class="steps">
+  <li><div><span class="path">Library › Issue / Return</span> › <span class="btn">New</span>: copy (search by accession or title), borrower type and student or teacher. Due date is filled from the loan period.</div></li>
+  <li><div>Return with <span class="btn">Return</span>; extend with <span class="btn">Renew</span> (not possible when overdue); <span class="btn">Mark Lost</span> records the copy as lost with its replacement price.</div></li>
+  <li><div>Late fines grow every day automatically. Collect the fine and tick <b>Fine Paid</b>; the filter <i>Unpaid Fines</i> lists the rest. Filter <i>Overdue</i> lists books to chase.</div></li>
+</ol>
+</section>
+
+<!-- 12 -->
+<section class="chapter" id="transport" data-title="Transport">
+<h2><span class="num">12</span>Transport</h2>
+<ol class="steps">
+  <li><div><span class="path">Transport › Vehicles</span>: registration no. (LEA-4521), type, capacity, driver and conductor with phone, driver CNIC and licence, fitness / route permit / insurance expiry dates. The dashboard warns 30 days before expiry.</div></li>
+  <li><div><span class="path">Transport › Routes</span>: route name, vehicle, campus, shift, monthly fee and ordered stops with pick-up and drop times; a stop may have its own fee.</div></li>
+  <li><div><span class="path">Transport › Student Transport</span> › <span class="btn">New</span>: student, route, stop, trip (Pick &amp; Drop, Pick-up only, Drop only; one-way trips default to 60 % of the fee), start date, <span class="btn">Activate</span>. A full vehicle refuses more students; a student can have one active allocation.</div></li>
+  <li><div><span class="btn">Stop Transport</span> when a student stops using it; the fee stops from the next challan.</div></li>
+  <li><div>Give drivers the <span class="btn">Print Route Sheet</span>: students per stop with class and guardian phone.</div></li>
+</ol>
+</section>
+
+<!-- 13 -->
+<section class="chapter" id="hostel" data-title="Hostel">
+<h2><span class="num">13</span>Hostel</h2>
+<ol class="steps">
+  <li><div><span class="path">Hostel › Hostels &amp; Rooms</span>: hostel (Boys, Girls or Staff), warden, phone, monthly mess charges, and rooms with floor, type, beds, monthly rent, AC and attached bath.</div></li>
+  <li><div><span class="path">Hostel › Residents</span> › <span class="btn">New</span>: student, room, bed no., start date, mess yes/no, local guardian, <span class="btn">Allot Room</span>. Odoo refuses a girl in a boys hostel (and the reverse), a full room, or a student already living in another room.</div></li>
+  <li><div><span class="btn">Vacate</span> when the student leaves. Rent and mess are billed on challans while the allocation is active.</div></li>
+</ol>
+</section>
+
+<!-- 14 -->
+<section class="chapter" id="messaging" data-title="SMS and WhatsApp">
+<h2><span class="num">14</span>SMS and WhatsApp messages</h2>
+
+<h3>14.1 Connect a provider</h3>
+<p><span class="path">Configuration › SMS / WhatsApp Gateways</span> › <span class="btn">New</span>:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Provider</th><th>What to fill in</th></tr></thead>
+  <tbody>
+    <tr><td><b>Generic HTTP API</b> (most Pakistani SMS providers)</td><td>The provider's send URL with placeholders, e.g. <span class="path">https://api.provider.pk/send?key={api_key}&amp;to={to}&amp;mask={sender}&amp;msg={message}</span>, method GET / POST, API key, sender mask, and an optional word that must appear in a successful reply</td></tr>
+    <tr><td><b>Twilio</b></td><td>Account SID, auth token, from number; channel SMS or WhatsApp</td></tr>
+    <tr><td><b>WhatsApp Cloud API</b> (Meta)</td><td>Phone number ID, access token, and an approved template name and language for messages you start yourself</td></tr>
+  </tbody>
+</table></div>
+<p>Press <span class="btn">Send Test to Me</span> (uses the mobile number on your own user). Numbers are converted automatically: 0300-1234567 and +92 300 1234567 both become 923001234567.</p>
+
+<h3>14.2 Send messages</h3>
+<ol class="steps">
+  <li><div><span class="path">Messages › Send SMS / WhatsApp</span> (or select students and use <span class="path">Actions › Send SMS / WhatsApp</span>).</div></li>
+  <li><div>Target: sections, selected students or all active students. Recipients: parents, students or both. The number of recipients is shown.</div></li>
+  <li><div>Write the message with placeholders <span class="path">{student}</span> <span class="path">{father}</span> <span class="path">{class}</span> <span class="path">{roll_no}</span> <span class="path">{registration_no}</span>, e.g. "Dear {father}, PTM for {student} ({class}) is on Saturday 10 am."</div></li>
+  <li><div><span class="btn">Send</span>. With <b>Send now</b> off, messages wait in the queue, which is processed every 5 minutes.</div></li>
+</ol>
+
+<h3>14.3 Automatic messages</h3>
+<ul>
+  <li><b>Absent alerts</b>: text in <span class="path">Settings › Attendance</span>, placeholders {student} {class} {date} {subject} {school}. Sent once per absence.</li>
+  <li><b>Fee reminders</b>: text in Accounting settings, placeholders {student} {period} {amount} {due_date} {challan} {consumer} {school}. Sent from the challan list action.</li>
+</ul>
+<p><span class="path">Messages › Message Log</span> shows every message with status Queued / Sent / Failed / Cancelled and the provider's reply. Failed messages are retried up to 3 times. While no gateway is active, messages stay queued and nothing is lost.</p>
+</section>
+
+<!-- 15 -->
+<section class="chapter" id="online-admission" data-title="Online admission (website)">
+<h2><span class="num">15</span>Online admission on the website</h2>
+<h3>For the admission office</h3>
+<ul>
+  <li>An open campaign with <b>Show on Website</b> ticked appears on the website page <b>Admissions</b> while today is between its start and last date.</li>
+  <li>The campaign shows its website link; share it on social media or in SMS.</li>
+</ul>
+<h3>For parents and applicants</h3>
+<ol class="steps">
+  <li><div>Open the institution website › <b>Admissions</b> › <span class="btn">Apply Now</span> on the right program.</div></li>
+  <li><div>Fill in the applicant, father / guardian, address &amp; domicile, quota and special status, SSC / HSSC marks; upload a photo and documents (5 MB each); accept the declaration; <span class="btn">Submit Application</span>.</div></li>
+  <li><div>Note the <b>application number</b> on the confirmation page.</div></li>
+  <li><div>Track progress at <b>Check Application Status</b> with the application number and B-Form / CNIC: status, test roll number and date, merit position, and the <b>Download Admit Card</b> button once documents are verified.</div></li>
+</ol>
+</section>
+
+<!-- 16 -->
+<section class="chapter" id="dashboard" data-title="Dashboard and reports">
+<h2><span class="num">16</span>Dashboard and reports</h2>
+<h3>16.1 The dashboard</h3>
+<ul>
+  <li><b>Filters</b>: campus, academic year, and period: Today, This Week, This Month, Last Month, Quarter, Session or Custom dates. Every comparison (▲▼ %) is against the previous period of the same length.</li>
+  <li><b>Smart Alerts</b>: overdue fees, short attendance, students at risk, sections without today's attendance, applications to verify, overdue books, expiring vehicle documents, failed messages. Click an alert to open the records.</li>
+  <li><b>Sections</b>: Overview, Students at Risk, Admissions, Fees &amp; Collection, Attendance, Examinations &amp; Results, Performance Scorecards (campus and class teacher), Timetable, E-Learning, Library, Transport, Hostel, SMS / WhatsApp. You only see sections for installed modules that your role may read.</li>
+  <li><b>Interaction</b>: click a card, a bar or a slice to open exactly those records. Switch a chart between bar, horizontal bar, line, doughnut and pie; download it as PNG; expand it. Sort tables by clicking a column; export them to CSV. <b>Live</b> refreshes every 2 minutes; the printer button prints the dashboard or saves it as PDF.</li>
+</ul>
+<div class="callout"><b class="k">Students at Risk</b>Combines short attendance, fees overdue more than 60 days, failed or supplementary latest result and two or more missed assignments into one score, so class teachers and the principal can act early.</div>
+
+<h3>16.2 Printed reports</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Report</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>Student ID Card, Character Certificate, School Leaving Certificate, Transcript</td><td>Students › select › Print</td></tr>
+    <tr><td>Application Form, Entry Test Admit Card</td><td>Admissions › Applications › Print</td></tr>
+    <tr><td>Merit List</td><td>Admission campaign › Print Merit List</td></tr>
+    <tr><td>Fee Challan (3 copies)</td><td>Generate Challans › Print Challans, or Fee Challans › Print</td></tr>
+    <tr><td>Monthly Attendance Register</td><td>Attendance › Monthly Register</td></tr>
+    <tr><td>Section Timetable, Teacher Timetable</td><td>Timetable › Print; Teacher › Print</td></tr>
+    <tr><td>Date Sheet, Tabulation Sheet</td><td>Examination › Print</td></tr>
+    <tr><td>Award List</td><td>Papers / Award Lists › Print Award List</td></tr>
+    <tr><td>Roll Number Slip, Result Card / DMC</td><td>Results › Print</td></tr>
+    <tr><td>Course Completion Certificate</td><td>E-Learning › Course Progress › Print</td></tr>
+    <tr><td>Portal Login Slips</td><td>Grant Portal Access wizard</td></tr>
+    <tr><td>Route Sheet</td><td>Transport › Routes › Print Route Sheet</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<!-- 17 -->
+<section class="chapter" id="routines" data-title="Daily, monthly and yearly routines">
+<h2><span class="num">17</span>Daily, monthly and yearly routines</h2>
+<div class="tbl"><table>
+  <thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead>
+  <tbody>
+    <tr><td>Every morning</td><td>Class teachers</td><td>Submit daily attendance; check Smart Alerts for sections still pending</td></tr>
+    <tr><td>Every morning</td><td>Coordinator</td><td>Teacher Arrangements for absent teachers; approve leave applications</td></tr>
+    <tr><td>Daily</td><td>Fee office</td><td>Register payments, reconcile bank statements</td></tr>
+    <tr><td>Daily</td><td>Librarian</td><td>Issue / return; chase the Overdue filter</td></tr>
+    <tr><td>Weekly</td><td>Principal</td><td>Dashboard: Students at Risk, attendance trend, collection rate</td></tr>
+    <tr><td>Start of month</td><td>Fee office</td><td>New fee batch → Generate → Print challans → distribute or send consumer numbers by SMS</td></tr>
+    <tr><td>After due date</td><td>Fee office</td><td>Fee Defaulters → fee reminder SMS; late fines are added automatically</td></tr>
+    <tr><td>End of month</td><td>Class teachers / office</td><td>Print Monthly Attendance Register</td></tr>
+    <tr><td>Each exam</td><td>Exam cell</td><td>Create exam → papers → date sheet → roll slips → marks entry → publish → DMC &amp; tabulation</td></tr>
+    <tr><td>Admission season</td><td>Admission office</td><td>Campaign → applications → verify → test → merit lists → admit</td></tr>
+    <tr><td>Year end</td><td>Administrator</td><td>Create next academic year → promote every section → set new year current → new fee structures → new timetables</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<!-- 18 -->
+<section class="chapter" id="scenarios" data-title="Scenario playbook">
+<h2><span class="num">18</span>Scenario playbook</h2>
+<p class="intro">Real situations from Pakistani schools, colleges and universities, and exactly how to handle each one.</p>
+
+<h3>Admissions</h3>
+<div class="scenarios">
+  <div class="sc"><h4>A Hafiz-e-Quran applicant applies on open merit</h4><p>Tick Hafiz-e-Quran on the application. The campaign's Hafiz bonus is added to the aggregate. If the campaign has a Hafiz quota and the applicant chose it, they compete there first and still for open merit.</p></div>
+  <div class="sc"><h4>The applicant's O-Level result is in grades</h4><p>Add a qualification line with level O-Level and type the equivalence percentage directly in the Percentage column.</p></div>
+  <div class="sc"><h4>A selected candidate does not come</h4><p>Open the application and press Cancel, then Generate Merit List again: the next candidate on merit takes the seat (2nd merit list).</p></div>
+  <div class="sc"><h4>Admitting someone from the waiting list without a new list</h4><p>Open the waiting-list application and press "Admit (from Waiting List)".</p></div>
+  <div class="sc"><h4>A younger brother joins later</h4><p>Enter the same father CNIC on his application (or link the existing guardian on a direct registration). The guardian is re-used, siblings are linked and the sibling discount starts on the next challan.</p></div>
+  <div class="sc"><h4>Mid-session admission without a campaign</h4><p>Register the student directly (4.1), confirm the enrollment, then on the current fee batch press "Generate for New Students".</p></div>
+</div>
+
+<h3>Students</h3>
+<div class="scenarios">
+  <div class="sc"><h4>Move a student to another section</h4><ol><li>Open the current enrollment and press Cancel.</li><li>Create a new enrollment in the new section and confirm it (new roll number).</li></ol><p>Online courses follow the new section automatically.</p></div>
+  <div class="sc"><h4>Change an elective (Biology to Computer Science)</h4><p>Edit Elective Subjects on the enrollment. Subject attendance, exams and the matching online course follow the change.</p></div>
+  <div class="sc"><h4>Transfer to another campus</h4><p>Enroll the student in a section of the other campus as above; the student's campus updates. If the student also leaves the institution, use the leaving wizard instead.</p></div>
+  <div class="sc"><h4>Re-admission of a student who left</h4><p>An administrator presses Reset to Draft on the student, then Activate, and creates a new enrollment. The registration number stays the same.</p></div>
+  <div class="sc"><h4>Struck off for non-payment</h4><p>Leaving wizard with reason "Struck Off - Fee Default". Status becomes Struck Off; the certificate records the reason. Outstanding fees remain in Accounting.</p></div>
+  <div class="sc"><h4>B-Form number not available yet</h4><p>Leave the field empty and fill it in later. If your institution accepts other ID formats, switch off Validate CNIC / B-Form in Settings.</p></div>
+</div>
+
+<h3>Fees</h3>
+<div class="scenarios">
+  <div class="sc"><h4>Principal gives Rs. 1,500 off for three months</h4><p>Create a Fixed Amount concession type (e.g. "Principal Discretion"), add it on the student's Fee Concessions tab with value 1,500 and dates for those three months.</p></div>
+  <div class="sc"><h4>Self Finance students pay a higher fee</h4><p>Create a second fee structure for the same classes with Quota = Self Finance. Those students get it; everybody else keeps the general structure.</p></div>
+  <div class="sc"><h4>June-July fee collected in advance (summer)</h4><p>Create one batch for both months with tuition doubled via a structure for that batch (use Force Fee Structure on the batch), or two batches issued on the same day with the same due date.</p></div>
+  <div class="sc"><h4>Parent pays half</h4><p>Register a partial payment. The challan shows Partially Paid; the rest appears as Arrears on the next challan and in Fee Due.</p></div>
+  <div class="sc"><h4>Wrong amount on a challan nobody has paid</h4><p>Reset the challan to draft in Accounting, correct the line and confirm. For a whole wrong batch, cancel the batch and generate a new one.</p></div>
+  <div class="sc"><h4>Annual fee crosses Rs. 200,000</h4><p>Enable 236I in Accounting settings with filer and non-filer taxes. Mark guardians who are on the ATL. The tax appears as a separate amount on challans of affected students.</p></div>
+  <div class="sc"><h4>Third child should get more discount</h4><p>Duplicate the Sibling Discount concession, set sibling rank 3 and a higher value, and restrict the original to rank 2 only by giving it a lower value. Both automatic rules apply by rank.</p></div>
+  <div class="sc"><h4>Student stops using the van mid-session</h4><p>Press Stop Transport on the allocation. From the next challan the transport fee is no longer charged.</p></div>
+</div>
+
+<h3>Attendance, exams and learning</h3>
+<div class="scenarios">
+  <div class="sc"><h4>Teacher marked a present student absent and submitted</h4><p>An officer opens the sheet, presses Reset to Draft, corrects the line and submits again. No second parent alert is sent for a student already notified.</p></div>
+  <div class="sc"><h4>Medical leave arrives after absences were marked</h4><p>Create and approve the leave for those dates: the absences change to Leave and the attendance % improves.</p></div>
+  <div class="sc"><h4>Board requires 75 % to sit the exam</h4><p>Before the send-up exam, open Students with the filter Short Attendance (or the dashboard card) and contact those parents.</p></div>
+  <div class="sc"><h4>A mark was entered wrongly after the result was published</h4><p>Administrator: Un-publish on the exam, correct the mark, Publish Result again. Positions and CGPA recalculate.</p></div>
+  <div class="sc"><h4>Student absent in one paper</h4><p>Tick Absent on that mark. The subject counts as failed; whether the result is Fail or Supplementary depends on "Supplementary up to".</p></div>
+  <div class="sc"><h4>University semester with credit hours</h4><p>Use the HEC grading scale and the Semester Final exam type. GPA is weighted by credit hours of each subject; CGPA accumulates across semester finals and prints on the transcript.</p></div>
+  <div class="sc"><h4>A student cannot see an online course</h4><p>Check that the student is enrolled in one of the course's sections and registered for its subject, then press Sync Students Now on the course.</p></div>
+  <div class="sc"><h4>Parent forgot the portal password</h4><p>Settings › Users, search the CNIC login, set a new password and give it to the parent.</p></div>
+</div>
+</section>
+
+<!-- 19 -->
+<section class="chapter" id="troubleshooting" data-title="Messages you may see">
+<h2><span class="num">19</span>Messages you may see, and what to do</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Message</th><th>Why</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>"… is not valid. It must contain 13 digits (12345-1234567-1)"</td><td>CNIC / B-Form validation</td><td>Enter all 13 digits (dashes optional) or switch off validation in Settings</td></tr>
+    <tr><td>"Section … is full (capacity …)"</td><td>Capacity reached</td><td>Raise the section capacity or choose another section</td></tr>
+    <tr><td>"… already has an active enrollment in … for …"</td><td>One active enrollment per program and year</td><td>Cancel the old enrollment first (section change)</td></tr>
+    <tr><td>"An application with B-Form / CNIC … already exists in this campaign"</td><td>Duplicate application</td><td>Open the existing application instead</td></tr>
+    <tr><td>"There are no verified, eligible applications to rank"</td><td>Nobody verified yet, or all below minimum</td><td>Verify applications; check the minimum eligibility %</td></tr>
+    <tr><td>"Merit formula weights must add up to 100 %"</td><td>Weights do not total 100</td><td>Adjust SSC / HSSC / test / interview weights</td></tr>
+    <tr><td>"No sales journal found for fee challans"</td><td>Accounting not configured</td><td>Install the chart of accounts / set the Fee Journal in Accounting settings</td></tr>
+    <tr><td>Student listed under "Skipped students: no fee structure"</td><td>No structure for that class and year</td><td>Create or extend a fee structure, then press Generate for New Students</td></tr>
+    <tr><td>"Cannot cancel: … challans already have payments"</td><td>Batch partly paid</td><td>Correct individual challans with credit notes instead</td></tr>
+    <tr><td>"Attendance for … is already taken"</td><td>Second sheet for the same section, date and subject</td><td>Open the existing sheet</td></tr>
+    <tr><td>"Clash: Teacher … is already booked on …"</td><td>Teacher or room double-booked</td><td>Choose another period, teacher or room</td></tr>
+    <tr><td>"… marks are not entered yet"</td><td>Publishing with missing marks</td><td>Filter Marks Entry by Not Entered and complete them</td></tr>
+    <tr><td>"The result is published; un-publish the exam to change marks"</td><td>Marks are locked after publishing</td><td>Administrator un-publishes, corrects, publishes again</td></tr>
+    <tr><td>"… already has … books issued (limit)"</td><td>Borrowing limit</td><td>Return a book first or raise the limit in Settings</td></tr>
+    <tr><td>"… cannot be allotted a room in …"</td><td>Gender of student and hostel differ</td><td>Choose a room in the right hostel</td></tr>
+    <tr><td>"The login … is already used by another user"</td><td>Portal login exists for another person</td><td>Use e-mail login mode or change the existing user's login</td></tr>
+  </tbody>
+</table></div>
+<div class="callout"><b class="k">For the IT administrator</b>After updating or upgrading any Education Management module, restart the Odoo service so the new program code is loaded. If the dashboard or a page shows an "Oops! Something went wrong" message right after an upgrade, a restart is the first thing to try.</div>
+</section>
+
+<!-- 20 -->
+<section class="chapter" id="glossary" data-title="Glossary">
+<h2><span class="num">20</span>Glossary</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Term</th><th>Meaning in this system</th></tr></thead>
+  <tbody>
+    <tr><td>B-Form / CNIC</td><td>NADRA child registration certificate (under 18) / national identity card number, 13 digits</td></tr>
+    <tr><td>Challan</td><td>Fee voucher; in Odoo a posted customer invoice printed in Bank, Institution and Student copies</td></tr>
+    <tr><td>Consumer No.</td><td>Unique number on each challan for bank / 1-Bill payment and searching</td></tr>
+    <tr><td>Arrears</td><td>Unpaid amount of earlier challans shown on a new challan</td></tr>
+    <tr><td>236I</td><td>Advance income tax on educational fee above the annual threshold; ATL = Active Taxpayer List (filer)</td></tr>
+    <tr><td>Domicile</td><td>Province and district of domicile, used for quotas</td></tr>
+    <tr><td>Hafiz-e-Quran</td><td>Student who has memorised the Quran; eligible for bonus marks and concessions</td></tr>
+    <tr><td>Scheme of Studies</td><td>Subjects of a class or semester with compulsory / elective status and credit hours</td></tr>
+    <tr><td>Merit list</td><td>Ranked, quota-wise list of selected candidates; later lists fill seats left vacant</td></tr>
+    <tr><td>SLC</td><td>School Leaving Certificate</td></tr>
+    <tr><td>DMC</td><td>Detailed Marks Certificate (result card of a final exam)</td></tr>
+    <tr><td>Supplementary</td><td>Result for students failing in a limited number of subjects who may reappear</td></tr>
+    <tr><td>GPA / CGPA</td><td>Grade point average of one exam / cumulative over all final exams, weighted by credit hours</td></tr>
+    <tr><td>Arrangement</td><td>Substitute teacher for an absent teacher's lecture</td></tr>
+    <tr><td>Award list</td><td>Examiner's marks sheet for one paper</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<footer>Education Management for Odoo 19 · fees require Odoo Enterprise Accounting; all other features run on Odoo Community and Enterprise.</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('section.chapter'));
+  var list = document.getElementById('tocList');
+  chapters.forEach(function (sec, i) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = '#' + sec.id;
+    a.innerHTML = '<span>' + (i + 1) + '</span>';
+    a.appendChild(document.createTextNode(sec.getAttribute('data-title')));
+    a.addEventListener('click', function () { document.getElementById('toc').classList.add('collapsed'); });
+    li.appendChild(a);
+    li.setAttribute('data-for', sec.id);
+    list.appendChild(li);
+  });
+  var q = document.getElementById('q');
+  var hits = document.getElementById('hits');
+  q.addEventListener('input', function () {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    chapters.forEach(function (sec) {
+      var match = !term || sec.textContent.toLowerCase().indexOf(term) !== -1;
+      sec.hidden = !match;
+      var li = list.querySelector('[data-for="' + sec.id + '"]');
+      if (li) { li.hidden = !match; }
+      if (match) { shown += 1; }
+    });
+    hits.textContent = term ? (shown ? shown + ' chapter' + (shown > 1 ? 's' : '') + ' mention "' + q.value.trim() + '"' : 'No chapter mentions "' + q.value.trim() + '"') : '';
+    if (term) { document.getElementById('toc').classList.remove('collapsed'); }
+  });
+  var toggle = document.getElementById('tocToggle');
+  toggle.addEventListener('click', function () {
+    var toc = document.getElementById('toc');
+    toc.classList.toggle('collapsed');
+    toggle.textContent = toc.classList.contains('collapsed') ? 'Show all chapters' : 'Hide chapters';
+  });
+})();
+</script>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vehicle_teacher,vehicle teacher,model_edu_mgmt_transport_vehicle,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_vehicle_officer,vehicle officer,model_edu_mgmt_transport_vehicle,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_route_teacher,route teacher,model_edu_mgmt_transport_route,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_route_officer,route officer,model_edu_mgmt_transport_route,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_stop_teacher,stop teacher,model_edu_mgmt_transport_stop,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_stop_officer,stop officer,model_edu_mgmt_transport_stop,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_tallocation_teacher,transport allocation teacher,model_edu_mgmt_transport_allocation,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_tallocation_officer,transport allocation officer,model_edu_mgmt_transport_allocation,edu_mgmt_core.group_edu_officer,1,1,1,1

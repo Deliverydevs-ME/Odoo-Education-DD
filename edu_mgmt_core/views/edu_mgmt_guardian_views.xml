@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_guardian_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.guardian.list</field>
+        <field name="model">edu.mgmt.guardian</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="cnic"/>
+                <field name="phone"/>
+                <field name="email" optional="hide"/>
+                <field name="occupation" optional="show"/>
+                <field name="student_count" string="Children"/>
+                <field name="is_tax_filer" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_guardian_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.guardian.form</field>
+        <field name="model">edu.mgmt.guardian</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_students" type="object" class="oe_stat_button" icon="fa-child">
+                            <field name="student_count" widget="statinfo" string="Children"/>
+                        </button>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'avatar_128'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Guardian full name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="cnic" placeholder="12345-1234567-1"/>
+                            <field name="occupation"/>
+                            <field name="employer"/>
+                            <field name="education"/>
+                            <field name="monthly_income"/>
+                            <field name="es_currency_id" invisible="1"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="phone" widget="phone" placeholder="+92 300 1234567"/>
+                            <field name="email" widget="email"/>
+                            <label for="street" string="Address"/>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street..." class="o_address_street"/>
+                                <field name="city" placeholder="City" class="o_address_city"/>
+                                <field name="state_id" placeholder="Province" class="o_address_state"
+                                       options="{'no_open': True, 'no_quick_create': True}"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country"
+                                       options="{'no_open': True, 'no_create': True}"/>
+                            </div>
+                        </group>
+                        <group string="Tax">
+                            <field name="is_tax_filer"/>
+                            <field name="ntn"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Children" name="children">
+                            <field name="student_link_ids">
+                                <list editable="bottom">
+                                    <field name="student_id"/>
+                                    <field name="relation"/>
+                                    <field name="is_primary"/>
+                                    <field name="lives_with"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_guardian_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.guardian.search</field>
+        <field name="model">edu.mgmt.guardian</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('cnic', 'ilike', self), ('phone', 'ilike', self)]"/>
+                <filter name="filer" string="Tax Filers (ATL)" domain="[('is_tax_filer', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_guardian_action" model="ir.actions.act_window">
+        <field name="name">Guardians / Parents</field>
+        <field name="res_model">edu.mgmt.guardian</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

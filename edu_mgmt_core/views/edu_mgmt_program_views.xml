@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_program_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.program.list</field>
+        <field name="model">edu.mgmt.program</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="level"/>
+                <field name="study_system"/>
+                <field name="duration_years"/>
+                <field name="class_count" string="Classes"/>
+                <field name="total_credit_hours" optional="hide"/>
+                <field name="department_id" optional="show"/>
+                <field name="board_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_program_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.program.form</field>
+        <field name="model">edu.mgmt.program</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. FSc Pre-Medical, BS Computer Science"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="level"/>
+                            <field name="study_system"/>
+                            <field name="duration_years"/>
+                        </group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="board_id"/>
+                            <field name="total_credit_hours" invisible="study_system != 'semester'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Classes / Semesters" name="classes">
+                            <field name="class_ids" context="{'default_program_id': id}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="next_class_id"/>
+                                    <field name="total_credit_hours"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_program_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.program.search</field>
+        <field name="model">edu.mgmt.program</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="department_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_level" string="Level" context="{'group_by': 'level'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_program_action" model="ir.actions.act_window">
+        <field name="name">Programs</field>
+        <field name="res_model">edu.mgmt.program</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first program</p>
+            <p>e.g. Primary, Matric Science, FSc Pre-Engineering, ICS, BS Computer Science, Hifz-ul-Quran</p>
+        </field>
+    </record>
+</odoo>

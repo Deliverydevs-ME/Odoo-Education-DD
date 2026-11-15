@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_section_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.section.list</field>
+        <field name="model">edu.mgmt.section</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="academic_year_id"/>
+                <field name="class_id"/>
+                <field name="name"/>
+                <field name="campus_id" optional="show"/>
+                <field name="shift"/>
+                <field name="gender" optional="show"/>
+                <field name="class_teacher_id"/>
+                <field name="room_id" optional="hide"/>
+                <field name="student_count" string="Students"/>
+                <field name="capacity"/>
+                <field name="seats_available" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_section_view_kanban" model="ir.ui.view">
+        <field name="name">edu.mgmt.section.kanban</field>
+        <field name="model">edu.mgmt.section</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="display_name" class="fw-bold fs-5"/>
+                        </div>
+                        <div class="text-muted">
+                            <field name="campus_id"/> · <field name="shift"/> · <field name="gender"/>
+                        </div>
+                        <div class="mt-1">Class Teacher: <field name="class_teacher_id"/></div>
+                        <footer class="pt-1">
+                            <span><field name="student_count"/> / <field name="capacity"/> students</span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_section_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.section.form</field>
+        <field name="model">edu.mgmt.section</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_promote" type="object" string="Promote / Detain Students"
+                            class="btn-primary" groups="edu_mgmt_core.group_edu_officer"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_students" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="student_count" widget="statinfo" string="Students"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. A, Blue, Morning-1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="class_id"/>
+                            <field name="program_id"/>
+                            <field name="academic_year_id"/>
+                            <field name="campus_id"/>
+                            <field name="class_teacher_id"/>
+                        </group>
+                        <group>
+                            <field name="shift"/>
+                            <field name="gender"/>
+                            <field name="medium"/>
+                            <field name="room_id"/>
+                            <field name="capacity"/>
+                            <field name="seats_available"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Students" name="students">
+                            <field name="enrollment_ids" readonly="1">
+                                <list decoration-muted="state != 'enrolled'">
+                                    <field name="roll_no"/>
+                                    <field name="student_id"/>
+                                    <field name="enrollment_date"/>
+                                    <field name="state" widget="badge"
+                                           decoration-success="state == 'enrolled'"
+                                           decoration-info="state in ('promoted', 'completed')"
+                                           decoration-warning="state == 'repeated'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_section_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.section.search</field>
+        <field name="model">edu.mgmt.section</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="class_id"/>
+                <field name="program_id"/>
+                <field name="class_teacher_id"/>
+                <field name="academic_year_id"/>
+                <filter name="current_year" string="Current Year" domain="[('academic_year_id.is_current', '=', True)]"/>
+                <separator/>
+                <filter name="morning" string="Morning" domain="[('shift', '=', 'morning')]"/>
+                <filter name="evening" string="Evening" domain="[('shift', '=', 'evening')]"/>
+                <group>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_program" string="Program" context="{'group_by': 'program_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_campus" string="Campus" context="{'group_by': 'campus_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_section_action" model="ir.actions.act_window">
+        <field name="name">Sections</field>
+        <field name="res_model">edu.mgmt.section</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_current_year': 1}</field>
+    </record>
+</odoo>

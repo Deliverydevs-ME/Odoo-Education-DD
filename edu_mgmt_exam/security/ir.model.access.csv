@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_grading_teacher,grading teacher,model_edu_mgmt_grading_scale,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_grading_manager,grading manager,model_edu_mgmt_grading_scale,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_grading_line_teacher,grading line teacher,model_edu_mgmt_grading_scale_line,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_grading_line_manager,grading line manager,model_edu_mgmt_grading_scale_line,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_exam_type_teacher,exam type teacher,model_edu_mgmt_exam_type,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_exam_type_manager,exam type manager,model_edu_mgmt_exam_type,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_exam_teacher,exam teacher,model_edu_mgmt_exam,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_exam_officer,exam officer,model_edu_mgmt_exam,edu_mgmt_core.group_edu_officer,1,1,1,0
+access_exam_manager,exam manager,model_edu_mgmt_exam,edu_mgmt_core.group_edu_manager,1,1,1,1
+access_paper_teacher,paper teacher,model_edu_mgmt_exam_paper,edu_mgmt_core.group_edu_teacher,1,0,0,0
+access_paper_officer,paper officer,model_edu_mgmt_exam_paper,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_result_teacher,result teacher,model_edu_mgmt_exam_result,edu_mgmt_core.group_edu_teacher,1,1,0,0
+access_result_officer,result officer,model_edu_mgmt_exam_result,edu_mgmt_core.group_edu_officer,1,1,1,1
+access_mark_teacher,mark teacher,model_edu_mgmt_exam_mark,edu_mgmt_core.group_edu_teacher,1,1,0,0
+access_mark_officer,mark officer,model_edu_mgmt_exam_mark,edu_mgmt_core.group_edu_officer,1,1,1,1

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_leaving_wizard_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.leaving.wizard.form</field>
+        <field name="model">edu.mgmt.leaving.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Issue School Leaving Certificate">
+                <group>
+                    <group>
+                        <field name="student_ids" widget="many2many_tags"/>
+                        <field name="leaving_date"/>
+                        <field name="reason"/>
+                    </group>
+                    <group>
+                        <field name="conduct"/>
+                        <field name="remarks"/>
+                        <field name="print_certificate"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_leaving_wizard_action" model="ir.actions.act_window">
+        <field name="name">Issue Leaving Certificate</field>
+        <field name="res_model">edu.mgmt.leaving.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_student"/>
+        <field name="binding_view_types">list</field>
+        <field name="context">{'default_student_ids': active_ids}</field>
+    </record>
+</odoo>

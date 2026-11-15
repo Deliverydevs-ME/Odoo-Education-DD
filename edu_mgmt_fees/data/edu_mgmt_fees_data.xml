@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_fee_concession" model="product.product">
+        <field name="name">Fee Concession / Scholarship</field>
+        <field name="default_code">EDU-CONC</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_late_fee" model="product.product">
+        <field name="name">Late Payment Fine</field>
+        <field name="default_code">EDU-FINE</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+
+    <!-- Default fee heads -->
+    <record id="fee_head_admission" model="edu.mgmt.fee.head">
+        <field name="name">Admission Fee</field><field name="code">ADM</field>
+        <field name="head_type">admission</field><field name="sequence">1</field>
+        <field name="allow_concession" eval="False"/>
+    </record>
+    <record id="fee_head_tuition" model="edu.mgmt.fee.head">
+        <field name="name">Tuition Fee</field><field name="code">TUI</field>
+        <field name="head_type">tuition</field><field name="sequence">2</field>
+    </record>
+    <record id="fee_head_annual" model="edu.mgmt.fee.head">
+        <field name="name">Annual Charges</field><field name="code">ANN</field>
+        <field name="head_type">annual</field><field name="sequence">3</field>
+        <field name="allow_concession" eval="False"/>
+    </record>
+    <record id="fee_head_exam" model="edu.mgmt.fee.head">
+        <field name="name">Examination Fee</field><field name="code">EXM</field>
+        <field name="head_type">exam</field><field name="sequence">4</field>
+        <field name="allow_concession" eval="False"/>
+    </record>
+    <record id="fee_head_lab" model="edu.mgmt.fee.head">
+        <field name="name">Lab / Computer Charges</field><field name="code">LAB</field>
+        <field name="head_type">lab</field><field name="sequence">5</field>
+    </record>
+    <record id="fee_head_transport" model="edu.mgmt.fee.head">
+        <field name="name">Transport Fee</field><field name="code">TRN</field>
+        <field name="head_type">transport</field><field name="sequence">6</field>
+        <field name="allow_concession" eval="False"/>
+    </record>
+    <record id="fee_head_security" model="edu.mgmt.fee.head">
+        <field name="name">Security Deposit (Refundable)</field><field name="code">SEC</field>
+        <field name="head_type">security</field><field name="sequence">7</field>
+        <field name="is_refundable" eval="True"/>
+    </record>
+
+    <!-- Default concessions -->
+    <record id="concession_sibling" model="edu.mgmt.fee.concession.type">
+        <field name="name">Sibling Discount</field>
+        <field name="discount_type">percent</field><field name="value">10</field>
+        <field name="auto_rule">sibling</field><field name="sibling_rank">2</field>
+        <field name="head_ids" eval="[(6, 0, [ref('fee_head_tuition')])]"/>
+        <field name="sequence">1</field>
+    </record>
+    <record id="concession_hafiz" model="edu.mgmt.fee.concession.type">
+        <field name="name">Hafiz-e-Quran Concession</field>
+        <field name="discount_type">percent</field><field name="value">25</field>
+        <field name="auto_rule">hafiz</field>
+        <field name="head_ids" eval="[(6, 0, [ref('fee_head_tuition')])]"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="concession_orphan" model="edu.mgmt.fee.concession.type">
+        <field name="name">Orphan Concession</field>
+        <field name="discount_type">percent</field><field name="value">50</field>
+        <field name="auto_rule">orphan</field>
+        <field name="head_ids" eval="[(6, 0, [ref('fee_head_tuition')])]"/>
+        <field name="sequence">3</field>
+    </record>
+    <record id="concession_staff_child" model="edu.mgmt.fee.concession.type">
+        <field name="name">Staff Child Concession</field>
+        <field name="discount_type">percent</field><field name="value">50</field>
+        <field name="auto_rule">staff_child</field>
+        <field name="head_ids" eval="[(6, 0, [ref('fee_head_tuition')])]"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="concession_disabled" model="edu.mgmt.fee.concession.type">
+        <field name="name">Special Person Concession</field>
+        <field name="discount_type">percent</field><field name="value">50</field>
+        <field name="auto_rule">disabled</field>
+        <field name="head_ids" eval="[(6, 0, [ref('fee_head_tuition')])]"/>
+        <field name="sequence">5</field>
+    </record>
+    <record id="concession_merit" model="edu.mgmt.fee.concession.type">
+        <field name="name">Merit Scholarship</field>
+        <field name="discount_type">percent</field><field name="value">100</field>
+        <field name="is_scholarship" eval="True"/>
+        <field name="head_ids" eval="[(6, 0, [ref('fee_head_tuition')])]"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="concession_need" model="edu.mgmt.fee.concession.type">
+        <field name="name">Need Based Scholarship</field>
+        <field name="discount_type">percent</field><field name="value">50</field>
+        <field name="is_scholarship" eval="True"/>
+        <field name="sequence">11</field>
+    </record>
+</odoo>

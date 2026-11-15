@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_student_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.list</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('left', 'struck_off', 'graduated')" decoration-danger="state == 'suspended'">
+                <field name="registration_no"/>
+                <field name="name"/>
+                <field name="father_name"/>
+                <field name="cnic" optional="hide"/>
+                <field name="gender" optional="show"/>
+                <field name="program_id" optional="show"/>
+                <field name="class_id"/>
+                <field name="section_id" optional="show"/>
+                <field name="roll_no"/>
+                <field name="campus_id" optional="hide"/>
+                <field name="phone" optional="show"/>
+                <field name="category_id" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'suspended'"
+                       decoration-danger="state == 'struck_off'"
+                       decoration-info="state == 'graduated'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_view_kanban" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.kanban</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full">
+                            <field name="image_128" widget="image" class="o_kanban_image_fill w-100"
+                                   options="{'img_class': 'object-fit-cover'}" alt="Student"/>
+                        </aside>
+                        <main class="ms-2">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <div class="text-muted"><field name="registration_no"/></div>
+                            <div>S/O, D/O: <field name="father_name"/></div>
+                            <div><field name="class_id"/> <field name="section_id"/></div>
+                            <div>Roll # <field name="roll_no"/></div>
+                            <footer>
+                                <field name="state" widget="badge"
+                                       decoration-success="state == 'active'"
+                                       decoration-danger="state == 'struck_off'"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.form</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary"
+                            invisible="state not in ('draft', 'suspended')" groups="edu_mgmt_core.group_edu_officer"/>
+                    <button name="action_suspend" type="object" string="Suspend"
+                            invisible="state != 'active'" groups="edu_mgmt_core.group_edu_officer"/>
+                    <button name="action_leave" type="object" string="Issue Leaving Certificate"
+                            invisible="state not in ('active', 'suspended')" groups="edu_mgmt_core.group_edu_officer"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state in ('draft', 'active')" groups="edu_mgmt_core.group_edu_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,graduated"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_enrollments" type="object" class="oe_stat_button" icon="fa-graduation-cap">
+                            <span class="o_stat_text">Enrollments</span>
+                        </button>
+                        <button name="action_view_siblings" type="object" class="oe_stat_button" icon="fa-users"
+                                invisible="sibling_count == 0">
+                            <field name="sibling_count" widget="statinfo" string="Siblings"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Hafiz-e-Quran" bg_color="text-bg-success" invisible="not is_hafiz"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'avatar_128'}"/>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="registration_no" readonly="1"/></span>
+                        <h1><field name="name" placeholder="Student full name (as per B-Form)"/></h1>
+                        <h3><span class="text-muted me-1">S/O, D/O</span><field name="father_name" placeholder="Father name" class="d-inline"/></h3>
+                    </div>
+                    <group>
+                        <group string="Current Enrollment">
+                            <field name="program_id"/>
+                            <field name="class_id"/>
+                            <field name="section_id"/>
+                            <field name="roll_no"/>
+                            <field name="academic_year_id"/>
+                            <field name="campus_id"/>
+                        </group>
+                        <group string="Identity">
+                            <field name="cnic" placeholder="12345-1234567-1"/>
+                            <field name="gender"/>
+                            <field name="date_of_birth"/>
+                            <field name="age" invisible="not date_of_birth"/>
+                            <field name="category_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Personal" name="personal">
+                            <group>
+                                <group>
+                                    <field name="mother_name"/>
+                                    <field name="place_of_birth"/>
+                                    <field name="nationality_id"/>
+                                    <field name="religion"/>
+                                    <field name="sect"/>
+                                    <field name="mother_tongue"/>
+                                </group>
+                                <group>
+                                    <field name="domicile_state_id"/>
+                                    <field name="domicile_district"/>
+                                    <field name="area_type"/>
+                                    <field name="blood_group"/>
+                                </group>
+                                <group string="Contact">
+                                    <field name="phone" widget="phone"/>
+                                    <field name="email" widget="email"/>
+                                    <label for="street" string="Address"/>
+                                    <div class="o_address_format">
+                                        <field name="street" placeholder="Street..." class="o_address_street"/>
+                                        <field name="street2" placeholder="Street 2..." class="o_address_street"/>
+                                        <field name="city" placeholder="City" class="o_address_city"/>
+                                        <field name="state_id" placeholder="Province" class="o_address_state"
+                                               options="{'no_open': True, 'no_quick_create': True}"/>
+                                        <field name="country_id" placeholder="Country" class="o_address_country"
+                                               options="{'no_open': True, 'no_create': True}"/>
+                                    </div>
+                                </group>
+                                <group string="Special Status">
+                                    <field name="is_hafiz"/>
+                                    <field name="is_orphan"/>
+                                    <field name="is_staff_child"/>
+                                    <field name="is_overseas"/>
+                                    <field name="is_disabled"/>
+                                    <field name="disability_details" invisible="not is_disabled"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Guardians" name="guardians">
+                            <field name="guardian_link_ids">
+                                <list editable="bottom">
+                                    <field name="guardian_id"/>
+                                    <field name="relation"/>
+                                    <field name="cnic"/>
+                                    <field name="phone"/>
+                                    <field name="is_primary"/>
+                                    <field name="lives_with"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group string="Emergency Contact">
+                                    <field name="emergency_contact"/>
+                                    <field name="emergency_phone" widget="phone"/>
+                                </group>
+                                <group string="Siblings" invisible="sibling_count == 0">
+                                    <field name="sibling_ids" widget="many2many_tags" readonly="1" nolabel="1" colspan="2"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Academic History" name="academic">
+                            <group>
+                                <group>
+                                    <field name="admission_date"/>
+                                    <field name="previous_institution"/>
+                                    <field name="previous_class"/>
+                                </group>
+                                <group invisible="not leaving_date">
+                                    <field name="leaving_date"/>
+                                    <field name="leaving_reason"/>
+                                    <field name="leaving_certificate_no"/>
+                                    <field name="conduct"/>
+                                </group>
+                            </group>
+                            <field name="enrollment_ids" readonly="1">
+                                <list>
+                                    <field name="academic_year_id"/>
+                                    <field name="program_id"/>
+                                    <field name="class_id"/>
+                                    <field name="section_id"/>
+                                    <field name="roll_no"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Medical" name="medical">
+                            <group>
+                                <field name="allergies"/>
+                                <field name="medical_conditions"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.search</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Student"
+                       filter_domain="['|', '|', '|', ('name', 'ilike', self), ('registration_no', 'ilike', self), ('cnic', 'ilike', self), ('father_name', 'ilike', self)]"/>
+                <field name="roll_no"/>
+                <field name="section_id"/>
+                <field name="class_id"/>
+                <field name="program_id"/>
+                <field name="primary_guardian_id"/>
+                <filter name="active_students" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="alumni" string="Alumni" domain="[('state', '=', 'graduated')]"/>
+                <filter name="left" string="Left / Struck Off" domain="[('state', 'in', ('left', 'struck_off'))]"/>
+                <separator/>
+                <filter name="male" string="Boys" domain="[('gender', '=', 'male')]"/>
+                <filter name="female" string="Girls" domain="[('gender', '=', 'female')]"/>
+                <separator/>
+                <filter name="hafiz" string="Hafiz-e-Quran" domain="[('is_hafiz', '=', True)]"/>
+                <filter name="orphan" string="Orphans" domain="[('is_orphan', '=', True)]"/>
+                <filter name="disabled" string="Special Persons" domain="[('is_disabled', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_program" string="Program" context="{'group_by': 'program_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                    <filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/>
+                    <filter name="group_campus" string="Campus" context="{'group_by': 'campus_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_action" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">edu.mgmt.student</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_active_students': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first student</p>
+            <p>Students get a registration number automatically and are enrolled into sections.</p>
+        </field>
+    </record>
+</odoo>

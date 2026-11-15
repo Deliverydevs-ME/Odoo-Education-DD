@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_fee_structure_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.fee.structure.list</field>
+        <field name="model">edu.mgmt.fee.structure</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="academic_year_id"/>
+                <field name="program_id" optional="show"/>
+                <field name="class_ids" widget="many2many_tags"/>
+                <field name="campus_id" optional="show"/>
+                <field name="category_id" optional="show"/>
+                <field name="billing_cycle"/>
+                <field name="amount_per_period" sum="Total"/>
+                <field name="amount_annual"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_fee_structure_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.fee.structure.form</field>
+        <field name="model">edu.mgmt.fee.structure</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Class 9 Science - Monthly 2026-27"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="academic_year_id"/>
+                            <field name="program_id"/>
+                            <field name="class_ids" widget="many2many_tags"/>
+                            <field name="campus_id"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group>
+                            <field name="billing_cycle"/>
+                            <field name="amount_per_period"/>
+                            <field name="amount_annual"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="head_id"/>
+                            <field name="charge_on"/>
+                            <field name="amount" sum="Total"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_fee_structure_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.fee.structure.search</field>
+        <field name="model">edu.mgmt.fee.structure</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="class_ids"/>
+                <field name="program_id"/>
+                <filter name="current_year" string="Current Year" domain="[('academic_year_id.is_current', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter name="group_program" string="Program" context="{'group_by': 'program_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_fee_structure_action" model="ir.actions.act_window">
+        <field name="name">Fee Structures</field>
+        <field name="res_model">edu.mgmt.fee.structure</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_current_year': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_edu_mgmt_fees" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.edu.mgmt.fees</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="Education Fees &amp; Challans" name="edu_mgmt_fees">
+                    <setting string="Fee Journal" help="Sales journal used for fee challans.">
+                        <field name="edu_mgmt_fee_journal_id"/>
+                    </setting>
+                    <setting string="Consumer No. Prefix" help="Bank / 1-Bill consumer number prefix on challans.">
+                        <field name="edu_mgmt_consumer_prefix"/>
+                    </setting>
+                    <setting string="Collection Banks" help="Bank accounts printed on challans.">
+                        <field name="edu_mgmt_challan_bank_ids" widget="many2many_tags"/>
+                    </setting>
+                    <setting string="Late Fine Product" help="Product (income account) used for late payment fines.">
+                        <field name="edu_mgmt_late_fee_product_id"/>
+                    </setting>
+                    <setting string="Challan Instructions">
+                        <field name="edu_mgmt_challan_note"/>
+                    </setting>
+                    <setting string="Advance Tax u/s 236I"
+                             help="Collect advance income tax when the annual fee exceeds the threshold.">
+                        <field name="edu_mgmt_236i_enabled"/>
+                        <div class="content-group mt-2" invisible="not edu_mgmt_236i_enabled">
+                            <div class="row">
+                                <label for="edu_mgmt_236i_threshold" class="col-lg-5 o_light_label"/>
+                                <field name="edu_mgmt_236i_threshold"/>
+                            </div>
+                            <div class="row">
+                                <label for="edu_mgmt_236i_tax_id" class="col-lg-5 o_light_label"/>
+                                <field name="edu_mgmt_236i_tax_id"/>
+                            </div>
+                            <div class="row">
+                                <label for="edu_mgmt_236i_tax_nonfiler_id" class="col-lg-5 o_light_label"/>
+                                <field name="edu_mgmt_236i_tax_nonfiler_id"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

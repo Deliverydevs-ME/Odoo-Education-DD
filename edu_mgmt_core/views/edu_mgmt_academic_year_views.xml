@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_academic_year_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.academic.year.list</field>
+        <field name="model">edu.mgmt.academic.year</field>
+        <field name="arch" type="xml">
+            <list decoration-bf="is_current">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="is_current"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_academic_year_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.academic.year.form</field>
+        <field name="model">edu.mgmt.academic.year</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_set_current" type="object" string="Set as Current"
+                            class="btn-primary" invisible="is_current"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Current" invisible="not is_current"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. 2026-27"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group>
+                            <field name="is_current" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Terms / Semesters" name="terms">
+                            <field name="term_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="term_type"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_academic_year_action" model="ir.actions.act_window">
+        <field name="name">Academic Years</field>
+        <field name="res_model">edu.mgmt.academic.year</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an academic year, e.g. 2026-27</p>
+            <p>Add terms (1st Term, Final Term) or semesters (Fall, Spring) inside it.</p>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_academic_term_action" model="ir.actions.act_window">
+        <field name="name">Terms / Semesters</field>
+        <field name="res_model">edu.mgmt.academic.term</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

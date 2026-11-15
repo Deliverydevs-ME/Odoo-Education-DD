@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_timetable_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.timetable.list</field>
+        <field name="model">edu.mgmt.timetable</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="section_id"/>
+                <field name="academic_year_id"/>
+                <field name="term_id" optional="show"/>
+                <field name="date_from"/>
+                <field name="date_to" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-muted="state == 'archived'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_timetable_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.timetable.form</field>
+        <field name="model">edu.mgmt.timetable</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state == 'active'"/>
+                    <button name="%(action_report_section_timetable)d" type="action" string="Print"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'active'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'archived'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" placeholder="Timetable"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="section_id"/>
+                            <field name="class_id"/>
+                            <field name="academic_year_id"/>
+                        </group>
+                        <group>
+                            <field name="term_id"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" context="{'default_timetable_id': id}">
+                        <list editable="bottom">
+                            <field name="weekday"/>
+                            <field name="timing_id"/>
+                            <field name="subject_id"/>
+                            <field name="teacher_id"/>
+                            <field name="room_id"/>
+                            <field name="note" optional="show"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_timetable_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.timetable.search</field>
+        <field name="model">edu.mgmt.timetable</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="section_id"/>
+                <field name="class_id"/>
+                <filter name="active_tt" string="Active" domain="[('state', '=', 'active')]"/>
+                <group>
+                    <filter name="group_class" string="Class" context="{'group_by': 'class_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_timetable_action" model="ir.actions.act_window">
+        <field name="name">Timetables</field>
+        <field name="res_model">edu.mgmt.timetable</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_tt': 1}</field>
+    </record>
+
+    <record id="edu_mgmt_timetable_line_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.timetable.line.list</field>
+        <field name="model">edu.mgmt.timetable.line</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="weekday"/>
+                <field name="timing_id"/>
+                <field name="section_id"/>
+                <field name="subject_id"/>
+                <field name="teacher_id"/>
+                <field name="room_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_timetable_line_view_pivot" model="ir.ui.view">
+        <field name="name">edu.mgmt.timetable.line.pivot</field>
+        <field name="model">edu.mgmt.timetable.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Teaching Load">
+                <field name="teacher_id" type="row"/>
+                <field name="weekday" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_timetable_line_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.timetable.line.search</field>
+        <field name="model">edu.mgmt.timetable.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="teacher_id"/>
+                <field name="section_id"/>
+                <field name="room_id"/>
+                <field name="subject_id"/>
+                <filter name="active_lines" string="Active Timetables" domain="[('state', '=', 'active')]"/>
+                <group>
+                    <filter name="group_teacher" string="Teacher" context="{'group_by': 'teacher_id'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'weekday'}"/>
+                    <filter name="group_room" string="Room" context="{'group_by': 'room_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_timetable_line_action" model="ir.actions.act_window">
+        <field name="name">Lectures &amp; Teaching Load</field>
+        <field name="res_model">edu.mgmt.timetable.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_active_lines': 1, 'search_default_group_teacher': 1}</field>
+    </record>
+
+    <record id="hr_employee_view_form_inherit_edu_mgmt_timetable" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.edu.mgmt.timetable</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="edu_mgmt_core.hr_employee_view_form_inherit_edu_mgmt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='edu_mgmt_section_ids']" position="after">
+                <field name="edu_mgmt_weekly_load"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

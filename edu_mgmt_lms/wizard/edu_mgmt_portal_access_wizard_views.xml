@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_portal_access_wizard_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.portal.access.wizard.form</field>
+        <field name="model">edu.mgmt.portal.access.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Grant Portal Access">
+                <field name="state" invisible="1"/>
+                <group invisible="state == 'done'">
+                    <field name="student_ids" widget="many2many_tags"/>
+                    <field name="include_guardians"/>
+                    <field name="login_mode" widget="radio"/>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="state != 'done'">
+                    Passwords are shown <b>only once</b>. Print the login slips now and ask users to change their password.
+                </div>
+                <field name="line_ids" invisible="state != 'done'">
+                    <list>
+                        <field name="partner_id"/>
+                        <field name="role"/>
+                        <field name="student_id"/>
+                        <field name="login"/>
+                        <field name="password"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_grant" type="object" string="Create Logins" class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_print" type="object" string="Print Login Slips" class="btn-primary" invisible="state != 'done'"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

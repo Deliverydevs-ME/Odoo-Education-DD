@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_edu_mgmt" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.edu.mgmt</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="60"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Education Management" string="Education Management" name="edu_mgmt_core" groups="edu_mgmt_core.group_edu_manager">
+                    <block title="Institution" name="edu_mgmt_institution">
+                        <setting string="Institution Type" help="Drives labels and defaults across Education Management.">
+                            <field name="edu_mgmt_institution_type"/>
+                        </setting>
+                        <setting string="Registration / Affiliation No."
+                                 help="PEIRA / PSRA / BISE / HEC number printed on certificates.">
+                            <field name="edu_mgmt_registration_no"/>
+                        </setting>
+                        <setting string="Validate CNIC / B-Form"
+                                 help="Enforce 13 digit NADRA format (12345-1234567-1).">
+                            <field name="edu_mgmt_validate_cnic"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'edu_mgmt_core', 'bin_size': False}</field>
+    </record>
+</odoo>

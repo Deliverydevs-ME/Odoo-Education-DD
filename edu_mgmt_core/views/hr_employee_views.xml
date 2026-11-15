@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_view_form_inherit_edu_mgmt" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.edu.mgmt</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Academics" name="edu_mgmt_academics">
+                    <group>
+                        <group>
+                            <field name="edu_mgmt_is_teacher"/>
+                            <field name="edu_mgmt_teacher_code" invisible="not edu_mgmt_is_teacher"/>
+                            <field name="edu_mgmt_designation" invisible="not edu_mgmt_is_teacher"/>
+                            <field name="edu_mgmt_department_id" invisible="not edu_mgmt_is_teacher"/>
+                        </group>
+                        <group invisible="not edu_mgmt_is_teacher">
+                            <field name="edu_mgmt_qualification"/>
+                            <field name="edu_mgmt_specialization"/>
+                            <field name="edu_mgmt_hec_approved_supervisor"/>
+                        </group>
+                    </group>
+                    <group invisible="not edu_mgmt_is_teacher">
+                        <field name="edu_mgmt_subject_ids" widget="many2many_tags"/>
+                        <field name="edu_mgmt_section_ids" widget="many2many_tags" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_teacher_view_list" model="ir.ui.view">
+        <field name="name">hr.employee.list.edu.mgmt.teacher</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="edu_mgmt_teacher_code"/>
+                <field name="name"/>
+                <field name="edu_mgmt_designation"/>
+                <field name="edu_mgmt_department_id"/>
+                <field name="edu_mgmt_qualification" optional="show"/>
+                <field name="work_phone" optional="show"/>
+                <field name="work_email" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_teacher_action" model="ir.actions.act_window">
+        <field name="name">Teachers / Faculty</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('edu_mgmt_is_teacher', '=', True)]</field>
+        <field name="context">{'default_edu_mgmt_is_teacher': True}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban'}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('edu_mgmt_teacher_view_list')}),
+            (0, 0, {'view_mode': 'form'})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your teachers / faculty members</p>
+            <p>Teachers are HR employees flagged as teachers, so payroll, leaves and attendance stay in HR.</p>
+        </field>
+    </record>
+</odoo>

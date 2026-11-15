@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="board_bise_lahore" model="edu.mgmt.board">
+        <field name="name">BISE Lahore</field>
+        <field name="code">BISELHR</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Lahore</field>
+    </record>
+    <record id="board_bise_gujranwala" model="edu.mgmt.board">
+        <field name="name">BISE Gujranwala</field>
+        <field name="code">BISEGRW</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Gujranwala</field>
+    </record>
+    <record id="board_bise_faisalabad" model="edu.mgmt.board">
+        <field name="name">BISE Faisalabad</field>
+        <field name="code">BISEFSD</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Faisalabad</field>
+    </record>
+    <record id="board_bise_rawalpindi" model="edu.mgmt.board">
+        <field name="name">BISE Rawalpindi</field>
+        <field name="code">BISERWP</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Rawalpindi</field>
+    </record>
+    <record id="board_bise_sargodha" model="edu.mgmt.board">
+        <field name="name">BISE Sargodha</field>
+        <field name="code">BISESGD</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Sargodha</field>
+    </record>
+    <record id="board_bise_multan" model="edu.mgmt.board">
+        <field name="name">BISE Multan</field>
+        <field name="code">BISEMTN</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Multan</field>
+    </record>
+    <record id="board_bise_bahawalpur" model="edu.mgmt.board">
+        <field name="name">BISE Bahawalpur</field>
+        <field name="code">BISEBWP</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Bahawalpur</field>
+    </record>
+    <record id="board_bise_dgkhan" model="edu.mgmt.board">
+        <field name="name">BISE Dera Ghazi Khan</field>
+        <field name="code">BISEDGK</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Dera Ghazi Khan</field>
+    </record>
+    <record id="board_bise_sahiwal" model="edu.mgmt.board">
+        <field name="name">BISE Sahiwal</field>
+        <field name="code">BISESWL</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Sahiwal</field>
+    </record>
+    <record id="board_bise_peshawar" model="edu.mgmt.board">
+        <field name="name">BISE Peshawar</field>
+        <field name="code">BISEPSH</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Peshawar</field>
+    </record>
+    <record id="board_bise_mardan" model="edu.mgmt.board">
+        <field name="name">BISE Mardan</field>
+        <field name="code">BISEMRD</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Mardan</field>
+    </record>
+    <record id="board_bise_abbottabad" model="edu.mgmt.board">
+        <field name="name">BISE Abbottabad</field>
+        <field name="code">BISEATD</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Abbottabad</field>
+    </record>
+    <record id="board_bise_swat" model="edu.mgmt.board">
+        <field name="name">BISE Swat</field>
+        <field name="code">BISESWT</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Saidu Sharif</field>
+    </record>
+    <record id="board_bise_kohat" model="edu.mgmt.board">
+        <field name="name">BISE Kohat</field>
+        <field name="code">BISEKHT</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Kohat</field>
+    </record>
+    <record id="board_bise_bannu" model="edu.mgmt.board">
+        <field name="name">BISE Bannu</field>
+        <field name="code">BISEBNU</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Bannu</field>
+    </record>
+    <record id="board_bise_malakand" model="edu.mgmt.board">
+        <field name="name">BISE Malakand</field>
+        <field name="code">BISEMKD</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Chakdara</field>
+    </record>
+    <record id="board_bise_dikhan" model="edu.mgmt.board">
+        <field name="name">BISE Dera Ismail Khan</field>
+        <field name="code">BISEDIK</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Dera Ismail Khan</field>
+    </record>
+    <record id="board_bsek_karachi" model="edu.mgmt.board">
+        <field name="name">Board of Secondary Education Karachi (BSEK)</field>
+        <field name="code">BSEK</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Karachi</field>
+    </record>
+    <record id="board_biek_karachi" model="edu.mgmt.board">
+        <field name="name">Board of Intermediate Education Karachi (BIEK)</field>
+        <field name="code">BIEK</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Karachi</field>
+    </record>
+    <record id="board_bise_hyderabad" model="edu.mgmt.board">
+        <field name="name">BISE Hyderabad</field>
+        <field name="code">BISEHYD</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Hyderabad</field>
+    </record>
+    <record id="board_bise_sukkur" model="edu.mgmt.board">
+        <field name="name">BISE Sukkur</field>
+        <field name="code">BISESKR</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Sukkur</field>
+    </record>
+    <record id="board_bise_larkana" model="edu.mgmt.board">
+        <field name="name">BISE Larkana</field>
+        <field name="code">BISELRK</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Larkana</field>
+    </record>
+    <record id="board_bise_mirpurkhas" model="edu.mgmt.board">
+        <field name="name">BISE Mirpurkhas</field>
+        <field name="code">BISEMPK</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Mirpurkhas</field>
+    </record>
+    <record id="board_bise_sba" model="edu.mgmt.board">
+        <field name="name">BISE Shaheed Benazirabad</field>
+        <field name="code">BISESBA</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Nawabshah</field>
+    </record>
+    <record id="board_bise_quetta" model="edu.mgmt.board">
+        <field name="name">BISE Balochistan (Quetta)</field>
+        <field name="code">BBISE</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_ba"/>
+        <field name="city">Quetta</field>
+    </record>
+    <record id="board_bise_turbat" model="edu.mgmt.board">
+        <field name="name">BISE Turbat</field>
+        <field name="code">BISETBT</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_ba"/>
+        <field name="city">Turbat</field>
+    </record>
+    <record id="board_bise_mirpur" model="edu.mgmt.board">
+        <field name="name">BISE Mirpur (AJK)</field>
+        <field name="code">BISEMPR</field>
+        <field name="board_type">bise</field>
+        <field name="state_id" ref="base.state_pk_ajk"/>
+        <field name="city">Mirpur</field>
+    </record>
+    <record id="board_fbise" model="edu.mgmt.board">
+        <field name="name">Federal Board of Intermediate &amp; Secondary Education (FBISE)</field>
+        <field name="code">FBISE</field>
+        <field name="board_type">federal</field>
+        <field name="state_id" ref="base.state_pk_is"/>
+        <field name="city">Islamabad</field>
+    </record>
+    <record id="board_akueb" model="edu.mgmt.board">
+        <field name="name">Aga Khan University Examination Board (AKU-EB)</field>
+        <field name="code">AKUEB</field>
+        <field name="board_type">private</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Karachi</field>
+    </record>
+    <record id="board_zueb" model="edu.mgmt.board">
+        <field name="name">Ziauddin University Examination Board (ZUEB)</field>
+        <field name="code">ZUEB</field>
+        <field name="board_type">private</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Karachi</field>
+    </record>
+    <record id="board_caie" model="edu.mgmt.board">
+        <field name="name">Cambridge Assessment International Education (O/A Level)</field>
+        <field name="code">CAIE</field>
+        <field name="board_type">international</field>
+    </record>
+    <record id="board_edexcel" model="edu.mgmt.board">
+        <field name="name">Pearson Edexcel (IGCSE / IAL)</field>
+        <field name="code">EDEXCEL</field>
+        <field name="board_type">international</field>
+    </record>
+    <record id="board_ib" model="edu.mgmt.board">
+        <field name="name">International Baccalaureate (IB)</field>
+        <field name="code">IB</field>
+        <field name="board_type">international</field>
+    </record>
+    <record id="board_pbte" model="edu.mgmt.board">
+        <field name="name">Punjab Board of Technical Education (PBTE)</field>
+        <field name="code">PBTE</field>
+        <field name="board_type">technical</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Lahore</field>
+    </record>
+    <record id="board_kpbte" model="edu.mgmt.board">
+        <field name="name">KP Board of Technical Education</field>
+        <field name="code">KPBTE</field>
+        <field name="board_type">technical</field>
+        <field name="state_id" ref="base.state_pk_kp"/>
+        <field name="city">Peshawar</field>
+    </record>
+    <record id="board_sbte" model="edu.mgmt.board">
+        <field name="name">Sindh Board of Technical Education</field>
+        <field name="code">SBTE</field>
+        <field name="board_type">technical</field>
+        <field name="state_id" ref="base.state_pk_sd"/>
+        <field name="city">Karachi</field>
+    </record>
+    <record id="board_navttc" model="edu.mgmt.board">
+        <field name="name">NAVTTC / NVQF</field>
+        <field name="code">NAVTTC</field>
+        <field name="board_type">technical</field>
+        <field name="state_id" ref="base.state_pk_is"/>
+        <field name="city">Islamabad</field>
+    </record>
+    <record id="board_hec" model="edu.mgmt.board">
+        <field name="name">Higher Education Commission (HEC)</field>
+        <field name="code">HEC</field>
+        <field name="board_type">university</field>
+        <field name="state_id" ref="base.state_pk_is"/>
+        <field name="city">Islamabad</field>
+    </record>
+    <record id="board_wifaq_arabia" model="edu.mgmt.board">
+        <field name="name">Wifaq-ul-Madaris Al-Arabia</field>
+        <field name="code">WMA</field>
+        <field name="board_type">wafaq</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Multan</field>
+    </record>
+    <record id="board_tanzeem_madaris" model="edu.mgmt.board">
+        <field name="name">Tanzeem-ul-Madaris Ahle Sunnat</field>
+        <field name="code">TMAS</field>
+        <field name="board_type">wafaq</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Lahore</field>
+    </record>
+    <record id="board_wifaq_salafia" model="edu.mgmt.board">
+        <field name="name">Wifaq-ul-Madaris Al-Salafia</field>
+        <field name="code">WMS</field>
+        <field name="board_type">wafaq</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Faisalabad</field>
+    </record>
+    <record id="board_wifaq_shia" model="edu.mgmt.board">
+        <field name="name">Wifaq-ul-Madaris Al-Shia</field>
+        <field name="code">WMSH</field>
+        <field name="board_type">wafaq</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Lahore</field>
+    </record>
+    <record id="board_rabita_madaris" model="edu.mgmt.board">
+        <field name="name">Rabita-ul-Madaris Al-Islamia</field>
+        <field name="code">RMI</field>
+        <field name="board_type">wafaq</field>
+        <field name="state_id" ref="base.state_pk_pb"/>
+        <field name="city">Lahore</field>
+    </record>
+</odoo>

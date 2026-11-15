@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_edu_mgmt_landscape" model="report.paperformat">
+        <field name="name">Education Management A4 Landscape</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">25</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_section_timetable" model="ir.actions.report">
+        <field name="name">Timetable</field>
+        <field name="model">edu.mgmt.timetable</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_timetable.report_section_timetable</field>
+        <field name="report_file">edu_mgmt_timetable.report_section_timetable</field>
+        <field name="print_report_name">'Timetable - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_edu_mgmt_landscape"/>
+        <field name="binding_model_id" ref="model_edu_mgmt_timetable"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_teacher_timetable" model="ir.actions.report">
+        <field name="name">Teacher Timetable</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_timetable.report_teacher_timetable</field>
+        <field name="report_file">edu_mgmt_timetable.report_teacher_timetable</field>
+        <field name="print_report_name">'Timetable - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_edu_mgmt_landscape"/>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="timetable_grid">
+        <t t-set="grid" t-value="env['edu.mgmt.timetable']._grid(lines)"/>
+        <table class="table table-sm table-bordered text-center" style="font-size: 9pt;">
+            <thead>
+                <tr>
+                    <th style="width: 12%;">Day / Period</th>
+                    <th t-foreach="grid[0]" t-as="timing" t-att-style="'background:#eee' if timing.is_break else ''">
+                        <div t-out="timing.name"/>
+                        <small><t t-out="timing.display_name.split('(')[-1].rstrip(')')"/></small>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="grid[1]" t-as="day">
+                    <th t-out="day[1]"/>
+                    <td t-foreach="grid[0]" t-as="timing" t-att-style="'background:#eee' if timing.is_break else ''">
+                        <t t-foreach="grid[2].get((timing.id, day[0]), [])" t-as="line">
+                            <div><b t-out="line.subject_id.name or line.note"/></div>
+                            <div t-if="show_section" t-out="line.section_id.display_name"/>
+                            <div t-if="not show_section and line.teacher_id" class="text-muted" t-out="line.teacher_id.name"/>
+                            <div t-if="line.room_id" class="text-muted small" t-out="line.room_id.name"/>
+                        </t>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="report_section_timetable">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="tt">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h4 class="text-center">Timetable: <t t-out="tt.section_id.display_name"/></h4>
+                        <p class="text-center">
+                            Class Teacher: <b t-out="tt.section_id.class_teacher_id.name or '-'"/> |
+                            Effective from <t t-out="tt.date_from" t-options="{'widget': 'date'}"/>
+                        </p>
+                        <t t-set="lines" t-value="tt.line_ids"/>
+                        <t t-set="show_section" t-value="False"/>
+                        <t t-call="edu_mgmt_timetable.timetable_grid"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_teacher_timetable">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="teacher">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <t t-set="lines" t-value="teacher._edu_mgmt_active_lectures()"/>
+                        <h4 class="text-center">Teacher Timetable: <t t-out="teacher.name"/></h4>
+                        <p class="text-center">Weekly lectures: <b t-out="len(lines)"/></p>
+                        <t t-set="show_section" t-value="True"/>
+                        <t t-call="edu_mgmt_timetable.timetable_grid"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

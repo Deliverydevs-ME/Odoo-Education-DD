@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_department_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.department.list</field>
+        <field name="model">edu.mgmt.department</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="complete_name"/>
+                <field name="code"/>
+                <field name="is_faculty"/>
+                <field name="head_id"/>
+                <field name="campus_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_department_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.department.form</field>
+        <field name="model">edu.mgmt.department</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Department of Computer Science"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="is_faculty"/>
+                            <field name="parent_id" invisible="is_faculty"/>
+                        </group>
+                        <group>
+                            <field name="head_id"/>
+                            <field name="campus_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_department_action" model="ir.actions.act_window">
+        <field name="name">Faculties &amp; Departments</field>
+        <field name="res_model">edu.mgmt.department</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

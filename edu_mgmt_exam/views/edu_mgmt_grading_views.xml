@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_grading_scale_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.grading.scale.list</field>
+        <field name="model">edu.mgmt.grading.scale</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="scale_type"/>
+                <field name="pass_percentage"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_grading_scale_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.grading.scale.form</field>
+        <field name="model">edu.mgmt.grading.scale</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="scale_type"/>
+                            <field name="pass_percentage"/>
+                        </group>
+                        <group>
+                            <field name="max_gpa" invisible="scale_type != 'gpa'"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom" decoration-danger="is_fail">
+                            <field name="min_percentage"/>
+                            <field name="grade"/>
+                            <field name="grade_point"/>
+                            <field name="remarks"/>
+                            <field name="is_fail"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_grading_scale_action" model="ir.actions.act_window">
+        <field name="name">Grading Scales</field>
+        <field name="res_model">edu.mgmt.grading.scale</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="edu_mgmt_exam_type_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.exam.type.list</field>
+        <field name="model">edu.mgmt.exam.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="is_final"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_exam_type_action" model="ir.actions.act_window">
+        <field name="name">Exam Types</field>
+        <field name="res_model">edu.mgmt.exam.type</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

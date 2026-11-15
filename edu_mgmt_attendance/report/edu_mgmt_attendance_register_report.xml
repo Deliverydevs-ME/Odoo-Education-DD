@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_edu_mgmt_register" model="report.paperformat">
+        <field name="name">Education Management Attendance Register (A4 Landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_attendance_register" model="ir.actions.report">
+        <field name="name">Monthly Attendance Register</field>
+        <field name="model">edu.mgmt.attendance.register.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_attendance.report_attendance_register</field>
+        <field name="report_file">edu_mgmt_attendance.report_attendance_register</field>
+        <field name="print_report_name">'Attendance Register'</field>
+        <field name="paperformat_id" ref="paperformat_edu_mgmt_register"/>
+    </record>
+
+    <template id="report_attendance_register">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wiz">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 7.5pt;">
+                        <style>
+                            .es-reg { width: 100%; border-collapse: collapse; }
+                            .es-reg th, .es-reg td { border: 1px solid #666 !important; padding: 0.5mm; text-align: center; }
+                            .es-reg td.es-name { text-align: left; white-space: nowrap; }
+                            .es-reg .es-sun { background: #e9e9e9; }
+                            .es-reg .es-a { color: #c00; font-weight: bold; }
+                        </style>
+                        <t t-set="data" t-value="wiz._register_data()"/>
+                        <t t-set="company" t-value="wiz.section_id.company_id"/>
+                        <h4 class="text-center" style="margin: 0;" t-out="company.name"/>
+                        <h5 class="text-center" style="margin: 1mm 0;">
+                            Attendance Register - <t t-out="data['month_name']"/> <t t-out="wiz.year"/>
+                        </h5>
+                        <p class="text-center" style="margin: 0 0 2mm 0;">
+                            <b t-out="wiz.section_id.display_name"/> |
+                            Class Teacher: <t t-out="wiz.section_id.class_teacher_id.name or '-'"/> |
+                            Working days: <b t-out="len(data['working_days'])"/>
+                        </p>
+                        <table class="es-reg">
+                            <thead>
+                                <tr>
+                                    <th>Roll</th>
+                                    <th>Student</th>
+                                    <th t-foreach="data['days']" t-as="d" t-att-class="'es-sun' if d in data['sundays'] else ''" t-out="d"/>
+                                    <th>P</th><th>A</th><th>L</th><th>Lv</th><th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="data['rows']" t-as="row">
+                                    <td t-out="row['enrollment'].roll_no"/>
+                                    <td class="es-name" t-out="row['enrollment'].student_id.name"/>
+                                    <td t-foreach="data['days']" t-as="d"
+                                        t-att-class="('es-sun ' if d in data['sundays'] else '') + ('es-a' if row['marks'].get(d) == 'A' else '')"
+                                        t-out="row['marks'].get(d, '')"/>
+                                    <t t-set="t" t-value="row['totals']"/>
+                                    <td t-out="t['P'] + t['H']"/>
+                                    <td t-out="t['A']"/>
+                                    <td t-out="t['L']"/>
+                                    <td t-out="t['Lv']"/>
+                                    <t t-set="eff" t-value="sum(t.values()) - t['Lv']"/>
+                                    <td t-out="'%.0f' % ((t['P'] + t['H'] + t['L']) * 100.0 / eff) if eff else '-'"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="margin-top: 2mm;">P = Present, A = Absent, L = Late, Lv = Leave, H = Half Day</p>
+                        <div style="margin-top: 12mm; width: 100%; overflow: hidden;">
+                                <div style="float: left; width: 30%; border-top: 1px solid #333; text-align: center; padding-top: 1mm;">Class Teacher</div>
+                                <div style="float: left; width: 30%; margin-left: 40%; border-top: 1px solid #333; text-align: center; padding-top: 1mm;">Principal</div>
+                            </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

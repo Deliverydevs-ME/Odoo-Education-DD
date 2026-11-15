@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_edu_mgmt_library_copy" model="ir.sequence">
+        <field name="name">Library Accession No.</field>
+        <field name="code">edu.mgmt.library.copy</field>
+        <field name="prefix">ACC-</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="ir_cron_edu_mgmt_library_fines" model="ir.cron">
+        <field name="name">Education Management: Update library late fines</field>
+        <field name="model_id" ref="model_edu_mgmt_library_issue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_update_fines()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+    <record id="lib_cat_textbook" model="edu.mgmt.library.category"><field name="name">Textbooks</field><field name="code">TXT</field></record>
+    <record id="lib_cat_reference" model="edu.mgmt.library.category"><field name="name">Reference &amp; Dictionaries</field><field name="code">REF</field></record>
+    <record id="lib_cat_islamic" model="edu.mgmt.library.category"><field name="name">Islamic Studies</field><field name="code">297</field></record>
+    <record id="lib_cat_urdu_lit" model="edu.mgmt.library.category"><field name="name">Urdu Literature</field><field name="code">891.4</field></record>
+    <record id="lib_cat_english_lit" model="edu.mgmt.library.category"><field name="name">English Literature</field><field name="code">820</field></record>
+    <record id="lib_cat_science" model="edu.mgmt.library.category"><field name="name">Science &amp; Technology</field><field name="code">500</field></record>
+    <record id="lib_cat_history" model="edu.mgmt.library.category"><field name="name">History &amp; Pakistan Studies</field><field name="code">954</field></record>
+    <record id="lib_cat_children" model="edu.mgmt.library.category"><field name="name">Children's Books</field><field name="code">JUV</field></record>
+</odoo>

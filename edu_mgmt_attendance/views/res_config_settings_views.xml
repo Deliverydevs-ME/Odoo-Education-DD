@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_edu_mgmt_attendance" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.edu.mgmt.attendance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="edu_mgmt_core.res_config_settings_view_form_edu_mgmt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='edu_mgmt_institution']" position="after">
+                <block title="Attendance" name="edu_mgmt_attendance">
+                    <setting string="Minimum Attendance %" help="Below this students are flagged for short attendance.">
+                        <field name="edu_mgmt_min_attendance"/>
+                    </setting>
+                    <setting string="Notify Parents of Absence" help="E-mail the primary guardian when a student is absent.">
+                        <field name="edu_mgmt_notify_absent"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

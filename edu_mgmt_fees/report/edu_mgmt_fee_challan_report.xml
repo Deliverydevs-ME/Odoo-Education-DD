@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_edu_mgmt_challan" model="report.paperformat">
+        <field name="name">Education Management Fee Challan (A4 Landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">6</field>
+        <field name="margin_bottom">6</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_fee_challan" model="ir.actions.report">
+        <field name="name">Fee Challan (3 Copies)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_fees.report_fee_challan</field>
+        <field name="report_file">edu_mgmt_fees.report_fee_challan</field>
+        <field name="print_report_name">'Challan - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_edu_mgmt_challan"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="domain" eval="[('edu_mgmt_is_fee_challan', '=', True)]"/>
+    </record>
+
+    <template id="report_fee_challan_copy">
+        <td class="es-copy">
+            <div class="es-head">
+                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                <div class="es-inst" t-out="company.name"/>
+                <div t-if="move.edu_mgmt_enrollment_id.campus_id" t-out="move.edu_mgmt_enrollment_id.campus_id.name"/>
+                <div class="es-copy-label" t-out="copy_label"/>
+            </div>
+            <table class="es-meta">
+                <tr><td>Challan #</td><td><b t-out="move.name"/></td></tr>
+                <tr><td>Consumer #</td><td><b t-out="move.edu_mgmt_consumer_no"/></td></tr>
+                <tr t-foreach="company.edu_mgmt_challan_bank_ids" t-as="bank">
+                    <td>Bank</td><td><t t-out="bank.bank_id.name"/> - <t t-out="bank.acc_number"/></td>
+                </tr>
+                <tr><td>Issue Date</td><td t-out="move.invoice_date" t-options="{'widget': 'date'}"/></tr>
+                <tr><td>Due Date</td><td><b t-out="move.invoice_date_due" t-options="{'widget': 'date'}"/></td></tr>
+                <tr><td>Fee Period</td><td t-out="move.edu_mgmt_period"/></tr>
+                <tr><td>Reg #</td><td t-out="move.edu_mgmt_student_id.registration_no"/></tr>
+                <tr><td>Student</td><td><b t-out="move.edu_mgmt_student_id.name"/></td></tr>
+                <tr><td>Father</td><td t-out="move.edu_mgmt_student_id.father_name"/></tr>
+                <tr><td>Class</td><td><t t-out="move.edu_mgmt_class_id.display_name"/> <t t-out="move.edu_mgmt_section_id.name"/>
+                    <t t-if="move.edu_mgmt_enrollment_id.roll_no"> (Roll # <t t-out="move.edu_mgmt_enrollment_id.roll_no"/>)</t></td></tr>
+            </table>
+            <table class="es-lines">
+                <thead><tr><th>Particulars</th><th class="text-end">Amount</th></tr></thead>
+                <tbody>
+                    <tr t-foreach="move.invoice_line_ids.filtered(lambda l: l.display_type == 'product')" t-as="line">
+                        <td t-out="line.name"/>
+                        <td class="text-end" t-out="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': move.currency_id}"/>
+                    </tr>
+                    <tr t-if="move.amount_tax">
+                        <td>Advance Tax u/s 236I</td>
+                        <td class="text-end" t-out="move.amount_tax" t-options="{'widget': 'monetary', 'display_currency': move.currency_id}"/>
+                    </tr>
+                    <tr class="es-sub">
+                        <td>Current Fee</td>
+                        <td class="text-end" t-out="move.amount_total" t-options="{'widget': 'monetary', 'display_currency': move.currency_id}"/>
+                    </tr>
+                    <tr t-if="move.state == 'posted' and move._edu_mgmt_outstanding() != move.amount_total">
+                        <td>Already Paid</td>
+                        <td class="text-end" t-out="move._edu_mgmt_outstanding() - move.amount_total" t-options="{'widget': 'monetary', 'display_currency': move.currency_id}"/>
+                    </tr>
+                    <tr t-if="move.edu_mgmt_arrears">
+                        <td>Arrears</td>
+                        <td class="text-end" t-out="move.edu_mgmt_arrears" t-options="{'widget': 'monetary', 'display_currency': move.currency_id}"/>
+                    </tr>
+                    <tr class="es-total">
+                        <td>Payable within Due Date</td>
+                        <td class="text-end" t-out="move.edu_mgmt_payable_within_due" t-options="{'widget': 'monetary', 'display_currency': move.currency_id}"/>
+                    </tr>
+                    <tr t-if="move.edu_mgmt_late_fee_amount">
+                        <td>Payable after Due Date</td>
+                        <td class="text-end" t-out="move.edu_mgmt_payable_after_due" t-options="{'widget': 'monetary', 'display_currency': move.currency_id}"/>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="es-words">
+                <i>In words: <t t-out="move.currency_id.amount_to_text(move.edu_mgmt_payable_within_due)"/> only</i>
+            </div>
+            <div class="es-note" t-out="company.edu_mgmt_challan_note"/>
+            <table class="es-sign">
+                <tr><td>Depositor</td><td class="es-gap"/><td>Cashier / Officer</td></tr>
+            </table>
+        </td>
+    </template>
+
+    <template id="report_fee_challan_style">
+        <style>
+                .es-challan { width: 100%; font-family: Arial, sans-serif; font-size: 8.5pt; }
+                .es-wrap { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2.5mm 0; }
+                .es-copy { vertical-align: top; border: 1px solid #333; padding: 2mm; height: 182mm; position: relative; }
+                .es-head { text-align: center; border-bottom: 2px solid #1f4e79; padding-bottom: 1mm; margin-bottom: 1mm; }
+                .es-head img { max-height: 12mm; }
+                .es-inst { font-weight: bold; font-size: 11pt; color: #1f4e79; }
+                .es-copy-label { display: inline-block; margin-top: 1mm; padding: 0.5mm 3mm; background: #1f4e79;
+                                 color: #fff; font-weight: bold; }
+                .es-meta, .es-lines { width: 100%; border-collapse: collapse; }
+                .es-meta, .es-meta tbody, .es-meta tr, .es-sign, .es-sign tbody, .es-sign tr { border: 0 !important; }
+                .es-meta td { padding: 0.4mm 1mm; vertical-align: top; border: 0 !important; }
+                .es-meta td:first-child { width: 28%; color: #555; }
+                .es-lines { margin-top: 1.5mm; }
+                .es-lines th { background: #e8eef5; border: 1px solid #999; padding: 0.8mm 1mm; }
+                .es-lines td { border: 1px solid #ccc; padding: 0.6mm 1mm; }
+                .es-sub td { font-weight: bold; }
+                .es-total td { font-weight: bold; background: #fff3cd; font-size: 9.5pt; }
+                .es-words { margin-top: 1.5mm; font-size: 8pt; }
+                .es-note { margin-top: 1.5mm; font-size: 7pt; color: #555; }
+                .es-sign { position: absolute; bottom: 3mm; left: 2mm; right: 2mm; width: 94%; }
+                .es-sign td { border: 0 !important; border-top: 1px solid #333 !important; text-align: center; padding-top: 0.5mm; width: 40%; }
+                .es-sign td.es-gap { border-top: 0 !important; width: 20%; }
+                .es-wrap > tbody > tr > td.es-copy, .es-wrap > tr > td.es-copy { border: 1px solid #333 !important; }
+            </style>
+    </template>
+
+    <template id="report_fee_challan">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="move">
+                <t t-set="company" t-value="move.company_id"/>
+                <t t-call="web.basic_layout">
+                    <div class="page es-challan">
+                        <t t-call="edu_mgmt_fees.report_fee_challan_style"/>
+                        <table class="es-wrap"><tr>
+                            <t t-foreach="['BANK COPY', 'INSTITUTION COPY', 'STUDENT COPY']" t-as="copy_label">
+                                <t t-call="edu_mgmt_fees.report_fee_challan_copy"/>
+                            </t>
+                        </tr></table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

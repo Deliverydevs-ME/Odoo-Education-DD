@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_leaving_certificate_document">
+        <t t-call="web.external_layout">
+            <t t-set="company" t-value="student.company_id or env.company"/>
+            <div class="page" style="font-size: 12pt;">
+                <h2 class="text-center mt-3" style="text-decoration: underline;">SCHOOL LEAVING CERTIFICATE</h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">SLC No: <b t-out="student.leaving_certificate_no or '-'"/></div>
+                    <div class="col-6 text-end">Date: <b t-out="student.leaving_date or context_timestamp(datetime.datetime.now()).date()" t-options="{'widget': 'date'}"/></div>
+                </div>
+                <table class="table table-sm table-bordered">
+                    <tr><td style="width: 40%">Registration No.</td><td><b t-out="student.registration_no"/></td></tr>
+                    <tr><td>Name of Student</td><td><b t-out="student.name"/></td></tr>
+                    <tr><td>Father's Name</td><td t-out="student.father_name"/></tr>
+                    <tr><td>B-Form / CNIC No.</td><td t-out="student.cnic"/></tr>
+                    <tr><td>Date of Birth</td><td><t t-out="student.date_of_birth" t-options="{'widget': 'date'}"/></td></tr>
+                    <tr><td>Religion</td><td t-out="dict(student._fields['religion'].selection).get(student.religion)"/></tr>
+                    <tr><td>Date of Admission</td><td><t t-out="student.admission_date" t-options="{'widget': 'date'}"/></td></tr>
+                    <t t-set="last" t-value="student.enrollment_ids.sorted(lambda e: (e.academic_year_id.date_start, e.id))[-1:]"/>
+                    <tr><td>Class at the time of Leaving</td><td><t t-out="last.class_id.display_name"/> <t t-out="last.section_id.name"/> (<t t-out="last.academic_year_id.name"/>)</td></tr>
+                    <tr><td>Roll No.</td><td t-out="last.roll_no"/></tr>
+                    <tr><td>Date of Leaving</td><td><t t-out="student.leaving_date" t-options="{'widget': 'date'}"/></td></tr>
+                    <tr><td>Reason for Leaving</td><td t-out="student.leaving_reason"/></tr>
+                    <tr><td>Conduct</td><td t-out="dict(student._fields['conduct'].selection).get(student.conduct)"/></tr>
+                </table>
+                <p class="mt-3">
+                    Certified that the above information is correct according to the admission register of the
+                    institution and that all dues have been cleared.
+                </p>
+                <div class="row" style="margin-top: 70px;">
+                    <div class="col-4 text-center"><hr/>Prepared By</div>
+                    <div class="col-4 text-center"><hr/>Checked By</div>
+                    <div class="col-4 text-center"><hr/>Principal / Head of Institution</div>
+                </div>
+                <p t-if="company.edu_mgmt_registration_no" class="text-muted small mt-4">
+                    Registration / Affiliation No: <t t-out="company.edu_mgmt_registration_no"/>
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_leaving_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="edu_mgmt_core.report_leaving_certificate_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_character_certificate_document">
+        <t t-call="web.external_layout">
+            <t t-set="company" t-value="student.company_id or env.company"/>
+            <div class="page" style="font-size: 13pt; line-height: 2;">
+                <h2 class="text-center mt-4" style="text-decoration: underline;">CHARACTER CERTIFICATE</h2>
+                <p class="text-end">Date: <t t-out="context_timestamp(datetime.datetime.now()).date()" t-options="{'widget': 'date'}"/></p>
+                <p class="mt-4">
+                    This is to certify that <b t-out="student.name"/>
+                    <t t-if="student.gender == 'female'">D/O</t><t t-else="">S/O</t>
+                    <b t-out="student.father_name"/>, Registration No. <b t-out="student.registration_no"/>,
+                    <t t-if="student.state == 'active'">is a bonafide student of this institution studying in
+                        <b t-out="student.class_id.display_name"/> during session <b t-out="student.academic_year_id.name"/>.</t>
+                    <t t-else="">remained a student of this institution from
+                        <b t-out="student.admission_date" t-options="{'widget': 'date'}"/> to
+                        <b t-out="student.leaving_date" t-options="{'widget': 'date'}"/>.</t>
+                </p>
+                <p>
+                    To the best of my knowledge <t t-if="student.gender == 'female'">she</t><t t-else="">he</t>
+                    bears a good moral character and has not taken part in any activity against the
+                    discipline of the institution or the ideology of Pakistan.
+                </p>
+                <p>I wish <t t-if="student.gender == 'female'">her</t><t t-else="">him</t> success in life.</p>
+                <div class="row" style="margin-top: 90px;">
+                    <div class="col-8"/>
+                    <div class="col-4 text-center"><hr/>Principal / Head of Institution</div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_character_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="edu_mgmt_core.report_character_certificate_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

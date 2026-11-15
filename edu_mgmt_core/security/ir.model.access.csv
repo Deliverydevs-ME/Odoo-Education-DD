@@ -1,0 +1,40 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_campus_teacher,campus teacher,model_edu_mgmt_campus,group_edu_teacher,1,0,0,0
+access_campus_manager,campus manager,model_edu_mgmt_campus,group_edu_manager,1,1,1,1
+access_board_teacher,board teacher,model_edu_mgmt_board,group_edu_teacher,1,0,0,0
+access_board_manager,board manager,model_edu_mgmt_board,group_edu_manager,1,1,1,1
+access_year_user,year user,model_edu_mgmt_academic_year,base.group_user,1,0,0,0
+access_year_manager,year manager,model_edu_mgmt_academic_year,group_edu_manager,1,1,1,1
+access_term_user,term user,model_edu_mgmt_academic_term,base.group_user,1,0,0,0
+access_term_manager,term manager,model_edu_mgmt_academic_term,group_edu_manager,1,1,1,1
+access_department_user,department user,model_edu_mgmt_department,base.group_user,1,0,0,0
+access_department_manager,department manager,model_edu_mgmt_department,group_edu_manager,1,1,1,1
+access_program_teacher,program teacher,model_edu_mgmt_program,group_edu_teacher,1,0,0,0
+access_program_manager,program manager,model_edu_mgmt_program,group_edu_manager,1,1,1,1
+access_subject_user,subject user,model_edu_mgmt_subject,base.group_user,1,0,0,0
+access_subject_manager,subject manager,model_edu_mgmt_subject,group_edu_manager,1,1,1,1
+access_class_teacher,class teacher,model_edu_mgmt_class,group_edu_teacher,1,0,0,0
+access_class_manager,class manager,model_edu_mgmt_class,group_edu_manager,1,1,1,1
+access_class_subject_teacher,class subject teacher,model_edu_mgmt_class_subject,group_edu_teacher,1,0,0,0
+access_class_subject_manager,class subject manager,model_edu_mgmt_class_subject,group_edu_manager,1,1,1,1
+access_room_teacher,room teacher,model_edu_mgmt_room,group_edu_teacher,1,0,0,0
+access_room_manager,room manager,model_edu_mgmt_room,group_edu_manager,1,1,1,1
+access_section_teacher,section teacher,model_edu_mgmt_section,group_edu_teacher,1,0,0,0
+access_section_officer,section officer,model_edu_mgmt_section,group_edu_officer,1,1,1,0
+access_section_manager,section manager,model_edu_mgmt_section,group_edu_manager,1,1,1,1
+access_category_teacher,category teacher,model_edu_mgmt_student_category,group_edu_teacher,1,0,0,0
+access_category_manager,category manager,model_edu_mgmt_student_category,group_edu_manager,1,1,1,1
+access_guardian_teacher,guardian teacher,model_edu_mgmt_guardian,group_edu_teacher,1,0,0,0
+access_guardian_officer,guardian officer,model_edu_mgmt_guardian,group_edu_officer,1,1,1,0
+access_guardian_manager,guardian manager,model_edu_mgmt_guardian,group_edu_manager,1,1,1,1
+access_student_guardian_teacher,student guardian teacher,model_edu_mgmt_student_guardian,group_edu_teacher,1,0,0,0
+access_student_guardian_officer,student guardian officer,model_edu_mgmt_student_guardian,group_edu_officer,1,1,1,1
+access_student_teacher,student teacher,model_edu_mgmt_student,group_edu_teacher,1,0,0,0
+access_student_officer,student officer,model_edu_mgmt_student,group_edu_officer,1,1,1,0
+access_student_manager,student manager,model_edu_mgmt_student,group_edu_manager,1,1,1,1
+access_enrollment_teacher,enrollment teacher,model_edu_mgmt_enrollment,group_edu_teacher,1,0,0,0
+access_enrollment_officer,enrollment officer,model_edu_mgmt_enrollment,group_edu_officer,1,1,1,0
+access_enrollment_manager,enrollment manager,model_edu_mgmt_enrollment,group_edu_manager,1,1,1,1
+access_promotion_wizard,promotion wizard,model_edu_mgmt_promotion_wizard,group_edu_officer,1,1,1,1
+access_promotion_wizard_line,promotion wizard line,model_edu_mgmt_promotion_wizard_line,group_edu_officer,1,1,1,1
+access_leaving_wizard,leaving wizard,model_edu_mgmt_leaving_wizard,group_edu_officer,1,1,1,1

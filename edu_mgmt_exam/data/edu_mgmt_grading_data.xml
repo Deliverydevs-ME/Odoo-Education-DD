@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="grading_bise" model="edu.mgmt.grading.scale">
+        <field name="name">BISE / School Grading (A1 - F)</field>
+        <field name="scale_type">grade</field>
+        <field name="pass_percentage">33</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'min_percentage': 80, 'grade': 'A1', 'grade_point': 0, 'remarks': 'Outstanding', 'is_fail': False}),
+            (0, 0, {'min_percentage': 70, 'grade': 'A', 'grade_point': 0, 'remarks': 'Excellent', 'is_fail': False}),
+            (0, 0, {'min_percentage': 60, 'grade': 'B', 'grade_point': 0, 'remarks': 'Very Good', 'is_fail': False}),
+            (0, 0, {'min_percentage': 50, 'grade': 'C', 'grade_point': 0, 'remarks': 'Good', 'is_fail': False}),
+            (0, 0, {'min_percentage': 40, 'grade': 'D', 'grade_point': 0, 'remarks': 'Fair', 'is_fail': False}),
+            (0, 0, {'min_percentage': 33, 'grade': 'E', 'grade_point': 0, 'remarks': 'Satisfactory', 'is_fail': False}),
+            (0, 0, {'min_percentage': 0, 'grade': 'F', 'grade_point': 0, 'remarks': 'Fail', 'is_fail': True}),
+        ]"/>
+    </record>
+    <record id="grading_hec" model="edu.mgmt.grading.scale">
+        <field name="name">HEC Grading (4.0 GPA)</field>
+        <field name="scale_type">gpa</field>
+        <field name="pass_percentage">50</field>
+        <field name="max_gpa">4</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'min_percentage': 85, 'grade': 'A', 'grade_point': 4.0, 'remarks': 'Excellent', 'is_fail': False}),
+            (0, 0, {'min_percentage': 80, 'grade': 'A-', 'grade_point': 3.67, 'remarks': 'Very Good', 'is_fail': False}),
+            (0, 0, {'min_percentage': 75, 'grade': 'B+', 'grade_point': 3.33, 'remarks': 'Good', 'is_fail': False}),
+            (0, 0, {'min_percentage': 71, 'grade': 'B', 'grade_point': 3.0, 'remarks': 'Good', 'is_fail': False}),
+            (0, 0, {'min_percentage': 68, 'grade': 'B-', 'grade_point': 2.67, 'remarks': 'Above Average', 'is_fail': False}),
+            (0, 0, {'min_percentage': 64, 'grade': 'C+', 'grade_point': 2.33, 'remarks': 'Average', 'is_fail': False}),
+            (0, 0, {'min_percentage': 61, 'grade': 'C', 'grade_point': 2.0, 'remarks': 'Average', 'is_fail': False}),
+            (0, 0, {'min_percentage': 58, 'grade': 'C-', 'grade_point': 1.67, 'remarks': 'Below Average', 'is_fail': False}),
+            (0, 0, {'min_percentage': 54, 'grade': 'D+', 'grade_point': 1.33, 'remarks': 'Pass', 'is_fail': False}),
+            (0, 0, {'min_percentage': 50, 'grade': 'D', 'grade_point': 1.0, 'remarks': 'Pass', 'is_fail': False}),
+            (0, 0, {'min_percentage': 0, 'grade': 'F', 'grade_point': 0.0, 'remarks': 'Fail', 'is_fail': True}),
+        ]"/>
+    </record>
+    <record id="grading_cambridge" model="edu.mgmt.grading.scale">
+        <field name="name">Cambridge O / A Level (A* - U)</field>
+        <field name="scale_type">grade</field>
+        <field name="pass_percentage">40</field>
+        <field name="line_ids" eval="[
+            (0, 0, {'min_percentage': 90, 'grade': 'A*', 'grade_point': 0, 'remarks': 'Exceptional', 'is_fail': False}),
+            (0, 0, {'min_percentage': 80, 'grade': 'A', 'grade_point': 0, 'remarks': 'Excellent', 'is_fail': False}),
+            (0, 0, {'min_percentage': 70, 'grade': 'B', 'grade_point': 0, 'remarks': 'Very Good', 'is_fail': False}),
+            (0, 0, {'min_percentage': 60, 'grade': 'C', 'grade_point': 0, 'remarks': 'Good', 'is_fail': False}),
+            (0, 0, {'min_percentage': 50, 'grade': 'D', 'grade_point': 0, 'remarks': 'Satisfactory', 'is_fail': False}),
+            (0, 0, {'min_percentage': 40, 'grade': 'E', 'grade_point': 0, 'remarks': 'Pass', 'is_fail': False}),
+            (0, 0, {'min_percentage': 0, 'grade': 'U', 'grade_point': 0, 'remarks': 'Ungraded', 'is_fail': True}),
+        ]"/>
+    </record>
+</odoo>

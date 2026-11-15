@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_exam_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.exam.list</field>
+        <field name="model">edu.mgmt.exam</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="exam_type_id"/>
+                <field name="academic_year_id"/>
+                <field name="term_id" optional="show"/>
+                <field name="date_start"/>
+                <field name="date_end" optional="show"/>
+                <field name="section_ids" widget="many2many_tags" optional="show"/>
+                <field name="result_count" string="Students"/>
+                <field name="pass_rate" widget="progressbar" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'published'"
+                       decoration-info="state in ('scheduled', 'marks')" decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_exam_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.exam.form</field>
+        <field name="model">edu.mgmt.exam</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_papers" type="object" string="Generate Papers" class="btn-primary"
+                            invisible="state != 'draft' or paper_count"/>
+                    <button name="action_schedule" type="object" string="Publish Date Sheet" class="btn-primary"
+                            invisible="state != 'draft' or not paper_count"/>
+                    <button name="action_start_marks" type="object" string="Start Marks Entry" class="btn-primary"
+                            invisible="state != 'scheduled'"/>
+                    <button name="action_generate_results" type="object" string="Add New Students"
+                            invisible="state != 'marks'"/>
+                    <button name="action_publish" type="object" string="Publish Result" class="btn-primary"
+                            invisible="state != 'marks'" confirm="Compute positions and publish the result?"/>
+                    <button name="action_unpublish" type="object" string="Un-publish" invisible="state != 'published'"
+                            groups="edu_mgmt_core.group_edu_manager"/>
+                    <button name="%(action_report_date_sheet)d" type="action" string="Print Date Sheet"
+                            invisible="state == 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('published', 'cancelled')"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,marks,published"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_papers" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="paper_count" widget="statinfo" string="Papers"/>
+                        </button>
+                        <button name="action_view_marks" type="object" class="oe_stat_button" icon="fa-pencil"
+                                invisible="not result_count">
+                            <span class="o_stat_text">Marks Entry</span>
+                        </button>
+                        <button name="action_view_results" type="object" class="oe_stat_button" icon="fa-trophy"
+                                invisible="not result_count">
+                            <field name="result_count" widget="statinfo" string="Results"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Mid Term Examination 2026"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="exam_type_id"/>
+                            <field name="academic_year_id" readonly="state != 'draft'"/>
+                            <field name="term_id"/>
+                            <field name="section_ids" widget="many2many_tags" readonly="state not in ('draft', 'scheduled', 'marks')"/>
+                            <field name="code" placeholder="Roll number prefix, e.g. MT26"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="grading_scale_id"/>
+                            <field name="supply_max_subjects"/>
+                            <field name="pass_rate" invisible="state != 'published'" widget="progressbar"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Date Sheet" name="papers">
+                            <field name="paper_ids" context="{'default_exam_id': id}">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="start_time" widget="float_time"/>
+                                    <field name="end_time" widget="float_time"/>
+                                    <field name="class_id"/>
+                                    <field name="subject_id"/>
+                                    <field name="max_marks_theory"/>
+                                    <field name="max_marks_practical" optional="show"/>
+                                    <field name="pass_marks"/>
+                                    <field name="credit_hours" optional="hide"/>
+                                    <field name="room_id" optional="show"/>
+                                    <field name="invigilator_id" optional="show"/>
+                                    <field name="examiner_id" optional="show"/>
+                                    <field name="entered_count" string="Entered" optional="show"/>
+                                    <field name="student_count" string="Students" optional="show"/>
+                                    <button name="action_enter_marks" type="object" string="Marks" icon="fa-pencil"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Instructions" name="instructions">
+                            <field name="instructions"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_exam_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.exam.search</field>
+        <field name="model">edu.mgmt.exam</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="section_ids"/>
+                <field name="exam_type_id"/>
+                <filter name="current_year" string="Current Year" domain="[('academic_year_id.is_current', '=', True)]"/>
+                <filter name="running" string="In Progress" domain="[('state', 'in', ('scheduled', 'marks'))]"/>
+                <group>
+                    <filter name="group_type" string="Exam Type" context="{'group_by': 'exam_type_id'}"/>
+                    <filter name="group_year" string="Academic Year" context="{'group_by': 'academic_year_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_exam_action" model="ir.actions.act_window">
+        <field name="name">Examinations</field>
+        <field name="res_model">edu.mgmt.exam</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_current_year': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an examination</p>
+            <p>Select the sections, generate papers from the scheme of studies, publish the date sheet,
+               enter marks and publish the result.</p>
+        </field>
+    </record>
+</odoo>

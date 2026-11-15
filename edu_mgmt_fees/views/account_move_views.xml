@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_edu_mgmt" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.edu.mgmt</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Education" name="edu_mgmt" invisible="not edu_mgmt_student_id">
+                    <group>
+                        <group>
+                            <field name="edu_mgmt_student_id" readonly="1"/>
+                            <field name="edu_mgmt_class_id"/>
+                            <field name="edu_mgmt_section_id"/>
+                            <field name="edu_mgmt_fee_batch_id" readonly="1"/>
+                            <field name="edu_mgmt_period"/>
+                        </group>
+                        <group>
+                            <field name="edu_mgmt_consumer_no"/>
+                            <field name="edu_mgmt_arrears"/>
+                            <field name="edu_mgmt_payable_within_due"/>
+                            <field name="edu_mgmt_payable_after_due" invisible="not edu_mgmt_late_fee_amount"/>
+                            <field name="edu_mgmt_late_fee_amount" invisible="1"/>
+                            <field name="edu_mgmt_late_fee_move_id" invisible="not edu_mgmt_late_fee_move_id"/>
+                            <field name="edu_mgmt_is_fee_challan" invisible="1"/>
+                            <field name="edu_mgmt_is_late_fee" invisible="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_list_edu_mgmt_challan" model="ir.ui.view">
+        <field name="name">account.move.list.edu.mgmt.challan</field>
+        <field name="model">account.move</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="payment_state in ('not_paid', 'partial') and invoice_date_due &lt; current_date and state == 'posted'"
+                  decoration-muted="state == 'cancel'" create="0">
+                <field name="name"/>
+                <field name="edu_mgmt_consumer_no" optional="hide"/>
+                <field name="edu_mgmt_student_id"/>
+                <field name="edu_mgmt_class_id" optional="show"/>
+                <field name="edu_mgmt_section_id" optional="show"/>
+                <field name="edu_mgmt_period"/>
+                <field name="invoice_date" optional="hide"/>
+                <field name="invoice_date_due"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="amount_residual" string="Due" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" column_invisible="1"/>
+                <field name="payment_state" widget="badge"
+                       decoration-success="payment_state in ('paid', 'in_payment')"
+                       decoration-warning="payment_state == 'partial'"
+                       decoration-danger="payment_state == 'not_paid'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_move_search_edu_mgmt_challan" model="ir.ui.view">
+        <field name="name">account.move.search.edu.mgmt.challan</field>
+        <field name="model">account.move</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="edu_mgmt_student_id"/>
+                <field name="name" string="Challan / Consumer No."
+                       filter_domain="['|', ('name', 'ilike', self), ('edu_mgmt_consumer_no', 'ilike', self)]"/>
+                <field name="edu_mgmt_section_id"/>
+                <field name="edu_mgmt_class_id"/>
+                <field name="edu_mgmt_fee_batch_id"/>
+                <filter name="unpaid" string="Unpaid" domain="[('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <filter name="overdue" string="Overdue (Defaulters)"
+                        domain="[('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')), ('invoice_date_due', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="paid" string="Paid" domain="[('payment_state', 'in', ('paid', 'in_payment'))]"/>
+                <separator/>
+                <filter name="late_fines" string="Late Fines" domain="[('edu_mgmt_is_late_fee', '=', True)]"/>
+                <group>
+                    <filter name="group_student" string="Student" context="{'group_by': 'edu_mgmt_student_id'}"/>
+                    <filter name="group_class" string="Class" context="{'group_by': 'edu_mgmt_class_id'}"/>
+                    <filter name="group_section" string="Section" context="{'group_by': 'edu_mgmt_section_id'}"/>
+                    <filter name="group_batch" string="Fee Batch" context="{'group_by': 'edu_mgmt_fee_batch_id'}"/>
+                    <filter name="group_payment" string="Payment Status" context="{'group_by': 'payment_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_edu_mgmt_fee_challans" model="ir.actions.act_window">
+        <field name="name">Fee Challans</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', '=', 'out_invoice'), '|', ('edu_mgmt_is_fee_challan', '=', True), ('edu_mgmt_is_late_fee', '=', True)]</field>
+        <field name="context">{'create': False, 'default_move_type': 'out_invoice'}</field>
+        <field name="search_view_id" ref="view_move_search_edu_mgmt_challan"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_move_list_edu_mgmt_challan')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('account.view_move_form')})]"/>
+    </record>
+
+    <record id="action_edu_mgmt_fee_defaulters" model="ir.actions.act_window">
+        <field name="name">Fee Defaulters</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_type', '=', 'out_invoice'), ('edu_mgmt_student_id', '!=', False)]</field>
+        <field name="context">{'create': False, 'search_default_overdue': 1, 'search_default_group_section': 1}</field>
+        <field name="search_view_id" ref="view_move_search_edu_mgmt_challan"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_move_list_edu_mgmt_challan')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('account.view_move_form')})]"/>
+    </record>
+</odoo>

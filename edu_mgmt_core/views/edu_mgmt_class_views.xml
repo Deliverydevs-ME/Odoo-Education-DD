@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_class_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.class.list</field>
+        <field name="model">edu.mgmt.class</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="program_id"/>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="next_class_id"/>
+                <field name="total_credit_hours" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_class_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.class.form</field>
+        <field name="model">edu.mgmt.class</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Class 9, Semester 1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="program_id"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="next_class_id" domain="[('program_id', '=', program_id), ('id', '!=', id)]"/>
+                            <field name="total_credit_hours"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Scheme of Studies" name="subjects">
+                            <field name="subject_line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="subject_id"/>
+                                    <field name="requirement"/>
+                                    <field name="elective_group" invisible="requirement != 'elective'"/>
+                                    <field name="credit_hours"/>
+                                    <field name="max_marks"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sections" name="sections">
+                            <field name="section_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="academic_year_id"/>
+                                    <field name="campus_id"/>
+                                    <field name="shift"/>
+                                    <field name="class_teacher_id"/>
+                                    <field name="student_count"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_class_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.class.search</field>
+        <field name="model">edu.mgmt.class</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="program_id"/>
+                <group>
+                    <filter name="group_program" string="Program" context="{'group_by': 'program_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_class_action" model="ir.actions.act_window">
+        <field name="name">Classes / Semesters</field>
+        <field name="res_model">edu.mgmt.class</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_program': 1}</field>
+    </record>
+</odoo>

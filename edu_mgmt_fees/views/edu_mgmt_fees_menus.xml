@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fees live in the Accounting app (Odoo Enterprise) -->
+    <menuitem id="menu_edu_mgmt_fees" name="Education Fees" parent="account.menu_finance" sequence="3"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_edu_mgmt_fee_batch" name="Generate Challans" parent="menu_edu_mgmt_fees"
+              action="edu_mgmt_fee_batch_action" sequence="10"/>
+    <menuitem id="menu_edu_mgmt_fee_challans" name="Fee Challans" parent="menu_edu_mgmt_fees"
+              action="action_edu_mgmt_fee_challans" sequence="20"/>
+    <menuitem id="menu_edu_mgmt_fee_defaulters" name="Fee Defaulters" parent="menu_edu_mgmt_fees"
+              action="action_edu_mgmt_fee_defaulters" sequence="30"/>
+    <menuitem id="menu_edu_mgmt_student_concessions" name="Student Concessions" parent="menu_edu_mgmt_fees"
+              action="edu_mgmt_student_concession_action" sequence="40"/>
+
+    <menuitem id="menu_edu_mgmt_config_fees" name="Education Fees" parent="account.menu_finance_configuration"
+              sequence="5"/>
+    <menuitem id="menu_edu_mgmt_fee_structure" name="Fee Structures" parent="menu_edu_mgmt_config_fees"
+              action="edu_mgmt_fee_structure_action" sequence="10"/>
+    <menuitem id="menu_edu_mgmt_fee_head" name="Fee Heads" parent="menu_edu_mgmt_config_fees"
+              action="edu_mgmt_fee_head_action" sequence="20"/>
+    <menuitem id="menu_edu_mgmt_fee_concession_type" name="Concessions &amp; Scholarships" parent="menu_edu_mgmt_config_fees"
+              action="edu_mgmt_fee_concession_type_action" sequence="30"/>
+</odoo>

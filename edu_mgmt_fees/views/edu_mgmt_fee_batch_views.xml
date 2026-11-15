@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_fee_batch_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.fee.batch.list</field>
+        <field name="model">edu.mgmt.fee.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="period_label"/>
+                <field name="academic_year_id"/>
+                <field name="issue_date"/>
+                <field name="due_date"/>
+                <field name="challan_count" string="Challans"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="amount_due" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_fee_batch_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.fee.batch.form</field>
+        <field name="model">edu.mgmt.fee.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate Challans" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_generate" type="object" string="Generate for New Students"
+                            invisible="state != 'done'"
+                            help="Create challans for students enrolled after the first generation."/>
+                    <button name="action_print_challans" type="object" string="Print Challans" invisible="state != 'done'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'done'"
+                            confirm="All unpaid challans of this batch will be cancelled. Continue?"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_challans" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="challan_count" widget="statinfo" string="Challans"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Fee November 2026" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="academic_year_id" readonly="state != 'draft'"/>
+                            <field name="period_label" placeholder="e.g. Nov-2026"/>
+                            <field name="issue_date" readonly="state != 'draft'"/>
+                            <field name="due_date" readonly="state != 'draft'"/>
+                            <field name="late_fee_amount"/>
+                        </group>
+                        <group string="Students">
+                            <field name="section_ids" widget="many2many_tags"/>
+                            <field name="class_ids" widget="many2many_tags"/>
+                            <field name="structure_id" placeholder="Automatic per class / campus / quota"/>
+                            <field name="auto_post"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Totals" invisible="state == 'draft'">
+                            <field name="amount_total"/>
+                            <field name="amount_due"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not skipped_note">
+                        <b>Skipped students</b>
+                        <field name="skipped_note" nolabel="1"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_fee_batch_action" model="ir.actions.act_window">
+        <field name="name">Generate Fee Challans</field>
+        <field name="res_model">edu.mgmt.fee.batch</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Generate the monthly / semester fee challans</p>
+            <p>Select sections or classes, a period and due date, then generate posted challans in one click.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_edu_mgmt_certificate" model="report.paperformat">
+        <field name="name">Education Management Certificate (A4 Landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_course_certificate" model="ir.actions.report">
+        <field name="name">Course Completion Certificate</field>
+        <field name="model">slide.channel.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_lms.report_course_certificate</field>
+        <field name="report_file">edu_mgmt_lms.report_course_certificate</field>
+        <field name="print_report_name">'Certificate - %s' % (object.partner_id.name)</field>
+        <field name="paperformat_id" ref="paperformat_edu_mgmt_certificate"/>
+        <field name="binding_model_id" ref="website_slides.model_slide_channel_partner"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_portal_credentials" model="ir.actions.report">
+        <field name="name">Portal Login Slips</field>
+        <field name="model">edu.mgmt.portal.access.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_lms.report_portal_credentials</field>
+        <field name="report_file">edu_mgmt_lms.report_portal_credentials</field>
+        <field name="print_report_name">'Portal Login Slips'</field>
+    </record>
+
+    <template id="report_course_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="member">
+                <t t-call="web.basic_layout">
+                    <t t-set="company" t-value="member.channel_id.website_id.company_id or env.company"/>
+                    <div class="page" style="font-family: Georgia, serif;">
+                        <div style="border: 6px double #1f4e79; height: 180mm; padding: 14mm; text-align: center;">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 22mm;" alt="Logo"/>
+                            <div style="font-size: 18pt; color: #1f4e79; font-weight: bold; margin-top: 3mm;" t-out="company.name"/>
+                            <div style="font-size: 34pt; margin-top: 10mm; letter-spacing: 2px;">Certificate of Completion</div>
+                            <div style="font-size: 13pt; margin-top: 8mm;">This is to certify that</div>
+                            <div style="font-size: 28pt; font-weight: bold; color: #1f4e79; margin-top: 4mm;" t-out="member.partner_id.name"/>
+                            <div style="font-size: 13pt; margin-top: 6mm;">has successfully completed the online course</div>
+                            <div style="font-size: 20pt; font-weight: bold; margin-top: 4mm;" t-out="member.channel_id.name"/>
+                            <div style="font-size: 11pt; margin-top: 4mm;" t-if="member.channel_id.edu_mgmt_subject_id">
+                                Subject: <t t-out="member.channel_id.edu_mgmt_subject_id.name"/>
+                            </div>
+                            <div style="font-size: 11pt; margin-top: 3mm;">
+                                Progress: <t t-out="member.completion"/>% |
+                                Date: <t t-out="(member.write_date or context_timestamp(datetime.datetime.now())).date()" t-options="{'widget': 'date'}"/>
+                            </div>
+                            <div style="margin-top: 22mm; width: 100%; overflow: hidden;">
+                                <div style="float: left; width: 30%; margin-left: 10%; border-top: 1px solid #333; padding-top: 1mm;">
+                                    <t t-out="member.channel_id.edu_mgmt_teacher_id.name or member.channel_id.user_id.name"/><br/>Course Instructor
+                                </div>
+                                <div style="float: left; width: 30%; margin-left: 20%; border-top: 1px solid #333; padding-top: 1mm;">
+                                    Principal / Head of Institution
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_portal_credentials">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wiz">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="font-family: Arial, sans-serif; font-size: 10pt;">
+                        <t t-set="company" t-value="env.company"/>
+                        <t t-foreach="wiz.line_ids" t-as="line">
+                            <div style="border: 1px dashed #666; padding: 4mm; margin-bottom: 5mm; page-break-inside: avoid;">
+                                <div style="font-weight: bold; font-size: 12pt; color: #1f4e79;" t-out="company.name"/>
+                                <div>Student / Parent Portal Login</div>
+                                <div style="margin-top: 2mm;">
+                                    Name: <b t-out="line.partner_id.name"/>
+                                    (<t t-out="dict(line._fields['role'].selection).get(line.role)"/><t t-if="line.role == 'parent'"> of <t t-out="line.student_id.name"/></t>)
+                                </div>
+                                <div>Website: <b t-out="company.website or env['ir.config_parameter'].sudo().get_param('web.base.url')"/>/my/learning</div>
+                                <div>Login: <b t-out="line.login"/> &#160;&#160; Password: <b t-out="line.password"/></div>
+                                <div style="font-size: 8pt; color: #555;">Please change your password after the first login (My Account &gt; Security).</div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
