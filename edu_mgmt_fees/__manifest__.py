@@ -22,7 +22,7 @@ Education Management Fees
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],
-    'depends': ['edu_mgmt_core', 'account_accountant'],
+    'depends': ['edu_mgmt_core', 'account_accountant', 'accountant'],
     'data': [
         'security/ir.model.access.csv',
         'security/edu_mgmt_fees_security.xml',

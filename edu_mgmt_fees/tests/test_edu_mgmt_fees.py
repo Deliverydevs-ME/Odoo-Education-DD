@@ -169,7 +169,7 @@ class TestFeesInAccountingApp(HttpCase):
 
     def test_fee_menus_live_in_accounting(self):
         menu = self.env.ref('edu_mgmt_fees.menu_edu_mgmt_fees')
-        self.assertEqual(menu.parent_id, self.env.ref('account.menu_finance'))
+        self.assertEqual(menu.parent_id, self.env.ref('accountant.menu_accounting'))
         self.assertFalse(self.env['ir.ui.menu'].search([('parent_id', '=', self.env.ref('edu_mgmt_core.menu_edu_mgmt_root').id),
                                                         ('name', '=', 'Fees')]))
         self.start_tour('/odoo', 'edu_mgmt_fees_accounting_menus', login='admin')

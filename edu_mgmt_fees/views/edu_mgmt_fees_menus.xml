@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Fees live in the Accounting app (Odoo Enterprise) -->
-    <menuitem id="menu_edu_mgmt_fees" name="Education Fees" parent="account.menu_finance" sequence="3"
+    <menuitem id="menu_edu_mgmt_fees" name="Education Fees" parent="accountant.menu_accounting" sequence="5"
               groups="account.group_account_invoice"/>
     <menuitem id="menu_edu_mgmt_fee_batch" name="Generate Challans" parent="menu_edu_mgmt_fees"
               action="edu_mgmt_fee_batch_action" sequence="10"/>

@@ -12,7 +12,7 @@ function openMenu(section, item, view) {
 registry.category("web_tour.tours").add("edu_mgmt_fees_accounting_menus", {
     url: "/odoo",
     steps: () => [
-        ...stepUtils.goToAppSteps("account.menu_finance", "Open the Accounting app"),
+        ...stepUtils.goToAppSteps("accountant.menu_accounting", "Open the Accounting app"),
         ...openMenu("Education Fees", "Generate Challans", ".o_list_view"),
         ...openMenu("Education Fees", "Fee Challans", ".o_list_view"),
         ...openMenu("Education Fees", "Fee Defaulters", ".o_list_view"),

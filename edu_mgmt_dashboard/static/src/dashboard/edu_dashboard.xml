@@ -6,24 +6,24 @@
             <div class="o_edu_header px-4 pt-3 pb-2">
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <div class="me-auto">
-                        <h2 class="mb-0 o_edu_title" t-esc="title"/>
+                        <h2 class="mb-0 o_edu_title" t-out="title"/>
                         <small class="o_edu_muted" t-if="state.data">
-                            <t t-esc="state.data.filters.period_label"/>
-                            · <t t-esc="state.data.filters.date_from"/> → <t t-esc="state.data.filters.date_to"/>
-                            · <span title="Comparison period">vs <t t-esc="state.data.filters.prev_label"/></span>
-                            · updated <t t-esc="state.data.generated_at.slice(11, 16)"/>
+                            <t t-out="state.data.filters.period_label"/>
+                            · <t t-out="state.data.filters.date_from"/> → <t t-out="state.data.filters.date_to"/>
+                            · <span title="Comparison period">vs <t t-out="state.data.filters.prev_label"/></span>
+                            · updated <t t-out="state.data.generated_at.slice(11, 16)"/>
                         </small>
                     </div>
                     <t t-if="state.data">
                         <select class="form-select form-select-sm w-auto" t-on-change="(ev) => this.onFilterChange(ev, 'campusId')">
                             <option value="">All Campuses</option>
                             <t t-foreach="state.data.filters.campuses" t-as="c" t-key="c[0]">
-                                <option t-att-value="c[0]" t-att-selected="c[0] === state.campusId" t-esc="c[1]"/>
+                                <option t-att-value="c[0]" t-att-selected="c[0] === state.campusId" t-out="c[1]"/>
                             </t>
                         </select>
                         <select class="form-select form-select-sm w-auto" t-on-change="(ev) => this.onFilterChange(ev, 'yearId')">
                             <t t-foreach="state.data.filters.years" t-as="y" t-key="y[0]">
-                                <option t-att-value="y[0]" t-att-selected="y[0] === state.yearId" t-esc="y[1]"/>
+                                <option t-att-value="y[0]" t-att-selected="y[0] === state.yearId" t-out="y[1]"/>
                             </t>
                         </select>
                     </t>
@@ -43,7 +43,7 @@
                 <div class="d-flex flex-wrap align-items-center gap-1 mt-2 d-print-none">
                     <t t-foreach="periods" t-as="p" t-key="p[0]">
                         <button t-att-class="'btn btn-sm ' + (state.period === p[0] ? 'btn-primary' : 'btn-outline-secondary')"
-                                t-on-click="() => this.setPeriod(p[0])" t-esc="p[1]"/>
+                                t-on-click="() => this.setPeriod(p[0])" t-out="p[1]"/>
                     </t>
                     <t t-if="state.period === 'custom'">
                         <input type="date" class="form-control form-control-sm w-auto ms-2" t-model="state.dateFrom"/>
@@ -60,7 +60,7 @@
                 <div class="o_edu_nav d-flex flex-wrap gap-2 px-4 py-2 d-print-none">
                     <t t-foreach="state.data.sections" t-as="section" t-key="section.key">
                         <button class="btn btn-sm o_edu_chip" t-on-click="() => this.scrollTo(section.key)">
-                            <i t-att-class="'fa me-1 ' + section.icon"/><t t-esc="section.title"/>
+                            <i t-att-class="'fa me-1 ' + section.icon"/><t t-out="section.title"/>
                         </button>
                     </t>
                 </div>
@@ -75,7 +75,7 @@
                                     <div t-att-class="'o_edu_insight o_edu_insight_' + ins.level + (ins.action ? ' o_edu_clickable' : '')"
                                          t-on-click="() => this.open(ins.action)">
                                         <i t-att-class="'fa fa-fw me-2 ' + ins.icon"/>
-                                        <span t-esc="ins.text"/>
+                                        <span t-out="ins.text"/>
                                         <i t-if="ins.action" class="fa fa-angle-right ms-auto"/>
                                     </div>
                                 </div>
@@ -86,7 +86,7 @@
                     <t t-foreach="state.data.sections" t-as="section" t-key="section.key">
                         <section class="o_edu_section mt-4" t-att-id="'edu_section_' + section.key">
                             <h3 class="o_edu_section_title d-flex align-items-center" t-on-click="() => this.toggleSection(section.key)">
-                                <i t-att-class="'fa me-2 ' + section.icon"/><t t-esc="section.title"/>
+                                <i t-att-class="'fa me-2 ' + section.icon"/><t t-out="section.title"/>
                                 <i t-att-class="'fa ms-2 o_edu_muted small ' + (state.collapsed[section.key] ? 'fa-chevron-down' : 'fa-chevron-up')"/>
                             </h3>
                             <t t-if="!state.collapsed[section.key]">
@@ -97,23 +97,23 @@
                                             <div t-att-class="'o_edu_kpi h-100 o_edu_kpi_' + k.color + (k.action ? ' o_edu_clickable' : '')"
                                                  t-on-click="() => this.open(k.action)">
                                                 <div class="d-flex justify-content-between align-items-start">
-                                                    <div class="o_edu_kpi_label" t-esc="k.label"/>
+                                                    <div class="o_edu_kpi_label" t-out="k.label"/>
                                                     <i t-if="k.icon" t-att-class="'fa o_edu_kpi_icon ' + k.icon"/>
                                                 </div>
                                                 <div class="d-flex align-items-end justify-content-between gap-2">
-                                                    <div class="o_edu_kpi_value" t-esc="format(k.value, k.fmt)"/>
+                                                    <div class="o_edu_kpi_value" t-out="format(k.value, k.fmt)"/>
                                                     <div class="o_edu_spark" t-if="k.spark and k.spark.length > 1">
                                                         <canvas t-att-data-spark="section.key + '-' + k.label"/>
                                                     </div>
                                                 </div>
                                                 <div class="d-flex flex-wrap gap-2 align-items-center mt-1 small">
                                                     <span t-if="k.delta !== null and k.delta !== undefined" t-att-class="'fw-bold ' + deltaClass(k)">
-                                                        <i t-att-class="'fa ' + deltaIcon(k)"/> <t t-esc="Math.abs(k.delta)"/>%
+                                                        <i t-att-class="'fa ' + deltaIcon(k)"/> <t t-out="Math.abs(k.delta)"/>%
                                                     </span>
                                                     <span t-if="k.target" t-att-class="targetReached(k) ? 'text-success' : 'o_edu_muted'">
-                                                        <i class="fa fa-bullseye"/> <t t-esc="k.target"/>%
+                                                        <i class="fa fa-bullseye"/> <t t-out="k.target"/>%
                                                     </span>
-                                                    <span class="o_edu_muted text-truncate" t-if="k.sub" t-esc="k.sub"/>
+                                                    <span class="o_edu_muted text-truncate" t-if="k.sub" t-out="k.sub"/>
                                                 </div>
                                                 <div class="o_edu_progress" t-if="k.fmt === 'pct'">
                                                     <div t-att-style="'width: ' + Math.min(100, k.value) + '%'"/>
@@ -130,8 +130,8 @@
                                             <div class="o_edu_card h-100">
                                                 <div class="d-flex align-items-start mb-2">
                                                     <div class="me-auto">
-                                                        <h6 class="o_edu_card_title mb-0" t-esc="ch.title"/>
-                                                        <small class="o_edu_muted" t-if="ch.subtitle" t-esc="ch.subtitle"/>
+                                                        <h6 class="o_edu_card_title mb-0" t-out="ch.title"/>
+                                                        <small class="o_edu_muted" t-if="ch.subtitle" t-out="ch.subtitle"/>
                                                     </div>
                                                     <div class="o_edu_tools d-print-none" t-if="ch.labels.length">
                                                         <t t-if="ch.type !== 'gauge'">
@@ -163,17 +163,17 @@
                                     <t t-foreach="section.matrices" t-as="mx" t-key="mx.id">
                                         <div t-att-class="sizeClass(mx.size)">
                                             <div class="o_edu_card h-100">
-                                                <h6 class="o_edu_card_title mb-0" t-esc="mx.title"/>
-                                                <small class="o_edu_muted" t-if="mx.subtitle" t-esc="mx.subtitle"/>
+                                                <h6 class="o_edu_card_title mb-0" t-out="mx.title"/>
+                                                <small class="o_edu_muted" t-if="mx.subtitle" t-out="mx.subtitle"/>
                                                 <div class="table-responsive mt-2">
                                                     <table class="table table-sm mb-0 o_edu_heat">
-                                                        <thead><tr><th/><t t-foreach="mx.cols" t-as="col" t-key="col_index"><th class="text-center" t-esc="col"/></t></tr></thead>
+                                                        <thead><tr><th/><t t-foreach="mx.cols" t-as="col" t-key="col_index"><th class="text-center" t-out="col"/></t></tr></thead>
                                                         <tbody>
                                                             <t t-foreach="mx.rows" t-as="r" t-key="r_index">
                                                                 <tr>
-                                                                    <th class="text-nowrap" t-esc="r"/>
+                                                                    <th class="text-nowrap" t-out="r"/>
                                                                     <t t-foreach="mx.values[r_index]" t-as="v" t-key="v_index">
-                                                                        <td class="text-center" t-att-style="heatStyle(v, mx.low_is_bad)" t-esc="format(v, mx.fmt)"/>
+                                                                        <td class="text-center" t-att-style="heatStyle(v, mx.low_is_bad)" t-out="format(v, mx.fmt)"/>
                                                                     </t>
                                                                 </tr>
                                                             </t>
@@ -189,7 +189,7 @@
                                         <div t-att-class="sizeClass(tb.size)">
                                             <div class="o_edu_card h-100">
                                                 <div class="d-flex align-items-center mb-2">
-                                                    <h6 class="o_edu_card_title mb-0 me-auto" t-esc="tb.title"/>
+                                                    <h6 class="o_edu_card_title mb-0 me-auto" t-out="tb.title"/>
                                                     <button class="btn btn-link btn-sm p-1 d-print-none" title="Export CSV" t-if="tb.rows.length"
                                                             t-on-click="() => this.exportCsv(tb)"><i class="fa fa-file-excel-o"/> CSV</button>
                                                     <a t-if="tb.action" href="#" class="small ms-2 d-print-none" t-on-click.prevent="() => this.open(tb.action)">View all</a>
@@ -201,7 +201,7 @@
                                                             <tr>
                                                                 <t t-foreach="tb.columns" t-as="col" t-key="col_index">
                                                                     <th class="o_edu_sortable" t-on-click="() => this.sortBy(tb, col_index)">
-                                                                        <t t-esc="col"/>
+                                                                        <t t-out="col"/>
                                                                         <i t-if="state.sort[tb.id] and state.sort[tb.id].col === col_index"
                                                                            t-att-class="'fa ms-1 ' + (state.sort[tb.id].asc ? 'fa-sort-asc' : 'fa-sort-desc')"/>
                                                                     </th>
@@ -215,9 +215,9 @@
                                                                     <t t-foreach="item.row" t-as="cell" t-key="cell_index">
                                                                         <td t-if="tb.fmts[cell_index] === 'bar'" class="o_edu_barcell">
                                                                             <div class="o_edu_minibar"><div t-att-style="'width: ' + Math.min(100, cell || 0) + '%'"/></div>
-                                                                            <span t-esc="format(cell, 'pct')"/>
+                                                                            <span t-out="format(cell, 'pct')"/>
                                                                         </td>
-                                                                        <td t-else="" t-esc="format(cell, tb.fmts[cell_index])"/>
+                                                                        <td t-else="" t-out="format(cell, tb.fmts[cell_index])"/>
                                                                     </t>
                                                                 </tr>
                                                             </t>
