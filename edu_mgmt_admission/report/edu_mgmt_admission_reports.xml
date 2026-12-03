@@ -5,7 +5,6 @@
         <field name="model">edu.mgmt.admission.register</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_admission.report_merit_list</field>
-        <field name="report_file">edu_mgmt_admission.report_merit_list</field>
         <field name="print_report_name">'Merit List %s - %s' % (object.merit_list_no, object.name)</field>
         <field name="binding_model_id" ref="model_edu_mgmt_admission_register"/>
         <field name="binding_type">report</field>
@@ -16,7 +15,6 @@
         <field name="model">edu.mgmt.admission.application</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_admission.report_admit_card</field>
-        <field name="report_file">edu_mgmt_admission.report_admit_card</field>
         <field name="print_report_name">'Admit Card - %s' % (object.name)</field>
         <field name="binding_model_id" ref="model_edu_mgmt_admission_application"/>
         <field name="binding_type">report</field>
@@ -27,7 +25,6 @@
         <field name="model">edu.mgmt.admission.application</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_admission.report_application_form</field>
-        <field name="report_file">edu_mgmt_admission.report_application_form</field>
         <field name="print_report_name">'Application - %s' % (object.name)</field>
         <field name="binding_model_id" ref="model_edu_mgmt_admission_application"/>
         <field name="binding_type">report</field>

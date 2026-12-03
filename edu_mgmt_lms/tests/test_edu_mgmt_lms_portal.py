@@ -1,7 +1,6 @@
 from datetime import timedelta
 
 from odoo import fields
-from odoo.http import Request
 from odoo.tests import HttpCase, tagged
 
 from .test_edu_mgmt_lms import EduMgmtLmsCommon
@@ -45,7 +44,7 @@ class TestEduMgmtLmsPortal(EduMgmtLmsCommon, HttpCase):
         self.assertIn('name="attachments"', page.text)
         response = self.url_open(
             f'/my/assignments/{sub.id}/submit',
-            data={'answer': 'My answers <script>x</script>', 'csrf_token': Request.csrf_token(self)},
+            data={'answer': 'My answers <script>x</script>', 'csrf_token': self.csrf_token()},
             files={'attachments': ('homework.pdf', b'%PDF-1.4 test', 'application/pdf')})
         self.assertEqual(response.status_code, 200)
         self.assertIn('Your work has been submitted', response.text)
@@ -62,7 +61,7 @@ class TestEduMgmtLmsPortal(EduMgmtLmsCommon, HttpCase):
         response = self.url_open(f'/my/assignments/{other.id}')
         self.assertEqual(response.status_code, 403)
         response = self.url_open(f'/my/assignments/{other.id}/submit',
-                                 data={'answer': 'hack', 'csrf_token': Request.csrf_token(self)})
+                                 data={'answer': 'hack', 'csrf_token': self.csrf_token()})
         self.assertEqual(response.status_code, 403)
         other.invalidate_recordset()
         self.assertEqual(other.state, 'pending')
@@ -77,5 +76,5 @@ class TestEduMgmtLmsPortal(EduMgmtLmsCommon, HttpCase):
         self.assertEqual(page.status_code, 200)
         self.assertNotIn('name="attachments"', page.text)
         response = self.url_open(f'/my/assignments/{sub.id}/submit',
-                                 data={'answer': 'parent', 'csrf_token': Request.csrf_token(self)})
+                                 data={'answer': 'parent', 'csrf_token': self.csrf_token()})
         self.assertEqual(response.status_code, 403)

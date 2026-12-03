@@ -21,7 +21,7 @@ Education Management Admissions
     'images': ['static/description/banner.png'],
     'depends': ['edu_mgmt_core'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/edu_mgmt_admission_sequence_data.xml',
         'report/edu_mgmt_admission_reports.xml',
         'views/edu_mgmt_admission_register_views.xml',

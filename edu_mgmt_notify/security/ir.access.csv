@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_sms_gateway_officer,sms gateway officer,edu.mgmt.sms.gateway,edu_mgmt_core.group_edu_officer,r,
+access_sms_gateway_manager,sms gateway manager,edu.mgmt.sms.gateway,edu_mgmt_core.group_edu_manager,crud,
+access_sms_message_teacher,sms message teacher,edu.mgmt.sms.message,edu_mgmt_core.group_edu_teacher,cr,
+access_sms_message_officer,sms message officer,edu.mgmt.sms.message,edu_mgmt_core.group_edu_officer,crud,
+access_sms_composer_officer,sms composer officer,edu.mgmt.sms.composer,edu_mgmt_core.group_edu_officer,crud,

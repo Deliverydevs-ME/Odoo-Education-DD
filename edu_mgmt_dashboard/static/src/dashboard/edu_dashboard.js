@@ -1,9 +1,10 @@
-import { Component, onMounted, onPatched, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillStart, onWillUnmount, proxy, signal, useProps } from "@odoo/owl";
 import { loadBundle } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { formatFloat, formatMonetary } from "@web/views/fields/formatters";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 const PALETTE = ["#2f6fb3", "#ffb000", "#17a2b8", "#e4572e", "#28a745", "#8f5ad6",
                  "#f28f3b", "#20c997", "#d63384", "#6c757d", "#4b8bbe", "#ff6f59"];
@@ -24,17 +25,17 @@ const REFRESH_MS = 120000;
 
 export class EduMgmtDashboard extends Component {
     static template = "edu_mgmt_dashboard.Dashboard";
-    static props = ["*"];
+    props = useProps({ ...standardActionServiceProps });
+    root = signal.ref();
 
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
-        this.root = useRef("root");
         this.charts = {};
         this.periods = PERIODS;
         this.switchable = SWITCHABLE;
-        this.state = useState({
+        this.state = proxy({
             data: null, loading: true, campusId: false, yearId: false, period: "month",
             dateFrom: "", dateTo: "", collapsed: {}, expanded: null, chartTypes: {}, sort: {},
             autoRefresh: false,
@@ -114,7 +115,7 @@ export class EduMgmtDashboard extends Component {
     // ------------------------------------------------------------------
     scrollTo(key) {
         this.state.collapsed[key] = false;
-        const el = this.root.el?.querySelector(`#edu_section_${key}`);
+        const el = this.root()?.querySelector(`#edu_section_${key}`);
         el?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -267,7 +268,7 @@ export class EduMgmtDashboard extends Component {
     }
 
     themeColors() {
-        const style = getComputedStyle(this.root.el || document.body);
+        const style = getComputedStyle(this.root() || document.body);
         const text = style.color || "#444";
         const dark = document.documentElement.classList.contains("o_dark")
             || this.isDark(style.backgroundColor) || this.isDark(getComputedStyle(document.body).backgroundColor);
@@ -283,7 +284,7 @@ export class EduMgmtDashboard extends Component {
     }
 
     renderCharts() {
-        if (!this.state.data || !this.root.el || !window.Chart) {
+        if (!this.state.data || !this.root() || !window.Chart) {
             return;
         }
         this.destroyCharts();
@@ -295,13 +296,13 @@ export class EduMgmtDashboard extends Component {
                 continue;
             }
             for (const spec of section.charts) {
-                const canvas = this.root.el.querySelector(`canvas[data-chart="${spec.id}"]`);
+                const canvas = this.root().querySelector(`canvas[data-chart="${spec.id}"]`);
                 if (canvas && spec.labels.length) {
                     this.charts[spec.id] = new window.Chart(canvas, this.chartConfig(spec, theme));
                 }
             }
             for (const k of section.kpis) {
-                const canvas = this.root.el.querySelector(`canvas[data-spark="${section.key}-${k.label}"]`);
+                const canvas = this.root().querySelector(`canvas[data-spark="${section.key}-${k.label}"]`);
                 if (canvas && k.spark && k.spark.length > 1) {
                     this.charts[`spark-${section.key}-${k.label}`] = new window.Chart(canvas, this.sparkConfig(k));
                 }

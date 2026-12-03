@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_register_teacher,register teacher,edu.mgmt.admission.register,edu_mgmt_core.group_edu_teacher,r,
+access_register_officer,register officer,edu.mgmt.admission.register,edu_mgmt_core.group_edu_officer,cru,
+access_register_manager,register manager,edu.mgmt.admission.register,edu_mgmt_core.group_edu_manager,crud,
+access_quota_teacher,quota teacher,edu.mgmt.admission.quota,edu_mgmt_core.group_edu_teacher,r,
+access_quota_officer,quota officer,edu.mgmt.admission.quota,edu_mgmt_core.group_edu_officer,crud,
+access_application_teacher,application teacher,edu.mgmt.admission.application,edu_mgmt_core.group_edu_teacher,r,
+access_application_officer,application officer,edu.mgmt.admission.application,edu_mgmt_core.group_edu_officer,cru,
+access_application_manager,application manager,edu.mgmt.admission.application,edu_mgmt_core.group_edu_manager,crud,
+access_qualification_teacher,qualification teacher,edu.mgmt.admission.qualification,edu_mgmt_core.group_edu_teacher,r,
+access_qualification_officer,qualification officer,edu.mgmt.admission.qualification,edu_mgmt_core.group_edu_officer,crud,
+access_admit_wizard,admit wizard,edu.mgmt.admission.admit.wizard,edu_mgmt_core.group_edu_officer,crud,

@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_lib_category_teacher,lib category teacher,edu.mgmt.library.category,edu_mgmt_core.group_edu_teacher,r,
+access_lib_category_officer,lib category officer,edu.mgmt.library.category,edu_mgmt_core.group_edu_officer,crud,
+access_lib_book_teacher,lib book teacher,edu.mgmt.library.book,edu_mgmt_core.group_edu_teacher,r,
+access_lib_book_officer,lib book officer,edu.mgmt.library.book,edu_mgmt_core.group_edu_officer,crud,
+access_lib_copy_teacher,lib copy teacher,edu.mgmt.library.copy,edu_mgmt_core.group_edu_teacher,r,
+access_lib_copy_officer,lib copy officer,edu.mgmt.library.copy,edu_mgmt_core.group_edu_officer,crud,
+access_lib_issue_teacher,lib issue teacher,edu.mgmt.library.issue,edu_mgmt_core.group_edu_teacher,r,
+access_lib_issue_officer,lib issue officer,edu.mgmt.library.issue,edu_mgmt_core.group_edu_officer,crud,

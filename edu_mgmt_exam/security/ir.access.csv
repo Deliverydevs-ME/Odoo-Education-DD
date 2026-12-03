@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+access_grading_teacher,grading teacher,edu.mgmt.grading.scale,edu_mgmt_core.group_edu_teacher,r,
+access_grading_manager,grading manager,edu.mgmt.grading.scale,edu_mgmt_core.group_edu_manager,crud,
+access_grading_line_teacher,grading line teacher,edu.mgmt.grading.scale.line,edu_mgmt_core.group_edu_teacher,r,
+access_grading_line_manager,grading line manager,edu.mgmt.grading.scale.line,edu_mgmt_core.group_edu_manager,crud,
+access_exam_type_teacher,exam type teacher,edu.mgmt.exam.type,edu_mgmt_core.group_edu_teacher,r,
+access_exam_type_manager,exam type manager,edu.mgmt.exam.type,edu_mgmt_core.group_edu_manager,crud,
+access_exam_teacher,exam teacher,edu.mgmt.exam,edu_mgmt_core.group_edu_teacher,r,
+access_exam_officer,exam officer,edu.mgmt.exam,edu_mgmt_core.group_edu_officer,cru,
+access_exam_manager,exam manager,edu.mgmt.exam,edu_mgmt_core.group_edu_manager,crud,
+access_paper_teacher,paper teacher,edu.mgmt.exam.paper,edu_mgmt_core.group_edu_teacher,r,
+access_paper_officer,paper officer,edu.mgmt.exam.paper,edu_mgmt_core.group_edu_officer,crud,
+access_result_teacher,result teacher,edu.mgmt.exam.result,edu_mgmt_core.group_edu_teacher,ru,
+access_result_officer,result officer,edu.mgmt.exam.result,edu_mgmt_core.group_edu_officer,crud,
+access_mark_teacher,mark teacher,edu.mgmt.exam.mark,edu_mgmt_core.group_edu_teacher,r,
+rule_mark_teacher_own,Teachers: own or unassigned marks,edu.mgmt.exam.mark,edu_mgmt_core.group_edu_teacher,u,"['|', ('examiner_id', '=', False), ('examiner_id.user_id', '=', user.id)]"
+access_mark_officer,mark officer,edu.mgmt.exam.mark,edu_mgmt_core.group_edu_officer,crud,
+rule_exam_company,Exam: multi-company,edu.mgmt.exam,,crud,"[('company_id', 'in', company_ids)]"

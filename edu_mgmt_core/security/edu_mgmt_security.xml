@@ -37,36 +37,4 @@
         <field name="comment">Full access including configuration.</field>
     </record>
 
-    <data noupdate="1">
-        <record id="rule_campus_company" model="ir.rule">
-            <field name="name">Campus: multi-company</field>
-            <field name="model_id" ref="model_edu_mgmt_campus"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-        <record id="rule_academic_year_company" model="ir.rule">
-            <field name="name">Academic year: multi-company</field>
-            <field name="model_id" ref="model_edu_mgmt_academic_year"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-        <record id="rule_program_company" model="ir.rule">
-            <field name="name">Program: multi-company</field>
-            <field name="model_id" ref="model_edu_mgmt_program"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-        <record id="rule_section_company" model="ir.rule">
-            <field name="name">Section: multi-company</field>
-            <field name="model_id" ref="model_edu_mgmt_section"/>
-            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-        </record>
-        <record id="rule_enrollment_company" model="ir.rule">
-            <field name="name">Enrollment: multi-company</field>
-            <field name="model_id" ref="model_edu_mgmt_enrollment"/>
-            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
-        </record>
-        <record id="rule_student_company" model="ir.rule">
-            <field name="name">Student: multi-company</field>
-            <field name="model_id" ref="model_edu_mgmt_student"/>
-            <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
-        </record>
-    </data>
 </odoo>

@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_timing_teacher,timing teacher,edu.mgmt.timing,edu_mgmt_core.group_edu_teacher,r,
+access_timing_manager,timing manager,edu.mgmt.timing,edu_mgmt_core.group_edu_manager,crud,
+access_timetable_teacher,timetable teacher,edu.mgmt.timetable,edu_mgmt_core.group_edu_teacher,r,
+access_timetable_officer,timetable officer,edu.mgmt.timetable,edu_mgmt_core.group_edu_officer,crud,
+access_timetable_line_teacher,timetable line teacher,edu.mgmt.timetable.line,edu_mgmt_core.group_edu_teacher,r,
+access_timetable_line_officer,timetable line officer,edu.mgmt.timetable.line,edu_mgmt_core.group_edu_officer,crud,
+access_substitution_teacher,substitution teacher,edu.mgmt.substitution,edu_mgmt_core.group_edu_teacher,r,
+access_substitution_officer,substitution officer,edu.mgmt.substitution,edu_mgmt_core.group_edu_officer,crud,

@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_hostel_teacher,hostel teacher,edu.mgmt.hostel,edu_mgmt_core.group_edu_teacher,r,
+access_hostel_officer,hostel officer,edu.mgmt.hostel,edu_mgmt_core.group_edu_officer,crud,
+access_hostel_room_teacher,hostel room teacher,edu.mgmt.hostel.room,edu_mgmt_core.group_edu_teacher,r,
+access_hostel_room_officer,hostel room officer,edu.mgmt.hostel.room,edu_mgmt_core.group_edu_officer,crud,
+access_hallocation_teacher,hostel allocation teacher,edu.mgmt.hostel.allocation,edu_mgmt_core.group_edu_teacher,r,
+access_hallocation_officer,hostel allocation officer,edu.mgmt.hostel.allocation,edu_mgmt_core.group_edu_officer,crud,

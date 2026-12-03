@@ -18,7 +18,6 @@
         <field name="model">account.move</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_fees.report_fee_challan</field>
-        <field name="report_file">edu_mgmt_fees.report_fee_challan</field>
         <field name="print_report_name">'Challan - %s' % (object.name)</field>
         <field name="paperformat_id" ref="paperformat_edu_mgmt_challan"/>
         <field name="binding_model_id" ref="account.model_account_move"/>

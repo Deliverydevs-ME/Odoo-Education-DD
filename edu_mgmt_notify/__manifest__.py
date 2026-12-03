@@ -24,7 +24,7 @@ Education Management Notifications
     'depends': ['edu_mgmt_core'],
     'external_dependencies': {'python': ['requests']},
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/edu_mgmt_notify_data.xml',
         'views/edu_mgmt_notify_views.xml',
     ],

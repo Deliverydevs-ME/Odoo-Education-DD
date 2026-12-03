@@ -1,5 +1,3 @@
-import base64
-
 from markupsafe import escape
 
 from odoo import fields, http
@@ -39,14 +37,20 @@ class EduMgmtLmsPortal(CustomerPortal):
             raise AccessError(request.env._('You cannot access this assignment.'))
         return submission
 
-    def _prepare_home_portal_values(self, counters):
-        values = super()._prepare_home_portal_values(counters)
-        if 'edu_mgmt_assignment_count' in counters:
-            values['edu_mgmt_assignment_count'] = len(self._edu_mgmt_submissions().filtered(
-                lambda s: s.state in ('pending', 'returned') and s.assignment_id.state == 'published'))
-        if 'edu_mgmt_live_class_count' in counters:
-            values['edu_mgmt_live_class_count'] = len(self._edu_mgmt_live_classes(upcoming_only=True))
-        return values
+    def _prepare_portal_counter_values(self, counter):
+        if counter == 'edu_mgmt_assignment_count':
+            return 'edu.mgmt.assignment.submission', [
+                ('student_id', 'in', self._edu_mgmt_students().ids),
+                ('assignment_id.state', '=', 'published'),
+                ('state', 'in', ('pending', 'returned')),
+            ], 'sudo'
+        if counter == 'edu_mgmt_live_class_count':
+            return 'edu.mgmt.live.class', [
+                ('section_ids', 'in', self._edu_mgmt_students().section_id.ids),
+                ('state', '!=', 'cancelled'),
+                ('stop', '>=', fields.Datetime.now()),
+            ], 'sudo'
+        return super()._prepare_portal_counter_values(counter)
 
     # ------------------------------------------------------------------
     # routes
@@ -118,7 +122,7 @@ class EduMgmtLmsPortal(CustomerPortal):
                 return request.redirect(f'/my/assignments/{submission.id}?error=size')
             attachments |= attachments.create({
                 'name': upload.filename,
-                'datas': base64.b64encode(data),
+                'raw': data,
                 'res_model': 'edu.mgmt.assignment.submission',
                 'res_id': submission.id,
                 'mimetype': upload.mimetype,
@@ -142,7 +146,7 @@ class EduMgmtLmsPortal(CustomerPortal):
         if not attachment:
             raise AccessError(request.env._('You cannot access this file.'))
         return request.make_response(
-            base64.b64decode(attachment.datas or b''),
+            attachment.raw.content if attachment.raw else b'',
             headers=[('Content-Type', attachment.mimetype or 'application/octet-stream'),
                      ('Content-Disposition', http.content_disposition(attachment.name))])
 

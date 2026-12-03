@@ -22,8 +22,7 @@ Education Management Examinations & Results
     'images': ['static/description/banner.png'],
     'depends': ['edu_mgmt_core'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/edu_mgmt_exam_security.xml',
+        'security/ir.access.csv',
         'data/edu_mgmt_grading_data.xml',
         'data/edu_mgmt_exam_type_data.xml',
         'report/edu_mgmt_exam_reports.xml',

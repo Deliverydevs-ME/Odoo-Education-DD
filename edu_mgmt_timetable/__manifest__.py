@@ -18,7 +18,7 @@ Education Management Timetable
     'images': ['static/description/banner.png'],
     'depends': ['edu_mgmt_core'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'report/edu_mgmt_timetable_reports.xml',
         'views/edu_mgmt_timing_views.xml',
         'views/edu_mgmt_timetable_views.xml',

@@ -20,8 +20,7 @@ Education Management Student Attendance
     'images': ['static/description/banner.png'],
     'depends': ['edu_mgmt_core', 'mail'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/edu_mgmt_attendance_security.xml',
+        'security/ir.access.csv',
         'data/edu_mgmt_attendance_mail_template.xml',
         'report/edu_mgmt_attendance_register_report.xml',
         'views/edu_mgmt_attendance_sheet_views.xml',

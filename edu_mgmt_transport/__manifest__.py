@@ -18,7 +18,7 @@ Education Management Transport
     'images': ['static/description/banner.png'],
     'depends': ['edu_mgmt_core'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'views/edu_mgmt_transport_views.xml',
     ],
     'installable': True,

@@ -147,7 +147,7 @@ class EduMgmtAdmissionWebsite(http.Controller):
             if len(data) > MAX_FILE_MB * 1024 * 1024:
                 continue
             request.env['ir.attachment'].sudo().create({
-                'name': upload.filename, 'datas': base64.b64encode(data), 'mimetype': upload.mimetype,
+                'name': upload.filename, 'raw': data, 'mimetype': upload.mimetype,
                 'res_model': application._name, 'res_id': application.id,
             })
         application.message_post(body=request.env._('Application submitted online from the website.'))

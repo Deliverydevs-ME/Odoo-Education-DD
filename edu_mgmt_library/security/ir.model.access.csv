@@ -1,9 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_lib_category_teacher,lib category teacher,model_edu_mgmt_library_category,edu_mgmt_core.group_edu_teacher,1,0,0,0
-access_lib_category_officer,lib category officer,model_edu_mgmt_library_category,edu_mgmt_core.group_edu_officer,1,1,1,1
-access_lib_book_teacher,lib book teacher,model_edu_mgmt_library_book,edu_mgmt_core.group_edu_teacher,1,0,0,0
-access_lib_book_officer,lib book officer,model_edu_mgmt_library_book,edu_mgmt_core.group_edu_officer,1,1,1,1
-access_lib_copy_teacher,lib copy teacher,model_edu_mgmt_library_copy,edu_mgmt_core.group_edu_teacher,1,0,0,0
-access_lib_copy_officer,lib copy officer,model_edu_mgmt_library_copy,edu_mgmt_core.group_edu_officer,1,1,1,1
-access_lib_issue_teacher,lib issue teacher,model_edu_mgmt_library_issue,edu_mgmt_core.group_edu_teacher,1,0,0,0
-access_lib_issue_officer,lib issue officer,model_edu_mgmt_library_issue,edu_mgmt_core.group_edu_officer,1,1,1,1

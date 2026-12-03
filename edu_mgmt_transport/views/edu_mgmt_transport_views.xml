@@ -5,7 +5,6 @@
         <field name="model">edu.mgmt.transport.route</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_transport.report_route_sheet</field>
-        <field name="report_file">edu_mgmt_transport.report_route_sheet</field>
         <field name="print_report_name">'Route Sheet - %s' % (object.name)</field>
         <field name="binding_model_id" ref="model_edu_mgmt_transport_route"/>
         <field name="binding_type">report</field>

@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="edu_mgmt_dashboard.Dashboard">
-        <div class="o_edu_dashboard h-100 overflow-auto" t-ref="root">
+        <div class="o_edu_dashboard h-100 overflow-auto" t-ref="this.root">
             <!-- Header -->
             <div class="o_edu_header px-4 pt-3 pb-2">
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <div class="me-auto">
-                        <h2 class="mb-0 o_edu_title" t-out="title"/>
-                        <small class="o_edu_muted" t-if="state.data">
-                            <t t-out="state.data.filters.period_label"/>
-                            · <t t-out="state.data.filters.date_from"/> → <t t-out="state.data.filters.date_to"/>
-                            · <span title="Comparison period">vs <t t-out="state.data.filters.prev_label"/></span>
-                            · updated <t t-out="state.data.generated_at.slice(11, 16)"/>
+                        <h2 class="mb-0 o_edu_title" t-out="this.title"/>
+                        <small class="o_edu_muted" t-if="this.state.data">
+                            <t t-out="this.state.data.filters.period_label"/>
+                            · <t t-out="this.state.data.filters.date_from"/> → <t t-out="this.state.data.filters.date_to"/>
+                            · <span title="Comparison period">vs <t t-out="this.state.data.filters.prev_label"/></span>
+                            · updated <t t-out="this.state.data.generated_at.slice(11, 16)"/>
                         </small>
                     </div>
-                    <t t-if="state.data">
+                    <t t-if="this.state.data">
                         <select class="form-select form-select-sm w-auto" t-on-change="(ev) => this.onFilterChange(ev, 'campusId')">
                             <option value="">All Campuses</option>
-                            <t t-foreach="state.data.filters.campuses" t-as="c" t-key="c[0]">
-                                <option t-att-value="c[0]" t-att-selected="c[0] === state.campusId" t-out="c[1]"/>
+                            <t t-foreach="this.state.data.filters.campuses" t-as="c" t-key="c[0]">
+                                <option t-att-value="c[0]" t-att-selected="c[0] === this.state.campusId" t-out="c[1]"/>
                             </t>
                         </select>
                         <select class="form-select form-select-sm w-auto" t-on-change="(ev) => this.onFilterChange(ev, 'yearId')">
-                            <t t-foreach="state.data.filters.years" t-as="y" t-key="y[0]">
-                                <option t-att-value="y[0]" t-att-selected="y[0] === state.yearId" t-out="y[1]"/>
+                            <t t-foreach="this.state.data.filters.years" t-as="y" t-key="y[0]">
+                                <option t-att-value="y[0]" t-att-selected="y[0] === this.state.yearId" t-out="y[1]"/>
                             </t>
                         </select>
                     </t>
                     <div class="btn-group btn-group-sm d-print-none">
-                        <button t-att-class="'btn ' + (state.autoRefresh ? 'btn-success' : 'btn-secondary')"
+                        <button t-att-class="'btn ' + (this.state.autoRefresh ? 'btn-success' : 'btn-secondary')"
                                 t-on-click="() => this.toggleAutoRefresh()" title="Auto refresh every 2 minutes">
                             <i class="fa fa-clock-o"/> Live
                         </button>
@@ -36,29 +36,29 @@
                             <i class="fa fa-print"/>
                         </button>
                         <button class="btn btn-primary" t-on-click="() => this.load()" title="Refresh">
-                            <i class="fa fa-refresh" t-att-class="{'fa-spin': state.loading}"/>
+                            <i class="fa fa-refresh" t-att-class="{'fa-spin': this.state.loading}"/>
                         </button>
                     </div>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-1 mt-2 d-print-none">
-                    <t t-foreach="periods" t-as="p" t-key="p[0]">
-                        <button t-att-class="'btn btn-sm ' + (state.period === p[0] ? 'btn-primary' : 'btn-outline-secondary')"
+                    <t t-foreach="this.periods" t-as="p" t-key="p[0]">
+                        <button t-att-class="'btn btn-sm ' + (this.state.period === p[0] ? 'btn-primary' : 'btn-outline-secondary')"
                                 t-on-click="() => this.setPeriod(p[0])" t-out="p[1]"/>
                     </t>
-                    <t t-if="state.period === 'custom'">
-                        <input type="date" class="form-control form-control-sm w-auto ms-2" t-model="state.dateFrom"/>
+                    <t t-if="this.state.period === 'custom'">
+                        <input type="date" class="form-control form-control-sm w-auto ms-2" t-model="this.state.dateFrom"/>
                         <span class="o_edu_muted">→</span>
-                        <input type="date" class="form-control form-control-sm w-auto" t-model="state.dateTo"/>
+                        <input type="date" class="form-control form-control-sm w-auto" t-model="this.state.dateTo"/>
                         <button class="btn btn-sm btn-primary" t-on-click="() => this.applyCustom()">Apply</button>
                     </t>
                 </div>
             </div>
 
-            <div t-if="!state.data" class="p-5 text-center o_edu_muted"><i class="fa fa-circle-o-notch fa-spin fa-2x"/></div>
+            <div t-if="!this.state.data" class="p-5 text-center o_edu_muted"><i class="fa fa-circle-o-notch fa-spin fa-2x"/></div>
             <t t-else="">
                 <!-- Section navigation -->
                 <div class="o_edu_nav d-flex flex-wrap gap-2 px-4 py-2 d-print-none">
-                    <t t-foreach="state.data.sections" t-as="section" t-key="section.key">
+                    <t t-foreach="this.state.data.sections" t-as="section" t-key="section.key">
                         <button class="btn btn-sm o_edu_chip" t-on-click="() => this.scrollTo(section.key)">
                             <i t-att-class="'fa me-1 ' + section.icon"/><t t-out="section.title"/>
                         </button>
@@ -67,10 +67,10 @@
 
                 <div class="px-4 pb-5">
                     <!-- Smart alerts -->
-                    <div t-if="state.data.insights.length" class="o_edu_insights mt-2">
+                    <div t-if="this.state.data.insights.length" class="o_edu_insights mt-2">
                         <h3 class="o_edu_section_title"><i class="fa fa-bolt me-2"/>Smart Alerts</h3>
                         <div class="row g-2">
-                            <t t-foreach="state.data.insights" t-as="ins" t-key="ins_index">
+                            <t t-foreach="this.state.data.insights" t-as="ins" t-key="ins_index">
                                 <div class="col-12 col-md-6 col-xxl-4">
                                     <div t-att-class="'o_edu_insight o_edu_insight_' + ins.level + (ins.action ? ' o_edu_clickable' : '')"
                                          t-on-click="() => this.open(ins.action)">
@@ -83,13 +83,13 @@
                         </div>
                     </div>
 
-                    <t t-foreach="state.data.sections" t-as="section" t-key="section.key">
+                    <t t-foreach="this.state.data.sections" t-as="section" t-key="section.key">
                         <section class="o_edu_section mt-4" t-att-id="'edu_section_' + section.key">
                             <h3 class="o_edu_section_title d-flex align-items-center" t-on-click="() => this.toggleSection(section.key)">
                                 <i t-att-class="'fa me-2 ' + section.icon"/><t t-out="section.title"/>
-                                <i t-att-class="'fa ms-2 o_edu_muted small ' + (state.collapsed[section.key] ? 'fa-chevron-down' : 'fa-chevron-up')"/>
+                                <i t-att-class="'fa ms-2 o_edu_muted small ' + (this.state.collapsed[section.key] ? 'fa-chevron-down' : 'fa-chevron-up')"/>
                             </h3>
-                            <t t-if="!state.collapsed[section.key]">
+                            <t t-if="!this.state.collapsed[section.key]">
                                 <!-- KPIs -->
                                 <div class="row g-3" t-if="section.kpis.length">
                                     <t t-foreach="section.kpis" t-as="k" t-key="k_index">
@@ -101,16 +101,16 @@
                                                     <i t-if="k.icon" t-att-class="'fa o_edu_kpi_icon ' + k.icon"/>
                                                 </div>
                                                 <div class="d-flex align-items-end justify-content-between gap-2">
-                                                    <div class="o_edu_kpi_value" t-out="format(k.value, k.fmt)"/>
+                                                    <div class="o_edu_kpi_value" t-out="this.format(k.value, k.fmt)"/>
                                                     <div class="o_edu_spark" t-if="k.spark and k.spark.length > 1">
                                                         <canvas t-att-data-spark="section.key + '-' + k.label"/>
                                                     </div>
                                                 </div>
                                                 <div class="d-flex flex-wrap gap-2 align-items-center mt-1 small">
-                                                    <span t-if="k.delta !== null and k.delta !== undefined" t-att-class="'fw-bold ' + deltaClass(k)">
-                                                        <i t-att-class="'fa ' + deltaIcon(k)"/> <t t-out="Math.abs(k.delta)"/>%
+                                                    <span t-if="k.delta !== null and k.delta !== undefined" t-att-class="'fw-bold ' + this.deltaClass(k)">
+                                                        <i t-att-class="'fa ' + this.deltaIcon(k)"/> <t t-out="Math.abs(k.delta)"/>%
                                                     </span>
-                                                    <span t-if="k.target" t-att-class="targetReached(k) ? 'text-success' : 'o_edu_muted'">
+                                                    <span t-if="k.target" t-att-class="this.targetReached(k) ? 'text-success' : 'o_edu_muted'">
                                                         <i class="fa fa-bullseye"/> <t t-out="k.target"/>%
                                                     </span>
                                                     <span class="o_edu_muted text-truncate" t-if="k.sub" t-out="k.sub"/>
@@ -126,7 +126,7 @@
                                 <div class="row g-3 mt-1" t-if="section.charts.length or section.matrices.length or section.tables.length">
                                 <!-- Charts -->
                                     <t t-foreach="section.charts" t-as="ch" t-key="ch.id">
-                                        <div t-att-class="state.expanded === ch.id ? 'col-12' : sizeClass(ch.size)">
+                                        <div t-att-class="this.state.expanded === ch.id ? 'col-12' : this.sizeClass(ch.size)">
                                             <div class="o_edu_card h-100">
                                                 <div class="d-flex align-items-start mb-2">
                                                     <div class="me-auto">
@@ -135,21 +135,21 @@
                                                     </div>
                                                     <div class="o_edu_tools d-print-none" t-if="ch.labels.length">
                                                         <t t-if="ch.type !== 'gauge'">
-                                                            <t t-foreach="switchable" t-as="tp" t-key="tp">
-                                                                <button t-att-class="'btn btn-link btn-sm p-1 ' + (chartType(ch) === tp ? 'active' : '')"
+                                                            <t t-foreach="this.switchable" t-as="tp" t-key="tp">
+                                                                <button t-att-class="'btn btn-link btn-sm p-1 ' + (this.chartType(ch) === tp ? 'active' : '')"
                                                                         t-att-title="tp" t-on-click="() => this.setChartType(ch, tp)">
-                                                                    <i t-att-class="'fa ' + typeIcon(tp)"/>
+                                                                    <i t-att-class="'fa ' + this.typeIcon(tp)"/>
                                                                 </button>
                                                             </t>
                                                         </t>
                                                         <button class="btn btn-link btn-sm p-1" title="Download PNG" t-on-click="() => this.downloadChart(ch)"><i class="fa fa-download"/></button>
                                                         <button class="btn btn-link btn-sm p-1" title="Expand" t-on-click="() => this.toggleExpand(ch)">
-                                                            <i t-att-class="'fa ' + (state.expanded === ch.id ? 'fa-compress' : 'fa-expand')"/>
+                                                            <i t-att-class="'fa ' + (this.state.expanded === ch.id ? 'fa-compress' : 'fa-expand')"/>
                                                         </button>
                                                     </div>
                                                 </div>
                                                 <div t-if="!ch.labels.length" class="o_edu_muted small py-5 text-center">No data for this period</div>
-                                                <div t-else="" t-att-class="'o_edu_chart_wrap' + (ch.type === 'gauge' ? ' o_edu_gauge' : '') + (state.expanded === ch.id ? ' o_edu_chart_big' : '')">
+                                                <div t-else="" t-att-class="'o_edu_chart_wrap' + (ch.type === 'gauge' ? ' o_edu_gauge' : '') + (this.state.expanded === ch.id ? ' o_edu_chart_big' : '')">
                                                     <canvas t-att-data-chart="ch.id"/>
                                                 </div>
                                                 <div class="o_edu_muted small mt-1" t-if="ch.drills.length">
@@ -161,7 +161,7 @@
 
                                 <!-- Heatmaps -->
                                     <t t-foreach="section.matrices" t-as="mx" t-key="mx.id">
-                                        <div t-att-class="sizeClass(mx.size)">
+                                        <div t-att-class="this.sizeClass(mx.size)">
                                             <div class="o_edu_card h-100">
                                                 <h6 class="o_edu_card_title mb-0" t-out="mx.title"/>
                                                 <small class="o_edu_muted" t-if="mx.subtitle" t-out="mx.subtitle"/>
@@ -173,7 +173,7 @@
                                                                 <tr>
                                                                     <th class="text-nowrap" t-out="r"/>
                                                                     <t t-foreach="mx.values[r_index]" t-as="v" t-key="v_index">
-                                                                        <td class="text-center" t-att-style="heatStyle(v, mx.low_is_bad)" t-out="format(v, mx.fmt)"/>
+                                                                        <td class="text-center" t-att-style="this.heatStyle(v, mx.low_is_bad)" t-out="this.format(v, mx.fmt)"/>
                                                                     </t>
                                                                 </tr>
                                                             </t>
@@ -186,7 +186,7 @@
 
                                 <!-- Tables -->
                                     <t t-foreach="section.tables" t-as="tb" t-key="tb.id">
-                                        <div t-att-class="sizeClass(tb.size)">
+                                        <div t-att-class="this.sizeClass(tb.size)">
                                             <div class="o_edu_card h-100">
                                                 <div class="d-flex align-items-center mb-2">
                                                     <h6 class="o_edu_card_title mb-0 me-auto" t-out="tb.title"/>
@@ -202,22 +202,22 @@
                                                                 <t t-foreach="tb.columns" t-as="col" t-key="col_index">
                                                                     <th class="o_edu_sortable" t-on-click="() => this.sortBy(tb, col_index)">
                                                                         <t t-out="col"/>
-                                                                        <i t-if="state.sort[tb.id] and state.sort[tb.id].col === col_index"
-                                                                           t-att-class="'fa ms-1 ' + (state.sort[tb.id].asc ? 'fa-sort-asc' : 'fa-sort-desc')"/>
+                                                                        <i t-if="this.state.sort[tb.id] and this.state.sort[tb.id].col === col_index"
+                                                                           t-att-class="'fa ms-1 ' + (this.state.sort[tb.id].asc ? 'fa-sort-asc' : 'fa-sort-desc')"/>
                                                                     </th>
                                                                 </t>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                            <t t-foreach="sortedRows(tb)" t-as="item" t-key="item.index">
+                                                            <t t-foreach="this.sortedRows(tb)" t-as="item" t-key="item.index">
                                                                 <tr t-att-class="tb.row_actions[item.index] ? 'o_edu_clickable' : ''"
                                                                     t-on-click="() => this.open(tb.row_actions[item.index])">
                                                                     <t t-foreach="item.row" t-as="cell" t-key="cell_index">
                                                                         <td t-if="tb.fmts[cell_index] === 'bar'" class="o_edu_barcell">
                                                                             <div class="o_edu_minibar"><div t-att-style="'width: ' + Math.min(100, cell || 0) + '%'"/></div>
-                                                                            <span t-out="format(cell, 'pct')"/>
+                                                                            <span t-out="this.format(cell, 'pct')"/>
                                                                         </td>
-                                                                        <td t-else="" t-out="format(cell, tb.fmts[cell_index])"/>
+                                                                        <td t-else="" t-out="this.format(cell, tb.fmts[cell_index])"/>
                                                                     </t>
                                                                 </tr>
                                                             </t>

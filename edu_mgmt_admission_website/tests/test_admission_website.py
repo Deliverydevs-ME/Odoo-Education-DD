@@ -1,7 +1,6 @@
 from datetime import timedelta
 
 from odoo import fields
-from odoo.http import Request
 from odoo.tests import HttpCase, tagged
 
 from odoo.addons.edu_mgmt_core.tests.common import EduMgmtCommon
@@ -19,7 +18,7 @@ class TestAdmissionWebsite(EduMgmtCommon, HttpCase):
             'program_id': cls.program.id, 'class_id': cls.class_9.id,
             'date_start': today - timedelta(days=1), 'date_end': today + timedelta(days=10),
             'weight_test': 100, 'application_fee': 1500, 'test_venue': 'T Hall',
-            'company_id': cls.env.ref('website.default_website').company_id.id,
+            'company_id': cls.env['website'].search([], order='id', limit=1).company_id.id,
             'quota_ids': [(0, 0, {'category_id': cls.env.ref('edu_mgmt_core.category_open_merit').id,
                                   'is_open_merit': True, 'seats': 5})],
         })
@@ -27,7 +26,7 @@ class TestAdmissionWebsite(EduMgmtCommon, HttpCase):
 
     def _payload(self, **kw):
         data = {
-            'csrf_token': Request.csrf_token(self),
+            'csrf_token': self.csrf_token(),
             'applicant_name': 'T Web Applicant', 'father_name': 'T Web Father', 'gender': 'female',
             'date_of_birth': '2011-03-15', 'cnic': '35202-5555555-2', 'father_cnic': '3520266666661',
             'father_phone': '0300-1234567', 'city': 'Lahore', 'religion': 'islam', 'is_hafiz': '1',

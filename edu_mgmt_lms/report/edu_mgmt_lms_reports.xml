@@ -18,7 +18,6 @@
         <field name="model">slide.channel.partner</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_lms.report_course_certificate</field>
-        <field name="report_file">edu_mgmt_lms.report_course_certificate</field>
         <field name="print_report_name">'Certificate - %s' % (object.partner_id.name)</field>
         <field name="paperformat_id" ref="paperformat_edu_mgmt_certificate"/>
         <field name="binding_model_id" ref="website_slides.model_slide_channel_partner"/>
@@ -30,7 +29,6 @@
         <field name="model">edu.mgmt.portal.access.wizard</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_lms.report_portal_credentials</field>
-        <field name="report_file">edu_mgmt_lms.report_portal_credentials</field>
         <field name="print_report_name">'Portal Login Slips'</field>
     </record>
 
@@ -84,7 +82,7 @@
                                     Name: <b t-out="line.partner_id.name"/>
                                     (<t t-out="dict(line._fields['role'].selection).get(line.role)"/><t t-if="line.role == 'parent'"> of <t t-out="line.student_id.name"/></t>)
                                 </div>
-                                <div>Website: <b t-out="company.website or env['ir.config_parameter'].sudo().get_param('web.base.url')"/>/my/learning</div>
+                                <div>Website: <b t-out="company.website or env['ir.config_parameter'].sudo().get_str('web.base.url')"/>/my/learning</div>
                                 <div>Login: <b t-out="line.login"/> &#160;&#160; Password: <b t-out="line.password"/></div>
                                 <div style="font-size: 8pt; color: #555;">Please change your password after the first login (My Account &gt; Security).</div>
                             </div>

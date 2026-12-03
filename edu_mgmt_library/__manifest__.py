@@ -18,7 +18,7 @@ Education Management Library
     'images': ['static/description/banner.png'],
     'depends': ['edu_mgmt_core'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/edu_mgmt_library_data.xml',
         'views/edu_mgmt_library_views.xml',
     ],

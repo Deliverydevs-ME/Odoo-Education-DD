@@ -1,35 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Home entries -->
-    <template id="portal_my_home_edu_mgmt" name="Education Management: My Learning" inherit_id="portal.portal_my_home" priority="30">
-        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
-            <t t-set="portal_client_category_enable" t-value="True"/>
-        </xpath>
-        <div id="portal_client_category" position="inside">
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/edu_mgmt_core/static/description/icon.png'"/>
-                <t t-set="title">My Learning</t>
-                <t t-set="url" t-value="'/my/learning'"/>
-                <t t-set="text">Courses, progress, homework and live classes</t>
-                <t t-set="config_card" t-value="True"/>
-            </t>
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/edu_mgmt_lms/static/src/img/assignment.svg'"/>
-                <t t-set="title">Assignments</t>
-                <t t-set="url" t-value="'/my/assignments'"/>
-                <t t-set="text">Homework to submit and graded work</t>
-                <t t-set="placeholder_count" t-value="'edu_mgmt_assignment_count'"/>
-            </t>
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/edu_mgmt_lms/static/src/img/live_class.svg'"/>
-                <t t-set="title">Live Classes</t>
-                <t t-set="url" t-value="'/my/live-classes'"/>
-                <t t-set="text">Join online classes and watch recordings</t>
-                <t t-set="placeholder_count" t-value="'edu_mgmt_live_class_count'"/>
-            </t>
-        </div>
-    </template>
-
     <template id="portal_breadcrumbs_edu_mgmt" inherit_id="portal.portal_breadcrumbs" priority="30">
         <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
             <li t-if="page_name == 'edu_mgmt_learning'" class="breadcrumb-item active">My Learning</li>

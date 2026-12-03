@@ -24,8 +24,7 @@ Education Management Fees
     'images': ['static/description/banner.png'],
     'depends': ['edu_mgmt_core', 'account'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/edu_mgmt_fees_security.xml',
+        'security/ir.access.csv',
         'data/edu_mgmt_fees_data.xml',
         'data/edu_mgmt_fees_cron.xml',
         'report/edu_mgmt_fee_challan_report.xml',

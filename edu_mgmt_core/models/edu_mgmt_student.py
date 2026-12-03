@@ -9,6 +9,7 @@ class EduMgmtStudent(models.Model):
     _name = 'edu.mgmt.student'
     _description = 'Student'
     _inherits = {'res.partner': 'partner_id'}
+    _check_inherits_access = False  # Odoo 20: own ir.access rows decide, as in Odoo 19
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'registration_no desc, id desc'
     _rec_names_search = ['name', 'registration_no', 'cnic', 'father_name']

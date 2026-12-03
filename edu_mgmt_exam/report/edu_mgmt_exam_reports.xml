@@ -18,7 +18,6 @@
         <field name="model">edu.mgmt.exam</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_exam.report_date_sheet</field>
-        <field name="report_file">edu_mgmt_exam.report_date_sheet</field>
         <field name="print_report_name">'Date Sheet - %s' % (object.name)</field>
         <field name="binding_model_id" ref="model_edu_mgmt_exam"/>
         <field name="binding_type">report</field>
@@ -29,7 +28,6 @@
         <field name="model">edu.mgmt.exam</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_exam.report_tabulation</field>
-        <field name="report_file">edu_mgmt_exam.report_tabulation</field>
         <field name="print_report_name">'Tabulation - %s' % (object.name)</field>
         <field name="paperformat_id" ref="paperformat_edu_mgmt_tabulation"/>
         <field name="binding_model_id" ref="model_edu_mgmt_exam"/>
@@ -41,7 +39,6 @@
         <field name="model">edu.mgmt.exam.paper</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_exam.report_award_list</field>
-        <field name="report_file">edu_mgmt_exam.report_award_list</field>
         <field name="print_report_name">'Award List - %s' % (object.subject_id.name)</field>
         <field name="binding_model_id" ref="model_edu_mgmt_exam_paper"/>
         <field name="binding_type">report</field>
@@ -52,7 +49,6 @@
         <field name="model">edu.mgmt.exam.result</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_exam.report_result_card</field>
-        <field name="report_file">edu_mgmt_exam.report_result_card</field>
         <field name="print_report_name">'Result - %s' % (object.student_id.name)</field>
         <field name="binding_model_id" ref="model_edu_mgmt_exam_result"/>
         <field name="binding_type">report</field>
@@ -63,7 +59,6 @@
         <field name="model">edu.mgmt.exam.result</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_exam.report_roll_slip</field>
-        <field name="report_file">edu_mgmt_exam.report_roll_slip</field>
         <field name="print_report_name">'Roll Slip - %s' % (object.student_id.name)</field>
         <field name="binding_model_id" ref="model_edu_mgmt_exam_result"/>
         <field name="binding_type">report</field>
@@ -74,7 +69,6 @@
         <field name="model">edu.mgmt.student</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">edu_mgmt_exam.report_transcript</field>
-        <field name="report_file">edu_mgmt_exam.report_transcript</field>
         <field name="print_report_name">'Transcript - %s' % (object.name)</field>
         <field name="binding_model_id" ref="edu_mgmt_core.model_edu_mgmt_student"/>
         <field name="binding_type">report</field>

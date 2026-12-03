@@ -20,6 +20,7 @@ class EduMgmtGuardian(models.Model):
     _name = 'edu.mgmt.guardian'
     _description = 'Guardian / Parent'
     _inherits = {'res.partner': 'partner_id'}
+    _check_inherits_access = False  # Odoo 20: own ir.access rows decide, as in Odoo 19
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'name'
 

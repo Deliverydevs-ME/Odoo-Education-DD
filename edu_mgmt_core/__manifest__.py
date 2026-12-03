@@ -29,7 +29,7 @@ academies and madaris (built with Pakistani institutions in mind).
     'depends': ['base', 'mail', 'hr'],
     'data': [
         'security/edu_mgmt_security.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/edu_mgmt_sequence_data.xml',
         'data/edu_mgmt_board_data.xml',
         'data/edu_mgmt_student_category_data.xml',
