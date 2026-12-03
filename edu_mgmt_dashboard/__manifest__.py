@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Dashboards',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Interactive management dashboards: enrollment, admissions, fee collection, attendance, results, '
                'timetable, e-learning, library, transport, hostel and messaging KPIs with charts',
     'description': """

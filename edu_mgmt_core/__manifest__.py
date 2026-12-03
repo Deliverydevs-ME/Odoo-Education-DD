@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Education Core',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'School, College & University management core: campuses, programs, '
                'classes, sections, subjects, students, guardians, teachers, enrollments',
     'description': """

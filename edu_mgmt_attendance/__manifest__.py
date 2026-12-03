@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Student Attendance',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Daily and subject-wise student attendance, leave applications, short attendance, '
                'absent alerts to parents and monthly attendance register',
     'description': """

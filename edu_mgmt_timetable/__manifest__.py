@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Timetable',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Periods / bell schedule, weekly section timetables with teacher & room clash detection, '
                'teacher arrangements (substitutions)',
     'description': """

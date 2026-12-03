@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Admissions & Merit Lists',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Admission campaigns, quotas, entry tests, merit lists and one-click admission',
     'description': """
 Education Management Admissions

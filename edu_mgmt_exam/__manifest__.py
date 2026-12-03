@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Examinations & Results',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Exams, date sheets, marks entry, grading (BISE / HEC GPA / Cambridge), results with '
                'positions, GPA & CGPA, DMC, tabulation sheet, roll number slips and transcripts',
     'description': """

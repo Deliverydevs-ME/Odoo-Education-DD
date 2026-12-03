@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Hostel Fees',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Adds hostel rent and mess charges of each resident to the fee challans',
     'author': 'Education Management',
     'category': 'Education/Education Management',

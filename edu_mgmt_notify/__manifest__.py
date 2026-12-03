@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - SMS & WhatsApp Notifications',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'SMS / WhatsApp gateways (any Pakistani SMS API, Twilio, WhatsApp Cloud API), message queue, '
                'bulk messages to parents and automatic alerts',
     'description': """

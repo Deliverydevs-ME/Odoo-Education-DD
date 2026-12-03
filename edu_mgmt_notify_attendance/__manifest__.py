@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Absent Alerts by SMS / WhatsApp',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Sends an SMS / WhatsApp message to parents when a student is marked absent',
     'author': 'Education Management',
     'category': 'Education/Education Management',

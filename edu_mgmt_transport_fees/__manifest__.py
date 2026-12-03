@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Transport Fees',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Adds the transport fee of each student to the fee challans',
     'author': 'Education Management',
     'category': 'Education/Education Management',

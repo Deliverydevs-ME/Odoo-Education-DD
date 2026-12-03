@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Fee Reminders by SMS / WhatsApp',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Fee due / overdue reminders to parents by SMS / WhatsApp from the challan list',
     'author': 'Education Management',
     'category': 'Education/Education Management',

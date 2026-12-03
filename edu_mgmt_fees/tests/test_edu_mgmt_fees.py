@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import HttpCase, tagged
+from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.edu_mgmt_core.tests.common import EduMgmtCommon
 from .common import ensure_accounting
@@ -165,11 +165,12 @@ class TestEduMgmtFees(EduMgmtCommon):
 
 
 @tagged('post_install', '-at_install', 'edu_mgmt')
-class TestFeesInAccountingApp(HttpCase):
+class TestFeesMenus(TransactionCase):
 
-    def test_fee_menus_live_in_accounting(self):
+    def test_fee_menus_live_in_invoicing_or_accounting(self):
+        """Community: Invoicing app; Enterprise: Accounting app (edu_mgmt_fees_accountant)."""
         menu = self.env.ref('edu_mgmt_fees.menu_edu_mgmt_fees')
-        self.assertEqual(menu.parent_id, self.env.ref('accountant.menu_accounting'))
+        expected = self.env.ref('accountant.menu_accounting', raise_if_not_found=False)             or self.env.ref('account.menu_finance')
+        self.assertEqual(menu.parent_id, expected)
         self.assertFalse(self.env['ir.ui.menu'].search([('parent_id', '=', self.env.ref('edu_mgmt_core.menu_edu_mgmt_root').id),
                                                         ('name', '=', 'Fees')]))
-        self.start_tour('/odoo', 'edu_mgmt_fees_accounting_menus', login='admin')

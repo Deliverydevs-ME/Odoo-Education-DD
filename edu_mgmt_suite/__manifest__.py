@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Complete Suite (School, College & University ERP + LMS)',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'All-in-one education suite for Pakistan: admissions, fees & challans, attendance, timetable, '
                'exams & results, LMS, library, transport, hostel, online admissions, SMS / WhatsApp',
     'description': """

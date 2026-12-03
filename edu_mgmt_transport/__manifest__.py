@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Transport',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'School vans & buses, routes with stops and pickup times, student allocation, capacity, driver details',
     'description': """
 Education Management Transport

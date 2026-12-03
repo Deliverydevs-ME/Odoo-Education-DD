@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - LMS (eLearning, Assignments & Live Classes)',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Online learning on top of Odoo eLearning: section-linked courses with automatic enrollment, '
                'assignments & submissions, live classes (Zoom / Meet / Teams), student & parent portal',
     'description': """

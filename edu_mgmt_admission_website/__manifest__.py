@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Online Admissions (Website)',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Online admission form on the website, application tracking and entry test admit card download',
     'description': """
 Education Management Online Admissions

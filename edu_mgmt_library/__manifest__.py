@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Library',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Library catalogue, accession register, book issue / return / renewal, late fines and overdue list',
     'description': """
 Education Management Library

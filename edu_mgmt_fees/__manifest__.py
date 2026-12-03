@@ -1,6 +1,6 @@
 {
     'name': 'Education Management - Fees, Challans & Concessions',
-    'version': '19.0.1.0.0',
+    'version': '1.0.0',
     'summary': 'Fee structures, monthly / semester fee challans, concessions, late fines, '
                'Section 236I advance tax and defaulters, fully integrated with Accounting',
     'description': """
@@ -22,7 +22,7 @@ Education Management Fees
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],
-    'depends': ['edu_mgmt_core', 'account_accountant', 'accountant'],
+    'depends': ['edu_mgmt_core', 'account'],
     'data': [
         'security/ir.model.access.csv',
         'security/edu_mgmt_fees_security.xml',
@@ -38,9 +38,6 @@ Education Management Fees
         'views/res_config_settings_views.xml',
         'views/edu_mgmt_fees_menus.xml',
     ],
-    'assets': {
-        'web.assets_tests': ['edu_mgmt_fees/static/tests/tours/*.js'],
-    },
     'installable': True,
     'application': False,
 }

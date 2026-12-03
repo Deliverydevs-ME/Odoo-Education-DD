@@ -1,13 +1,14 @@
-# Education Management – Education ERP + LMS for Odoo 19
+# Education Management – Education ERP + LMS for Odoo 19 / 20
 
-School, college and university management for **Odoo 19 Community and Enterprise**, built around
+School, college and university management for **Odoo 19 and Odoo 20, Community and Enterprise** (one code base), built around
 Pakistani institutions. Every module is standalone and only extends Odoo through inheritance.
 
 | Module | Status | Depends on |
 |---|---|---|
 | `edu_mgmt_core` – campuses, years/terms, programs, classes/semesters, subjects, sections, students, guardians, teachers, enrollments, promotion, SLC, ID cards | done | `hr` |
 | `edu_mgmt_admission` – campaigns, quotas, merit formula, entry test, merit lists, one-click admission | done | `edu_mgmt_core` |
-| `edu_mgmt_fees` – fee heads/structures, concessions, challan batches, 3-part bank challan, late fine, 236I tax, defaulters | done | `edu_mgmt_core`, `account` |
+| `edu_mgmt_fees` – fee heads/structures, concessions, challan batches, 3-part bank challan, late fine, 236I tax, defaulters (menu in Invoicing on Community) | done | `edu_mgmt_core`, `account` |
+| `edu_mgmt_fees_accountant` – auto-install bridge (Enterprise): moves Education Fees into the Accounting app | done | `edu_mgmt_fees`, `accountant` |
 | `edu_mgmt_timetable` – bell schedule, section timetables, teacher/room clash detection, arrangements, teaching load | done | `edu_mgmt_core` |
 | `edu_mgmt_attendance` – daily/subject attendance, leave applications, short attendance, absent e-mails, monthly register | done | `edu_mgmt_core` |
 | `edu_mgmt_exam` – grading (BISE/HEC/Cambridge), date sheet, marks entry, results, positions, GPA/CGPA, DMC, tabulation, transcript | done | `edu_mgmt_core` |
@@ -20,6 +21,23 @@ Pakistani institutions. Every module is standalone and only extends Odoo through
 | `edu_mgmt_transport_fees`, `edu_mgmt_hostel_fees`, `edu_mgmt_notify_attendance`, `edu_mgmt_notify_fees` – auto-install bridges | done | |
 | `edu_mgmt_dashboard` – home-page dashboards (KPIs, charts, tables per area, campus / year filters) | done | `edu_mgmt_core` |
 | `edu_mgmt_suite` – installs everything in one click | done | all of the above |
+
+## Compatibility and upgrades
+
+* Manifest versions are series-neutral (`'version': '1.0.0'`). Odoo prefixes the running series itself
+  (`19.0.1.0.0` on Odoo 19, `20.0.1.0.0` on Odoo 20), so the same folder installs on 19, 20 and later.
+  Never write a series into the version (e.g. `19.0.x`): Odoo marks such a module *not installable* on any other series.
+* Only Community modules are required; Enterprise-only behaviour lives in auto-install bridges.
+* No core files are changed and there are no raw SQL schema tricks, so the Odoo upgrade service can migrate
+  a database 19 → 20 → 21; afterwards put this repo on the addons path and run `-u all` (or `-u edu_mgmt_suite`).
+* For a schema change in a future release bump the version (e.g. `1.1.0`) and add `<module>/migrations/1.1.0/` scripts.
+
+## Install on a new server
+
+1. Copy (or `git clone`) this repository and add its folder to `addons_path`.
+2. Restart Odoo, *Apps → Update Apps List*, install **Education Management Suite** (or single modules).
+3. Set the company country/currency first so the right chart of accounts is loaded for Fees.
+   Python dependency: `requests` (already part of Odoo).
 
 ## Run the development instance
 
