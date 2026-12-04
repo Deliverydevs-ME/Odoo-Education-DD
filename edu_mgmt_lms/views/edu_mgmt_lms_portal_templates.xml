@@ -21,7 +21,7 @@
 
     <!-- Dashboard -->
     <template id="portal_my_learning" name="My Learning">
-        <t t-call="portal.portal_layout">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
             <t t-set="breadcrumbs_searchbar" t-value="True"/>
             <h3 class="mt-3">My Learning</h3>
             <div t-if="not students" class="alert alert-info">No student is linked to your account yet. Please contact the school office.</div>
@@ -98,7 +98,7 @@
 
     <!-- Assignments list -->
     <template id="portal_my_assignments" name="My Assignments">
-        <t t-call="portal.portal_layout">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
             <t t-set="breadcrumbs_searchbar" t-value="True"/>
             <div class="d-flex flex-wrap gap-2 my-3">
                 <t t-foreach="filters" t-as="key">
@@ -134,7 +134,7 @@
 
     <!-- Assignment detail & submit -->
     <template id="portal_assignment_detail" name="Assignment">
-        <t t-call="portal.portal_layout">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
             <t t-set="breadcrumbs_searchbar" t-value="True"/>
             <t t-set="sub" t-value="submission"/>
             <div class="card mt-3">
@@ -204,7 +204,7 @@
 
     <!-- Live classes -->
     <template id="portal_my_live_classes" name="My Live Classes">
-        <t t-call="portal.portal_layout">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
             <t t-set="breadcrumbs_searchbar" t-value="True"/>
             <h4 class="mt-3">Upcoming</h4>
             <div t-if="not upcoming" class="alert alert-info">No upcoming live classes.</div>

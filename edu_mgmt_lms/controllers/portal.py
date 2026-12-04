@@ -3,6 +3,7 @@ from markupsafe import escape
 from odoo import fields, http
 from odoo.exceptions import AccessError, UserError
 from odoo.http import request
+from odoo.http.stream import content_disposition
 
 from odoo.addons.portal.controllers.portal import CustomerPortal
 
@@ -148,7 +149,7 @@ class EduMgmtLmsPortal(CustomerPortal):
         return request.make_response(
             attachment.raw.content if attachment.raw else b'',
             headers=[('Content-Type', attachment.mimetype or 'application/octet-stream'),
-                     ('Content-Disposition', http.content_disposition(attachment.name))])
+                     ('Content-Disposition', content_disposition(attachment.name))])
 
     @http.route('/my/live-classes', type='http', auth='user', website=True)
     def edu_mgmt_live_classes(self, **kw):

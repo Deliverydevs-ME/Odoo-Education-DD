@@ -1,10 +1,8 @@
 import { registry } from "@web/core/registry";
-import { stepUtils } from "@web_tour/tour_utils";
 
 registry.category("web_tour.tours").add("edu_mgmt_dashboard_tour", {
     url: "/odoo",
     steps: () => [
-        ...stepUtils.goToAppSteps("edu_mgmt_core.menu_edu_mgmt_root", "Open the Education Management app"),
         {
             content: "The dashboard is the home page",
             trigger: ".o_edu_dashboard .o_edu_section_title:contains(Overview)",

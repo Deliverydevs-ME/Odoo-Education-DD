@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_student_id_card">
-        <t t-call="web.html_container">
+        <t t-call="web.html_container" company="docs[:1].company_id or env.company">
             <t t-set="company" t-value="docs[:1].company_id or env.company"/>
             <t t-call="web.basic_layout">
             <div class="page">

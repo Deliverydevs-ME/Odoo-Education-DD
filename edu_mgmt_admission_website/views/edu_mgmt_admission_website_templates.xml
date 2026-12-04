@@ -63,9 +63,9 @@
                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                     <h5 class="mt-4 border-bottom pb-1">Applicant</h5>
                     <div class="row">
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'applicant_name'"/><t t-set="label">Full Name (as per B-Form / CNIC)</t><t t-set="required" t-value="True"/></t>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'cnic'"/><t t-set="label">B-Form / CNIC No.</t><t t-set="placeholder">12345-1234567-1</t><t t-set="required" t-value="True"/></t>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'date_of_birth'"/><t t-set="label">Date of Birth</t><t t-set="input_type" t-value="'date'"/><t t-set="required" t-value="True"/><t t-set="col" t-value="'col-md-4'"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'applicant_name'" label.translate="Full Name (as per B-Form / CNIC)" required="True"/>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'cnic'" label.translate="B-Form / CNIC No." placeholder.translate="12345-1234567-1" required="True"/>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'date_of_birth'" label.translate="Date of Birth" input_type="'date'" required="True" col="'col-md-4'"/>
                         <div class="mb-3 col-md-4">
                             <label class="form-label" for="gender">Gender <span class="text-danger">*</span></label>
                             <select name="gender" id="gender" t-attf-class="form-select #{'is-invalid' if errors.get('gender') else ''}" required="required">
@@ -85,21 +85,21 @@
                                 <option value="other" t-att-selected="post.get('religion') == 'other'">Other</option>
                             </select>
                         </div>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'phone'"/><t t-set="label">Applicant Mobile</t><t t-set="placeholder">03XX-XXXXXXX</t><t t-set="col" t-value="'col-md-4'"/></t>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'email'"/><t t-set="label">E-mail</t><t t-set="input_type" t-value="'email'"/><t t-set="col" t-value="'col-md-4'"/></t>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'previous_institution'"/><t t-set="label">Last Institution Attended</t><t t-set="col" t-value="'col-md-4'"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'phone'" label.translate="Applicant Mobile" placeholder.translate="03XX-XXXXXXX" col="'col-md-4'"/>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'email'" label.translate="E-mail" input_type="'email'" col="'col-md-4'"/>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'previous_institution'" label.translate="Last Institution Attended" col="'col-md-4'"/>
                     </div>
                     <h5 class="mt-4 border-bottom pb-1">Father / Guardian</h5>
                     <div class="row">
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'father_name'"/><t t-set="label">Father / Guardian Name</t><t t-set="required" t-value="True"/></t>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'father_cnic'"/><t t-set="label">Father / Guardian CNIC</t><t t-set="placeholder">12345-1234567-1</t><t t-set="required" t-value="True"/></t>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'father_phone'"/><t t-set="label">Mobile No.</t><t t-set="placeholder">03XX-XXXXXXX</t><t t-set="required" t-value="True"/></t>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'father_occupation'"/><t t-set="label">Occupation</t></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'father_name'" label.translate="Father / Guardian Name" required="True"/>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'father_cnic'" label.translate="Father / Guardian CNIC" placeholder.translate="12345-1234567-1" required="True"/>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'father_phone'" label.translate="Mobile No." placeholder.translate="03XX-XXXXXXX" required="True"/>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'father_occupation'" label.translate="Occupation"/>
                     </div>
                     <h5 class="mt-4 border-bottom pb-1">Address &amp; Domicile</h5>
                     <div class="row">
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'street'"/><t t-set="label">Address</t><t t-set="col" t-value="'col-md-12'"/></t>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'city'"/><t t-set="label">City</t><t t-set="col" t-value="'col-md-4'"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'street'" label.translate="Address" col="'col-md-12'"/>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'city'" label.translate="City" col="'col-md-4'"/>
                         <div class="mb-3 col-md-4">
                             <label class="form-label" for="state_id">Province</label>
                             <select name="state_id" id="state_id" class="form-select">
@@ -114,7 +114,7 @@
                                 <option t-foreach="provinces" t-as="p" t-att-value="p.id" t-att-selected="post.get('domicile_state_id') == str(p.id)" t-out="p.name"/>
                             </select>
                         </div>
-                        <t t-call="edu_mgmt_admission_website.admission_field"><t t-set="name" t-value="'domicile_district'"/><t t-set="label">Domicile District</t><t t-set="col" t-value="'col-md-4'"/></t>
+                        <t t-call="edu_mgmt_admission_website.admission_field" name="'domicile_district'" label.translate="Domicile District" col="'col-md-4'"/>
                     </div>
                     <h5 class="mt-4 border-bottom pb-1">Quota &amp; Special Status</h5>
                     <div class="row">

@@ -35,7 +35,7 @@
     <template id="report_course_certificate">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="member">
-                <t t-call="web.basic_layout">
+                <t t-call="web.basic_layout" company="member.channel_id.website_id.company_id or env.company">
                     <t t-set="company" t-value="member.channel_id.website_id.company_id or env.company"/>
                     <div class="page" style="font-family: Georgia, serif;">
                         <div style="border: 6px double #1f4e79; height: 180mm; padding: 14mm; text-align: center;">

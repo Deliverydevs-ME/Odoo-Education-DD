@@ -46,7 +46,7 @@ class TestFullCycleQA(EduMgmtCommon, HttpCase):
     def _click_everywhere(self, login, password):
         self.browser_js(
             '/odoo',
-            "odoo.loader.modules.get('@web/webclient/clickbot/clickbot_loader').startClickEverywhere('%s');" % APP_MENU,
+            "odoo.loader.modules.get('@web/webclient/clickbot/clickbot_loader').startClickEverywhere({ xmlId: '%s' });" % APP_MENU,
             'odoo.isReady === true', login=login, password=password, timeout=1500,
             success_signal='clickbot test succeeded')
 

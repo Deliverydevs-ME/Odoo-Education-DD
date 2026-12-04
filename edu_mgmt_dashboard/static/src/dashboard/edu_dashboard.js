@@ -1,4 +1,4 @@
-import { Component, onMounted, onPatched, onWillStart, onWillUnmount, proxy, signal, useProps } from "@odoo/owl";
+import { Component, onMounted, onPatched, onWillStart, onWillUnmount, proxy, signal, status, useProps } from "@odoo/owl";
 import { loadBundle } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
@@ -56,6 +56,10 @@ export class EduMgmtDashboard extends Component {
     // data
     // ------------------------------------------------------------------
     async load() {
+        // Odoo 20 (Owl 3): service calls on a destroyed component throw instead of hanging
+        if (status(this) === "destroyed") {
+            return;
+        }
         this.state.loading = true;
         try {
             const data = await this.orm.call("edu.mgmt.dashboard", "get_dashboard_data", [], {

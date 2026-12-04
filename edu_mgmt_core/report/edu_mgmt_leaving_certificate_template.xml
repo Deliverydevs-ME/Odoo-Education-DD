@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_leaving_certificate_document">
-        <t t-call="web.external_layout">
+        <t t-call="web.external_layout" company="student.company_id or env.company">
             <t t-set="company" t-value="student.company_id or env.company"/>
             <div class="page" style="font-size: 12pt;">
                 <h2 class="text-center mt-3" style="text-decoration: underline;">SCHOOL LEAVING CERTIFICATE</h2>
@@ -49,7 +49,7 @@
     </template>
 
     <template id="report_character_certificate_document">
-        <t t-call="web.external_layout">
+        <t t-call="web.external_layout" company="student.company_id or env.company">
             <t t-set="company" t-value="student.company_id or env.company"/>
             <div class="page" style="font-size: 13pt; line-height: 2;">
                 <h2 class="text-center mt-4" style="text-decoration: underline;">CHARACTER CERTIFICATE</h2>
