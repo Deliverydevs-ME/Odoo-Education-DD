@@ -26,6 +26,7 @@ Pakistani institutions. Every module is standalone and only extends Odoo through
 
 | Branch | Odoo version |
 |---|---|
+| `18.0` | Odoo 18 Community / Enterprise |
 | `19.0` (= `main`) | Odoo 19 Community / Enterprise |
 | `20.0` | Odoo 20 Community / Enterprise |
 

@@ -39,8 +39,9 @@ class EduMgmtEnrollment(models.Model):
     note = fields.Text()
     company_id = fields.Many2one(related='section_id.company_id', store=True)
 
-    _student_section_uniq = models.Constraint(
-        'unique(student_id, section_id)', 'The student is already enrolled in this section.')
+    _sql_constraints = [
+        ('student_section_uniq', 'unique(student_id, section_id)', 'The student is already enrolled in this section.'),
+    ]
 
     @api.depends('student_id.name', 'section_id.display_name')
     def _compute_name(self):

@@ -27,8 +27,9 @@ class EduMgmtExamPaper(models.Model):
     student_count = fields.Integer(compute='_compute_progress')
     average_percentage = fields.Float(compute='_compute_progress', string='Average %')
 
-    _exam_class_subject_uniq = models.Constraint(
-        'unique(exam_id, class_id, subject_id)', 'A subject can only have one paper per class in an exam.')
+    _sql_constraints = [
+        ('exam_class_subject_uniq', 'unique(exam_id, class_id, subject_id)', 'A subject can only have one paper per class in an exam.'),
+    ]
 
     @api.depends('max_marks_theory', 'max_marks_practical')
     def _compute_max_marks(self):

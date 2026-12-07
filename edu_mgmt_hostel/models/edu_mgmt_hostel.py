@@ -52,7 +52,9 @@ class EduMgmtHostelRoom(models.Model):
     occupied = fields.Integer(compute='_compute_occupied')
     available = fields.Integer(compute='_compute_occupied')
 
-    _hostel_room_uniq = models.Constraint('unique(hostel_id, name)', 'Room numbers must be unique per hostel.')
+    _sql_constraints = [
+        ('hostel_room_uniq', 'unique(hostel_id, name)', 'Room numbers must be unique per hostel.'),
+    ]
 
     @api.depends('allocation_ids.state', 'capacity')
     def _compute_occupied(self):

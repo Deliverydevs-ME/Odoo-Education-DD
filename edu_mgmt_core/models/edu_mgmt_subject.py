@@ -33,8 +33,9 @@ class EduMgmtSubject(models.Model):
     active = fields.Boolean(default=True)
     description = fields.Text()
 
-    _code_company_uniq = models.Constraint(
-        'unique(code, company_id)', 'Subject code must be unique per company.')
+    _sql_constraints = [
+        ('code_company_uniq', 'unique(code, company_id)', 'Subject code must be unique per company.'),
+    ]
 
     @api.depends('credit_hours_theory', 'credit_hours_lab')
     def _compute_credit_hours(self):

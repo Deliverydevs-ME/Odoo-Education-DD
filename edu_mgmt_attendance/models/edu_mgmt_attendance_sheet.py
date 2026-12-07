@@ -137,8 +137,9 @@ class EduMgmtAttendanceLine(models.Model):
     guardian_id = fields.Many2one(related='student_id.primary_guardian_id')
     absent_notified = fields.Boolean(readonly=True, copy=False)
 
-    _sheet_student_uniq = models.Constraint(
-        'unique(sheet_id, student_id)', 'A student can only appear once per attendance sheet.')
+    _sql_constraints = [
+        ('sheet_student_uniq', 'unique(sheet_id, student_id)', 'A student can only appear once per attendance sheet.'),
+    ]
 
     @api.depends('roll_no')
     def _compute_roll_no_sort(self):

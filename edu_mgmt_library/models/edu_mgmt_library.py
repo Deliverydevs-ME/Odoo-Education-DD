@@ -88,7 +88,9 @@ class EduMgmtLibraryCopy(models.Model):
     ], default='available', required=True)
     current_issue_id = fields.Many2one('edu.mgmt.library.issue', compute='_compute_current_issue')
 
-    _accession_uniq = models.Constraint('unique(accession_no)', 'Accession number must be unique.')
+    _sql_constraints = [
+        ('accession_uniq', 'unique(accession_no)', 'Accession number must be unique.'),
+    ]
 
     @api.model_create_multi
     def create(self, vals_list):

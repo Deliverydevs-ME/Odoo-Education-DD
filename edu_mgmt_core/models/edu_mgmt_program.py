@@ -44,8 +44,9 @@ class EduMgmtProgram(models.Model):
     active = fields.Boolean(default=True)
     description = fields.Html()
 
-    _code_company_uniq = models.Constraint(
-        'unique(code, company_id)', 'Program code must be unique per company.')
+    _sql_constraints = [
+        ('code_company_uniq', 'unique(code, company_id)', 'Program code must be unique per company.'),
+    ]
 
     @api.depends('class_ids', 'class_ids.total_credit_hours')
     def _compute_totals(self):

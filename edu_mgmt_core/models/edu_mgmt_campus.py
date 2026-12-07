@@ -26,5 +26,6 @@ class EduMgmtCampus(models.Model):
     email = fields.Char()
     logo = fields.Image(max_width=512, max_height=512)
 
-    _code_company_uniq = models.Constraint(
-        'unique(code, company_id)', 'Campus code must be unique per company.')
+    _sql_constraints = [
+        ('code_company_uniq', 'unique(code, company_id)', 'Campus code must be unique per company.'),
+    ]

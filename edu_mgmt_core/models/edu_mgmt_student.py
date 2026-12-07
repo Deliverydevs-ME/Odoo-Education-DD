@@ -103,8 +103,9 @@ class EduMgmtStudent(models.Model):
     ], readonly=True, copy=False)
     active = fields.Boolean(default=True)
 
-    _registration_no_uniq = models.Constraint(
-        'unique(registration_no)', 'The registration number must be unique.')
+    _sql_constraints = [
+        ('registration_no_uniq', 'unique(registration_no)', 'The registration number must be unique.'),
+    ]
 
     @api.depends('date_of_birth')
     def _compute_age(self):

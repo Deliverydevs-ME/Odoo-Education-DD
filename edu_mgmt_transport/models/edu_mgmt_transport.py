@@ -30,7 +30,9 @@ class EduMgmtTransportVehicle(models.Model):
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company)
     active = fields.Boolean(default=True)
 
-    _name_uniq = models.Constraint('unique(name, company_id)', 'This vehicle is already registered.')
+    _sql_constraints = [
+        ('name_uniq', 'unique(name, company_id)', 'This vehicle is already registered.'),
+    ]
 
     @api.constrains('driver_cnic')
     def _check_cnic(self):

@@ -137,8 +137,9 @@ class EduMgmtAssignmentSubmission(models.Model):
     feedback = fields.Text(tracking=True)
     graded_by_id = fields.Many2one('res.users', readonly=True)
 
-    _assignment_student_uniq = models.Constraint(
-        'unique(assignment_id, student_id)', 'A student has only one submission per assignment.')
+    _sql_constraints = [
+        ('assignment_student_uniq', 'unique(assignment_id, student_id)', 'A student has only one submission per assignment.'),
+    ]
 
     @api.depends('submitted_on', 'deadline')
     def _compute_is_late(self):

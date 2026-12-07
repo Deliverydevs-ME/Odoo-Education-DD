@@ -194,8 +194,9 @@ class EduMgmtAdmissionQuota(models.Model):
     admitted_count = fields.Integer(compute='_compute_stats', string='Admitted')
     closing_merit = fields.Float(compute='_compute_stats', string='Closing Merit %', digits=(16, 3))
 
-    _register_category_uniq = models.Constraint(
-        'unique(register_id, category_id)', 'Each quota can only be defined once per campaign.')
+    _sql_constraints = [
+        ('register_category_uniq', 'unique(register_id, category_id)', 'Each quota can only be defined once per campaign.'),
+    ]
 
     @api.depends('register_id.application_ids.state', 'register_id.application_ids.allotted_quota_id')
     def _compute_stats(self):

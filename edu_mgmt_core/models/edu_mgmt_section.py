@@ -43,9 +43,9 @@ class EduMgmtSection(models.Model):
         'res.company', required=True, default=lambda self: self.env.company)
     active = fields.Boolean(default=True)
 
-    _section_uniq = models.Constraint(
-        'unique(name, class_id, academic_year_id, campus_id, shift)',
-        'This section already exists for the class, year, campus and shift.')
+    _sql_constraints = [
+        ('section_uniq', 'unique(name, class_id, academic_year_id, campus_id, shift)', 'This section already exists for the class, year, campus and shift.'),
+    ]
 
     @api.depends('enrollment_ids.state')
     def _compute_student_count(self):

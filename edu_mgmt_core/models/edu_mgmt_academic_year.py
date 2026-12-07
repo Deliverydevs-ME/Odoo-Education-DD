@@ -17,8 +17,9 @@ class EduMgmtAcademicYear(models.Model):
         'res.company', required=True, default=lambda self: self.env.company)
     term_ids = fields.One2many('edu.mgmt.academic.term', 'academic_year_id', string='Terms / Semesters')
 
-    _name_company_uniq = models.Constraint(
-        'unique(name, company_id)', 'Academic year name must be unique per company.')
+    _sql_constraints = [
+        ('name_company_uniq', 'unique(name, company_id)', 'Academic year name must be unique per company.'),
+    ]
 
     @api.constrains('date_start', 'date_end')
     def _check_dates(self):

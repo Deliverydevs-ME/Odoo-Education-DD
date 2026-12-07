@@ -48,8 +48,9 @@ class EduMgmtClassSubject(models.Model):
     credit_hours = fields.Float(compute='_compute_credit_hours', store=True, readonly=False)
     max_marks = fields.Float(compute='_compute_max_marks', store=True, readonly=False)
 
-    _class_subject_uniq = models.Constraint(
-        'unique(class_id, subject_id)', 'A subject can only appear once in a class scheme of studies.')
+    _sql_constraints = [
+        ('class_subject_uniq', 'unique(class_id, subject_id)', 'A subject can only appear once in a class scheme of studies.'),
+    ]
 
     @api.depends('subject_id')
     def _compute_credit_hours(self):
