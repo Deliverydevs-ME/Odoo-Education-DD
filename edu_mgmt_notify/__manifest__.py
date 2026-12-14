@@ -17,7 +17,9 @@ Education Management Notifications
 * With Attendance installed: absent alerts to parents
 * With Fees installed: fee due reminders from the challan list
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

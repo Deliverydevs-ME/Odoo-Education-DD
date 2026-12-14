@@ -13,7 +13,9 @@ Education Management Online Admissions
 * Application status page (application no. + CNIC): status, merit position, test roll number,
   entry test admit card PDF download
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],
