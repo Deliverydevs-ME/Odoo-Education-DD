@@ -43,7 +43,8 @@ with the same features and the same technical names (modules, models, fields, XM
 
 ## Install on a new server
 
-1. Copy (or `git clone`) this repository and add its folder to `addons_path`.
+1. Copy (or `git clone`) this repository and add its `Odoo_dd_education_management/` folder to `addons_path`
+   (that's the folder that actually contains the 19 installable modules).
 2. Restart Odoo, *Apps → Update Apps List*, install **Education Management Suite** (or single modules).
 3. Set the company country/currency first so the right chart of accounts is loaded for Fees.
    Python dependency: `requests` (already part of Odoo).
