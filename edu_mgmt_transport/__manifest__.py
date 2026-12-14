@@ -12,7 +12,9 @@ Education Management Transport
 * Route sheet (student list with stops and guardian phones) for drivers
 * With Education Management Fees installed, transport fee is added to fee challans automatically
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

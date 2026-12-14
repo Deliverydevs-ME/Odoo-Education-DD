@@ -6,7 +6,9 @@
 Auto-installed bridge. On Odoo Community the Education Fees menu lives in the Invoicing app;
 when Enterprise Accounting (accountant) is installed this module moves it into the Accounting app.
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

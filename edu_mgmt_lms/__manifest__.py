@@ -16,7 +16,9 @@ Built on Odoo eLearning (website_slides): videos, documents, articles and quizze
 * "My Learning" portal for students and parents: course progress, pending assignments, upcoming classes
 * Course completion certificate
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

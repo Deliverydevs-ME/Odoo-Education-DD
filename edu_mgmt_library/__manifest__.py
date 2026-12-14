@@ -12,7 +12,9 @@ Education Management Library
 * Automatic late fine per day (configurable)
 * Overdue list and circulation analysis
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

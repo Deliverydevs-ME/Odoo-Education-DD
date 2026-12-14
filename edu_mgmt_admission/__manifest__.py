@@ -15,7 +15,9 @@ Education Management Admissions
 * Quota-wise merit lists (1st, 2nd, 3rd list) with waiting list
 * One-click admission: creates student, guardian (re-used by CNIC for siblings) and enrollment
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

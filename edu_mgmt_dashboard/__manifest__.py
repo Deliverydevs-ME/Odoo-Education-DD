@@ -20,7 +20,9 @@ Education Management Dashboards
 * E-learning, Library, Transport, Hostel and SMS / WhatsApp KPIs
 * Every card and chart opens the underlying records; sections appear only for installed modules and allowed users
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

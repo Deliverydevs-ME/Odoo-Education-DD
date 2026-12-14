@@ -8,7 +8,9 @@ Education Management Complete
 ==================
 Installs the complete Education Management suite in one click. Every module can also be installed on its own.
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],
