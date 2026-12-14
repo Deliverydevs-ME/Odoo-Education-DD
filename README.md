@@ -1,6 +1,6 @@
-# Education Management – Education ERP + LMS for Odoo 19 / 20
+# Education Management – Education ERP + LMS for Odoo 18 / 19 / 20
 
-School, college and university management for **Odoo 19 and Odoo 20, Community and Enterprise**, built around
+School, college and university management for **Odoo 18, 19 and 20, Community and Enterprise**, built around
 Pakistani institutions. Every module is standalone and only extends Odoo through inheritance.
 
 | Module | Status | Depends on |
@@ -26,6 +26,7 @@ Pakistani institutions. Every module is standalone and only extends Odoo through
 
 | Branch | Odoo version |
 |---|---|
+| `18.0` | Odoo 18 Community / Enterprise |
 | `19.0` (= `main`) | Odoo 19 Community / Enterprise |
 | `20.0` | Odoo 20 Community / Enterprise |
 
@@ -33,11 +34,13 @@ Odoo changes its framework every major version (Odoo 20 replaced `ir.model.acces
 portal home cards became `portal.entry` records, ...), so like every Odoo app there is one branch per version,
 with the same features and the same technical names (modules, models, fields, XML ids).
 
-* Manifest versions are series-neutral (`'version': '1.0.0'`); Odoo shows them as `19.0.1.0.0` / `20.0.1.0.0`.
+* Manifest versions are series-neutral (`'version': '1.0.0'`); Odoo shows them as `18.0.1.0.0` / `19.0.1.0.0` /
+  `20.0.1.0.0` depending on which branch is installed.
 * Only Community modules are required; Enterprise-only behaviour lives in auto-install bridges.
-* No core files are changed. To move a database 19 → 20 (or later 20 → 21): migrate the core with Odoo's upgrade
-  service (upgrade.odoo.com), switch the addons path to this repo's branch for the new version, then run
-  `-u all`. Because XML ids and model names never change between branches, data stays intact.
+* No core files are changed. To move a database to a newer major version (18 → 19, 19 → 20, or later 20 → 21):
+  migrate the core with Odoo's upgrade service (upgrade.odoo.com), switch the addons path to this repo's branch
+  for the new version, then run `-u all`. Because XML ids and model names never change between branches, data
+  stays intact.
 * For a schema change in a future release bump the version (e.g. `1.1.0`) and add `<module>/migrations/1.1.0/` scripts.
 
 ## Install on a new server
@@ -65,6 +68,8 @@ python odoo-bin ... -i edu_mgmt_suite -u <all edu_mgmt_* modules> \
 ## Marketplace
 
 Every module has `static/description/icon.png`, `banner.png` and `index.html` (store page) and an `images` key in
-its manifest. Before publishing: set `price`/`currency` (or keep free), real author / website / support e-mail,
-add real screenshots, and run the test suite on clean Odoo 19 Community and Enterprise databases.
-Licence: OPL-1 (Odoo Proprietary License). Only Community modules are required (hr, account, website, website_slides, portal), so it runs on both editions.
+its manifest. Author, website and support e-mail are set (DeliveryDevs); a top-level `LICENSE` file with the full
+OPL-1 text is included. Still open before publishing: set a real `price`/`currency` (currently unset, i.e. free),
+add real product screenshots, and run the test suite on clean Odoo 18, 19 and 20 Community and Enterprise
+databases. Licence: OPL-1 (Odoo Proprietary License). Only Community modules are required (hr, account, website,
+website_slides, portal), so it runs on both editions.
