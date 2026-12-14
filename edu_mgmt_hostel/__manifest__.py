@@ -12,7 +12,9 @@ Education Management Hostel
 * Vacate, room transfer, occupancy overview
 * With Education Management Fees installed, hostel rent and mess charges are added to fee challans automatically
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

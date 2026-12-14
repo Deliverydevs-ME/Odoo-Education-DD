@@ -18,7 +18,9 @@ Education Management Fees
 * Advance income tax u/s 236I when annual fee exceeds the threshold (filer / non-filer rates)
 * Student fee ledger and fee defaulters list
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],

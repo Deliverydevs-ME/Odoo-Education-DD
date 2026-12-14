@@ -14,7 +14,9 @@ Education Management Student Attendance
 * E-mail alert to parents for absent students (extensible for SMS / WhatsApp gateways)
 * Monthly attendance register (students x days) PDF and attendance analysis
 """,
-    'author': 'Education Management',
+    'author': 'DeliveryDevs',
+    'website': 'https://deliverydevs.com',
+    'support': 'hello@deliverydevs.com',
     'category': 'Education/Education Management',
     'license': 'OPL-1',
     'images': ['static/description/banner.png'],
