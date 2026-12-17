@@ -34,19 +34,19 @@ Odoo changes its framework every major version (Odoo 20 replaced `ir.model.acces
 portal home cards became `portal.entry` records, ...), so like every Odoo app there is one branch per version,
 with the same features and the same technical names (modules, models, fields, XML ids).
 
-* Manifest versions are series-neutral (`'version': '1.0.0'`); Odoo shows them as `18.0.1.0.0` / `19.0.1.0.0` /
-  `20.0.1.0.0` depending on which branch is installed.
+* Manifest versions carry the Odoo series, as the Odoo Apps store expects: `18.0.1.0.0` / `19.0.1.0.0` /
+  `20.0.1.0.0` on the matching branch.
 * Only Community modules are required; Enterprise-only behaviour lives in auto-install bridges.
 * No core files are changed. To move a database to a newer major version (18 → 19, 19 → 20, or later 20 → 21):
   migrate the core with Odoo's upgrade service (upgrade.odoo.com), switch the addons path to this repo's branch
   for the new version, then run `-u all`. Because XML ids and model names never change between branches, data
   stays intact.
-* For a schema change in a future release bump the version (e.g. `1.1.0`) and add `<module>/migrations/1.1.0/` scripts.
+* For a schema change in a future release bump the version (e.g. `19.0.1.1.0`) and add `<module>/migrations/19.0.1.1.0/` scripts.
 
 ## Install on a new server
 
-1. Copy (or `git clone`) this repository and add its `Odoo_dd_education_management/` folder to `addons_path`
-   (that's the folder that actually contains the 19 installable modules).
+1. Copy (or `git clone`) this repository and add the repository root folder itself to `addons_path`
+   (every module is a top-level folder, as the Odoo Apps store requires).
 2. Restart Odoo, *Apps → Update Apps List*, install **Education Management Suite** (or single modules).
 3. Set the company country/currency first so the right chart of accounts is loaded for Fees.
    Python dependency: `requests` (already part of Odoo).
