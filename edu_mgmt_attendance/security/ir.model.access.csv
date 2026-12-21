@@ -1,8 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_att_sheet_teacher,attendance sheet teacher,model_edu_mgmt_attendance_sheet,edu_mgmt_core.group_edu_teacher,1,1,1,0
-access_att_sheet_manager,attendance sheet manager,model_edu_mgmt_attendance_sheet,edu_mgmt_core.group_edu_manager,1,1,1,1
-access_att_line_teacher,attendance line teacher,model_edu_mgmt_attendance_line,edu_mgmt_core.group_edu_teacher,1,1,1,0
-access_att_line_officer,attendance line officer,model_edu_mgmt_attendance_line,edu_mgmt_core.group_edu_officer,1,1,1,1
-access_leave_teacher,leave teacher,model_edu_mgmt_leave_request,edu_mgmt_core.group_edu_teacher,1,1,1,0
-access_leave_officer,leave officer,model_edu_mgmt_leave_request,edu_mgmt_core.group_edu_officer,1,1,1,1
-access_register_wizard,register wizard,model_edu_mgmt_attendance_register_wizard,edu_mgmt_core.group_edu_teacher,1,1,1,1

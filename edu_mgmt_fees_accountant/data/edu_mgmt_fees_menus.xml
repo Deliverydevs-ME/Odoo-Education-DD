@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <record id="edu_mgmt_fees.menu_edu_mgmt_fees" model="ir.ui.menu">
-        <field name="parent_id" ref="accountant.menu_accounting"/>
-    </record>
-</odoo>

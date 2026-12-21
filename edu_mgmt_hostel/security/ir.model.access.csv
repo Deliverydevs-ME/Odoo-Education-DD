@@ -1,7 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_hostel_teacher,hostel teacher,model_edu_mgmt_hostel,edu_mgmt_core.group_edu_teacher,1,0,0,0
-access_hostel_officer,hostel officer,model_edu_mgmt_hostel,edu_mgmt_core.group_edu_officer,1,1,1,1
-access_hostel_room_teacher,hostel room teacher,model_edu_mgmt_hostel_room,edu_mgmt_core.group_edu_teacher,1,0,0,0
-access_hostel_room_officer,hostel room officer,model_edu_mgmt_hostel_room,edu_mgmt_core.group_edu_officer,1,1,1,1
-access_hallocation_teacher,hostel allocation teacher,model_edu_mgmt_hostel_allocation,edu_mgmt_core.group_edu_teacher,1,0,0,0
-access_hallocation_officer,hostel allocation officer,model_edu_mgmt_hostel_allocation,edu_mgmt_core.group_edu_officer,1,1,1,1

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_student_view_form_inherit_attendance" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.form.inherit.attendance</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="inherit_id" ref="edu_mgmt_student_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_attendance" type="object" class="oe_stat_button" icon="fa-calendar-check-o">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="edu_mgmt_att_percentage" widget="float" digits="[16, 1]"/>%</span>
+                        <span class="o_stat_text">Attendance</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//widget[@name='web_ribbon']" position="before">
+                <field name="edu_mgmt_short_attendance" invisible="1"/>
+                <widget name="web_ribbon" title="Short Attendance" bg_color="text-bg-warning"
+                        invisible="not edu_mgmt_short_attendance"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_view_list_inherit_attendance" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.list.inherit.attendance</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="inherit_id" ref="edu_mgmt_student_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="edu_mgmt_att_percentage" string="Attendance %" optional="hide" widget="float" digits="[16, 1]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_student_view_search_inherit_attendance" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.search.inherit.attendance</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="inherit_id" ref="edu_mgmt_student_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='hafiz']" position="before">
+                <filter name="short_attendance" string="Short Attendance" domain="[('edu_mgmt_short_attendance', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
