@@ -1,9 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-access_vehicle_teacher,vehicle teacher,edu.mgmt.transport.vehicle,edu_mgmt_core.group_edu_teacher,r,
-access_vehicle_officer,vehicle officer,edu.mgmt.transport.vehicle,edu_mgmt_core.group_edu_officer,crud,
-access_route_teacher,route teacher,edu.mgmt.transport.route,edu_mgmt_core.group_edu_teacher,r,
-access_route_officer,route officer,edu.mgmt.transport.route,edu_mgmt_core.group_edu_officer,crud,
-access_stop_teacher,stop teacher,edu.mgmt.transport.stop,edu_mgmt_core.group_edu_teacher,r,
-access_stop_officer,stop officer,edu.mgmt.transport.stop,edu_mgmt_core.group_edu_officer,crud,
-access_tallocation_teacher,transport allocation teacher,edu.mgmt.transport.allocation,edu_mgmt_core.group_edu_teacher,r,
-access_tallocation_officer,transport allocation officer,edu.mgmt.transport.allocation,edu_mgmt_core.group_edu_officer,crud,

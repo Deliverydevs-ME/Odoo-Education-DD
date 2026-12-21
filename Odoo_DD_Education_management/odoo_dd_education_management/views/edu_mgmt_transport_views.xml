@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_route_sheet" model="ir.actions.report">
+        <field name="name">Route Sheet</field>
+        <field name="model">edu.mgmt.transport.route</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edu_mgmt_transport.report_route_sheet</field>
+        <field name="print_report_name">'Route Sheet - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_edu_mgmt_transport_route"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Vehicles -->
+    <record id="edu_mgmt_transport_vehicle_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.transport.vehicle.list</field>
+        <field name="model">edu.mgmt.transport.vehicle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="vehicle_type"/>
+                <field name="model" optional="show"/>
+                <field name="capacity"/>
+                <field name="driver_name"/>
+                <field name="driver_phone"/>
+                <field name="fitness_expiry" optional="show"/>
+                <field name="is_owned" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_transport_vehicle_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.transport.vehicle.form</field>
+        <field name="model">edu.mgmt.transport.vehicle</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. LEA-1234"/></h1>
+                    </div>
+                    <group>
+                        <group string="Vehicle">
+                            <field name="vehicle_type"/>
+                            <field name="model"/>
+                            <field name="capacity"/>
+                            <field name="is_owned"/>
+                        </group>
+                        <group string="Documents">
+                            <field name="fitness_expiry"/>
+                            <field name="route_permit_expiry"/>
+                            <field name="insurance_expiry"/>
+                        </group>
+                        <group string="Driver">
+                            <field name="driver_name"/>
+                            <field name="driver_phone" widget="phone"/>
+                            <field name="driver_cnic" placeholder="12345-1234567-1"/>
+                            <field name="driver_license"/>
+                        </group>
+                        <group string="Conductor / Attendant">
+                            <field name="conductor_name"/>
+                            <field name="conductor_phone" widget="phone"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_transport_vehicle_action" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">edu.mgmt.transport.vehicle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Routes -->
+    <record id="edu_mgmt_transport_route_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.transport.route.list</field>
+        <field name="model">edu.mgmt.transport.route</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="shift" optional="show"/>
+                <field name="monthly_fee"/>
+                <field name="student_count" string="Students"/>
+                <field name="capacity"/>
+                <field name="seats_available" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_transport_route_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.transport.route.form</field>
+        <field name="model">edu.mgmt.transport.route</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="%(action_report_route_sheet)d" type="action" string="Print Route Sheet"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_students" type="object" class="oe_stat_button" icon="fa-bus">
+                            <field name="student_count" widget="statinfo" string="Students"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Route 3 - Johar Town"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="vehicle_id"/>
+                            <field name="capacity"/>
+                            <field name="seats_available"/>
+                        </group>
+                        <group>
+                            <field name="campus_id"/>
+                            <field name="shift"/>
+                            <field name="monthly_fee"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="stop_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="landmark"/>
+                            <field name="pickup_time" widget="float_time"/>
+                            <field name="drop_time" widget="float_time"/>
+                            <field name="fee"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_transport_route_action" model="ir.actions.act_window">
+        <field name="name">Routes</field>
+        <field name="res_model">edu.mgmt.transport.route</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Allocations -->
+    <record id="edu_mgmt_transport_allocation_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.transport.allocation.list</field>
+        <field name="model">edu.mgmt.transport.allocation</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'stopped'" decoration-info="state == 'draft'">
+                <field name="student_id"/>
+                <field name="section_id" optional="show"/>
+                <field name="route_id"/>
+                <field name="stop_id"/>
+                <field name="trip_type"/>
+                <field name="monthly_fee" sum="Total"/>
+                <field name="guardian_phone" optional="show"/>
+                <field name="date_from" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_transport_allocation_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.transport.allocation.form</field>
+        <field name="model">edu.mgmt.transport.allocation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_stop" type="object" string="Stop Transport" invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="section_id"/>
+                            <field name="route_id"/>
+                            <field name="stop_id"/>
+                        </group>
+                        <group>
+                            <field name="trip_type"/>
+                            <field name="monthly_fee"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_transport_allocation_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.transport.allocation.search</field>
+        <field name="model">edu.mgmt.transport.allocation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="route_id"/>
+                <filter name="active_alloc" string="Active" domain="[('state', '=', 'active')]"/>
+                <group>
+                    <filter name="group_route" string="Route" context="{'group_by': 'route_id'}"/>
+                    <filter name="group_stop" string="Stop" context="{'group_by': 'stop_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_transport_allocation_action" model="ir.actions.act_window">
+        <field name="name">Student Transport</field>
+        <field name="res_model">edu.mgmt.transport.allocation</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active_alloc': 1, 'search_default_group_route': 1}</field>
+    </record>
+
+    <!-- Student form -->
+    <record id="edu_mgmt_student_view_form_inherit_transport" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.form.inherit.transport</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="inherit_id" ref="edu_mgmt_student_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='campus_id']" position="after">
+                <field name="edu_mgmt_route_id" invisible="not edu_mgmt_route_id"/>
+                <field name="edu_mgmt_stop_id" invisible="not edu_mgmt_stop_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Route sheet -->
+
+    <template id="report_route_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="route">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h4 class="text-center">Route Sheet: <t t-out="route.name"/></h4>
+                        <p class="text-center">
+                            Vehicle: <b t-out="route.vehicle_id.name or '-'"/> |
+                            Driver: <b t-out="route.vehicle_id.driver_name or '-'"/> (<t t-out="route.vehicle_id.driver_phone"/>) |
+                            Students: <b t-out="route.student_count"/> / <t t-out="route.capacity"/>
+                        </p>
+                        <t t-foreach="route.stop_ids" t-as="stop">
+                            <t t-set="allocs" t-value="route.allocation_ids.filtered(lambda a: a.state == 'active' and a.stop_id == stop)"/>
+                            <h6 class="mt-3"><t t-out="stop.name"/>
+                                <small t-if="stop.pickup_time"> - pick-up <t t-out="'%d:%02d' % (int(stop.pickup_time), round(stop.pickup_time % 1 * 60))"/></small>
+                            </h6>
+                            <table class="table table-sm table-bordered" t-if="allocs">
+                                <thead><tr><th>Student</th><th>Class</th><th>Trip</th><th>Guardian Phone</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="allocs" t-as="a">
+                                        <td t-out="a.student_id.name"/>
+                                        <td t-out="a.section_id.display_name"/>
+                                        <td t-out="dict(a._fields['trip_type'].selection).get(a.trip_type)"/>
+                                        <td t-out="a.guardian_phone"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Menus -->
+    <menuitem id="menu_edu_mgmt_transport_root" name="Transport" parent="menu_edu_mgmt_root" sequence="42"
+              groups="group_edu_officer"/>
+    <menuitem id="menu_edu_mgmt_transport_allocation" name="Student Transport" parent="menu_edu_mgmt_transport_root"
+              action="edu_mgmt_transport_allocation_action" sequence="10"/>
+    <menuitem id="menu_edu_mgmt_transport_route" name="Routes" parent="menu_edu_mgmt_transport_root"
+              action="edu_mgmt_transport_route_action" sequence="20"/>
+    <menuitem id="menu_edu_mgmt_transport_vehicle" name="Vehicles" parent="menu_edu_mgmt_transport_root"
+              action="edu_mgmt_transport_vehicle_action" sequence="30"/>
+</odoo>

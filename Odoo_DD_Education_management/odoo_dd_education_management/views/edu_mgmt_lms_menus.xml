@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edu_mgmt_lms_root" name="E-Learning" parent="menu_edu_mgmt_root" sequence="27"/>
+    <menuitem id="menu_edu_mgmt_lms_courses" name="Online Courses" parent="menu_edu_mgmt_lms_root"
+              action="edu_mgmt_slide_channel_action" sequence="10"
+              groups="website_slides.group_website_slides_officer"/>
+    <menuitem id="menu_edu_mgmt_lms_assignments" name="Assignments" parent="menu_edu_mgmt_lms_root"
+              action="edu_mgmt_assignment_action" sequence="20"/>
+    <menuitem id="menu_edu_mgmt_lms_submissions" name="Submissions to Grade" parent="menu_edu_mgmt_lms_root"
+              action="edu_mgmt_submission_action" sequence="30"/>
+    <menuitem id="menu_edu_mgmt_lms_live" name="Live Classes" parent="menu_edu_mgmt_lms_root"
+              action="edu_mgmt_live_class_action" sequence="40"/>
+    <menuitem id="menu_edu_mgmt_lms_progress" name="Course Progress" parent="menu_edu_mgmt_lms_root"
+              action="edu_mgmt_slide_channel_partner_action" sequence="50"/>
+</odoo>

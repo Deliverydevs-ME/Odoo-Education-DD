@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edu_mgmt_attendance_root" name="Attendance" parent="menu_edu_mgmt_root" sequence="15"/>
+    <menuitem id="menu_edu_mgmt_attendance_sheet" name="Attendance Sheets" parent="menu_edu_mgmt_attendance_root"
+              action="edu_mgmt_attendance_sheet_action" sequence="10"/>
+    <menuitem id="menu_edu_mgmt_leave_request" name="Leave Applications" parent="menu_edu_mgmt_attendance_root"
+              action="edu_mgmt_leave_request_action" sequence="20"/>
+    <menuitem id="menu_edu_mgmt_attendance_register" name="Monthly Register" parent="menu_edu_mgmt_attendance_root"
+              action="edu_mgmt_attendance_register_wizard_action" sequence="30"/>
+    <menuitem id="menu_edu_mgmt_attendance_analysis" name="Attendance Analysis" parent="menu_edu_mgmt_reporting"
+              action="edu_mgmt_attendance_line_action" sequence="10"/>
+</odoo>
