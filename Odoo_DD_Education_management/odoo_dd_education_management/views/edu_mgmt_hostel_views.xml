@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edu_mgmt_hostel_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.hostel.list</field>
+        <field name="model">edu.mgmt.hostel</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="hostel_type"/>
+                <field name="warden_id"/>
+                <field name="capacity"/>
+                <field name="occupied"/>
+                <field name="available"/>
+                <field name="mess_fee"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_hostel_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.hostel.form</field>
+        <field name="model">edu.mgmt.hostel</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Iqbal Hall (Boys)"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="hostel_type"/>
+                            <field name="campus_id"/>
+                            <field name="warden_id"/>
+                            <field name="phone" widget="phone"/>
+                        </group>
+                        <group>
+                            <field name="mess_fee"/>
+                            <field name="capacity"/>
+                            <field name="occupied"/>
+                            <field name="available"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="room_ids">
+                        <list editable="bottom" decoration-danger="available == 0" decoration-success="occupied == 0">
+                            <field name="name"/>
+                            <field name="floor"/>
+                            <field name="room_type"/>
+                            <field name="capacity"/>
+                            <field name="occupied"/>
+                            <field name="available"/>
+                            <field name="monthly_rent"/>
+                            <field name="has_ac" optional="show"/>
+                            <field name="has_attached_bath" optional="show"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_hostel_action" model="ir.actions.act_window">
+        <field name="name">Hostels &amp; Rooms</field>
+        <field name="res_model">edu.mgmt.hostel</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="edu_mgmt_hostel_allocation_view_list" model="ir.ui.view">
+        <field name="name">edu.mgmt.hostel.allocation.list</field>
+        <field name="model">edu.mgmt.hostel.allocation</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'vacated'" decoration-info="state == 'draft'">
+                <field name="student_id"/>
+                <field name="section_id" optional="show"/>
+                <field name="hostel_id"/>
+                <field name="room_id"/>
+                <field name="bed_no"/>
+                <field name="with_mess"/>
+                <field name="monthly_rent" sum="Total"/>
+                <field name="monthly_mess" sum="Total"/>
+                <field name="date_from" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_hostel_allocation_view_form" model="ir.ui.view">
+        <field name="name">edu.mgmt.hostel.allocation.form</field>
+        <field name="model">edu.mgmt.hostel.allocation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_allot" type="object" string="Allot Room" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_vacate" type="object" string="Vacate" invisible="state != 'active'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="section_id"/>
+                            <field name="room_id" options="{'no_create': True}"/>
+                            <field name="hostel_id"/>
+                            <field name="bed_no"/>
+                            <field name="local_guardian"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="with_mess"/>
+                            <field name="monthly_rent"/>
+                            <field name="monthly_mess" invisible="not with_mess"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_hostel_allocation_view_search" model="ir.ui.view">
+        <field name="name">edu.mgmt.hostel.allocation.search</field>
+        <field name="model">edu.mgmt.hostel.allocation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="hostel_id"/>
+                <field name="room_id"/>
+                <filter name="residents" string="Residents" domain="[('state', '=', 'active')]"/>
+                <group>
+                    <filter name="group_hostel" string="Hostel" context="{'group_by': 'hostel_id'}"/>
+                    <filter name="group_room" string="Room" context="{'group_by': 'room_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edu_mgmt_hostel_allocation_action" model="ir.actions.act_window">
+        <field name="name">Hostel Residents</field>
+        <field name="res_model">edu.mgmt.hostel.allocation</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_residents': 1, 'search_default_group_hostel': 1}</field>
+    </record>
+
+    <record id="edu_mgmt_student_view_form_inherit_hostel" model="ir.ui.view">
+        <field name="name">edu.mgmt.student.form.inherit.hostel</field>
+        <field name="model">edu.mgmt.student</field>
+        <field name="inherit_id" ref="edu_mgmt_student_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='campus_id']" position="after">
+                <field name="edu_mgmt_hostel_room_id" invisible="not edu_mgmt_hostel_room_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_edu_mgmt_hostel_root" name="Hostel" parent="menu_edu_mgmt_root" sequence="44"
+              groups="group_edu_officer"/>
+    <menuitem id="menu_edu_mgmt_hostel_allocation" name="Residents" parent="menu_edu_mgmt_hostel_root"
+              action="edu_mgmt_hostel_allocation_action" sequence="10"/>
+    <menuitem id="menu_edu_mgmt_hostel" name="Hostels &amp; Rooms" parent="menu_edu_mgmt_hostel_root"
+              action="edu_mgmt_hostel_action" sequence="20"/>
+</odoo>

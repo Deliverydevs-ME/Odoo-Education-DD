@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <menuitem id="menu_edu_mgmt_admission" name="Admissions" parent="edu_mgmt_core.menu_edu_mgmt_root" sequence="5"
-              groups="edu_mgmt_core.group_edu_officer"/>
-    <menuitem id="menu_edu_mgmt_admission_application" name="Applications" parent="menu_edu_mgmt_admission"
-              action="edu_mgmt_admission_application_action" sequence="10"/>
-    <menuitem id="menu_edu_mgmt_admission_register" name="Admission Campaigns" parent="menu_edu_mgmt_admission"
-              action="edu_mgmt_admission_register_action" sequence="20"/>
-</odoo>

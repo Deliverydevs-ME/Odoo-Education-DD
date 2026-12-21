@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edu_mgmt_timetable_root" name="Timetable" parent="menu_edu_mgmt_root" sequence="22"/>
+    <menuitem id="menu_edu_mgmt_timetable" name="Timetables" parent="menu_edu_mgmt_timetable_root"
+              action="edu_mgmt_timetable_action" sequence="10"/>
+    <menuitem id="menu_edu_mgmt_timetable_line" name="Lectures &amp; Teaching Load" parent="menu_edu_mgmt_timetable_root"
+              action="edu_mgmt_timetable_line_action" sequence="20"/>
+    <menuitem id="menu_edu_mgmt_substitution" name="Teacher Arrangements" parent="menu_edu_mgmt_timetable_root"
+              action="edu_mgmt_substitution_action" sequence="30"/>
+    <menuitem id="menu_edu_mgmt_timing" name="Periods &amp; Bell Schedule" parent="menu_edu_mgmt_config_academic"
+              action="edu_mgmt_timing_action" sequence="40"/>
+</odoo>
