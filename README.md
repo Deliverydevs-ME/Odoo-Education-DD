@@ -73,3 +73,4 @@ OPL-1 text is included. Still open before publishing: set a real `price`/`curren
 add real product screenshots, and run the test suite on clean Odoo 18, 19 and 20 Community and Enterprise
 databases. Licence: OPL-1 (Odoo Proprietary License). Only Community modules are required (hr, account, website,
 website_slides, portal), so it runs on both editions.
+
